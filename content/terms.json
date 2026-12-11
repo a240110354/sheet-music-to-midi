@@ -1,0 +1,39 @@
+{
+  "title": "Terms of Service - Sheet Music to MIDI",
+  "description": "The terms for using this free online converter: use scores you have the rights to, plans bill as priced, and the service is provided as is.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover the free online converter and the paid plans on this site. Plain language, and each point in one place.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service does",
+      "body": "Sheet Music to MIDI converts a photo or pdf sheet music file of printed notation into a MIDI file and a MusicXML file, with playback and note correction before download. Output accuracy depends on print quality; no conversion is guaranteed perfect."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Scan only scores you have the right to use. Do not use the site to break a score's license, to attack the service, or to resell the service itself.",
+      "items": [
+        {
+          "title": "Your scores",
+          "body": "You keep the rights to your input and your output. We claim nothing over either."
+        },
+        {
+          "title": "Fair use of the service",
+          "body": "Automated bulk scraping of the site is not permitted. Ordinary use, free or paid, is."
+        }
+      ]
+    },
+    {
+      "id": "plans-and-billing",
+      "title": "Plans and billing",
+      "body": "Paid plans bill as shown on the [pricing page](/pricing/), in US dollars, and renew until cancelled. Cancelling stops the next charge; the refund terms are on the [refund page](/refund/)."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The service is provided as is, without warranties. To the extent law allows, the site is not liable for indirect losses or for how you use the files it produces."
+    }
+  ]
+}

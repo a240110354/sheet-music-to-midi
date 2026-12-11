@@ -1,0 +1,200 @@
+{
+  "title": "Pricing - Sheet Music to MIDI",
+  "description": "Free conversion of five score pages a month. Pro at $6/month adds 100 pages, a score library and batch conversion. Studio at $15/month adds 400 pages. Cancel anytime.",
+  "h1": "Pricing",
+  "heroText": "Plans for everyone from a musician with one score to a teacher running a class through stacks of them. Every plan uses the same recognition, playback and correction; what changes is how much you can convert each month and what the site saves for you between visits.",
+  "ctas": [
+    {
+      "label": "Start free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Three plans. Each paid plan also has an annual option billed once a year at ten months' price.",
+      "items": [
+        {
+          "title": "Free - for trying the converter on one or two scores",
+          "body": "$0. Playback and note correction on the page, MIDI and MusicXML downloads, five pages a month. No account needed for your first conversion."
+        },
+        {
+          "title": "Pro - for a student or player converting scores most weeks",
+          "body": "$6 a month, or $5 a month billed $60 yearly. First 10 days free for new customers, then $6/month. Cancel anytime. Keeps every conversion in your score library and batch-converts several scores in one go."
+        },
+        {
+          "title": "Studio - for a teacher or arranger converting whole sets of scores",
+          "body": "$15 a month, or $12.50 a month billed $150 yearly. Everything in Pro, including the library and batch conversion, with priority email support."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One row per difference.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pages per month",
+              "5",
+              "100"
+            ],
+            "status": "working",
+            "recordKey": "plan-pages"
+          },
+          {
+            "cells": [
+              "Monthly price",
+              "$0",
+              "$6"
+            ],
+            "status": "working",
+            "recordKey": "plan-monthly-price"
+          },
+          {
+            "cells": [
+              "Score library",
+              "No",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "plan-library"
+          },
+          {
+            "cells": [
+              "Batch conversion",
+              "No",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "plan-batch"
+          },
+          {
+            "cells": [
+              "Priority email support",
+              "No",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "plan-support"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Short answers to what people ask before they pay."
+    },
+    {
+      "id": "cta",
+      "title": "Start with a free conversion",
+      "body": "Hear your own score before you pay anything."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is charged today on the Pro trial?",
+      "answer": "Nothing for the first 10 days if you are a new customer. The card is kept on file and $6/month starts on day 11; you can cancel before that and never pay. The trial terms are shown at checkout before any payment."
+    },
+    {
+      "question": "Can I cancel my plan?",
+      "answer": "Yes, anytime, from your account. You keep your plan's pages and library until the end of the period you already paid for, and nothing renews after that."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Billing and refund terms are written out in the [refund policy](/refund/). In short: cancel anytime so nothing renews, and if a charge went wrong, [contact us](/contact/) with the email on the account and the date of the charge."
+    },
+    {
+      "question": "What counts as a page?",
+      "answer": "Each page of a score you convert counts as one page against the monthly allowance. A five-page piece uses five of the month's pages. The count resets at the start of each billing month."
+    },
+    {
+      "question": "Do I need an account to try it?",
+      "answer": "No. Your first conversion runs without any sign-up, with full playback, correction and downloads. An account starts mattering when you want a library of saved conversions or a bigger monthly allowance."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Sheet Music to MIDI",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": "Convert photos and PDFs of printed sheet music to MIDI and MusicXML, free for five pages a month.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "6",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "60",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "15",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "150",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is charged today on the Pro trial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nothing for the first 10 days if you are a new customer. The card is kept on file and $6/month starts on day 11; you can cancel before that and never pay."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel my plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime, from your account. You keep your plan's pages and library until the end of the period you already paid for, and nothing renews after that."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

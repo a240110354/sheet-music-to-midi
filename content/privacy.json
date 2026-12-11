@@ -1,0 +1,34 @@
+{
+  "title": "Privacy Policy - Sheet Music to MIDI",
+  "description": "How Sheet Music to MIDI handles your files and your data: note recognition runs in your browser, contact-form messages are kept, and payments go through a payment provider.",
+  "h1": "Privacy Policy",
+  "heroText": "The short version: your score never leaves your device. This page says what the site keeps, what it never sees, and how to have data removed.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-files-stay-local",
+      "title": "Your files stay on your device",
+      "body": "Note recognition runs in your browser. The photo or pdf sheet music you open is processed on your own computer, and neither the image nor the MIDI file produced from it is uploaded to us. Close the tab and the working data is gone."
+    },
+    {
+      "id": "what-we-keep",
+      "title": "What the site keeps",
+      "body": "The site keeps only what you knowingly give it.",
+      "items": [
+        {
+          "title": "Contact messages",
+          "body": "If you write through the contact form, we keep your message and email address to answer you, and delete them on request."
+        },
+        {
+          "title": "Account and payment data",
+          "body": "Paid plans are billed by a payment provider. It holds your card details; the site holds your account email and plan status, nothing more."
+        }
+      ]
+    },
+    {
+      "id": "choices",
+      "title": "Your choices",
+      "body": "You can ask for deletion of anything tied to you through the contact page, and you can use the tool with no account at all. Cookie storage is described on the [cookies page](/cookies/)."
+    }
+  ]
+}

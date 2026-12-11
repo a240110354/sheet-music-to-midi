@@ -1,0 +1,16 @@
+{
+  "name": "Sheet Music to MIDI",
+  "short_name": "Sheet Music to MIDI",
+  "description": "Turn sheet music PDFs and photos into MIDI files free in your browser. Hear it play back, correct the notes, download the MIDI - no install, no sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f7f5",
+  "theme_color": "#f7f7f5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Refunds - Sheet Music to MIDI",
+  "description": "The first 10 days are free for new customers, so you can try before you pay. Cancel anytime, and write to us through the contact form for a refund.",
+  "h1": "Refunds",
+  "heroText": "The fairest refund policy is one where you rarely need it: the first 10 days are free for new customers, so nobody pays before trying the tool on real scores.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "try-before-you-pay",
+      "title": "Try it before you pay",
+      "body": "New customers get the first 10 days of a monthly plan free, then the normal price from [pricing](/pricing/). Use them on real pdf sheet music, check the MIDI playback against the printed page, and cancel inside the 10 days to never be charged."
+    },
+    {
+      "id": "asking-for-a-refund",
+      "title": "Asking for a refund",
+      "body": "If a charge went out and the tool did not do its job for you, write through the [contact page](/contact/) with the email on the account and roughly when you were charged. We read every request and aim to leave you treated fairly, which for a real failure of the tool means your money back."
+    },
+    {
+      "id": "after-you-cancel",
+      "title": "After you cancel",
+      "body": "Cancelling stops the next charge. Your plan, including its monthly page allowance and downloads, stays active to the end of the period you paid for, and files you already exported keep working anywhere."
+    }
+  ]
+}
