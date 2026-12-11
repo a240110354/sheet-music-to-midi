@@ -109,30 +109,167 @@ function pitchForPosition(position: number): number {
   return DIATONIC_DOWN_FROM_F5[position];
 }
 
-export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) => void): RecognizeOutcome {
+export type RecognizeDebug = {
+  /** Skew the page was rotated by to straighten it, radians. */
+  skew: number;
+  /** Skew estimate of every pass (the deskew loop re-runs recognize). */
+  skews: number[];
+  /** Projection-profile scores of the last pass: flat vs best angle found. */
+  skewScores?: { base: number; best: number; bestAngle: number };
+  /** Score at probe angles (degrees) of the last pass. */
+  skewCurve?: { angle: number; score: number }[];
+  /** Largest dark-pixel share of any row at the failing pass. */
+  maxRowShare: number;
+  /** Staff-line row runs and the spacing grouped from them. */
+  nLineRows: number;
+  nRuns: number;
+  spacing: number;
+  centers: number[];
+  gaps: number[];
+};
+
+/**
+ * Skew of the page in radians, from the projection profile of the binarized
+ * ink: at the page's true tilt, staff lines collapse onto single rows and
+ * the row histogram is at its sharpest (largest sum of squared counts).
+ * Scans ±6° coarse, then ±0.5° fine; 0 when there is too little ink to judge.
+ */
+function estimateSkew(dark: Uint8Array, w: number, h: number, debug?: RecognizeDebug): number {
+  const px: number[] = [];
+  const stride = 3;
+  for (let y = 0; y < h; y += stride) {
+    const base = y * w;
+    for (let x = 0; x < w; x += stride) if (dark[base + x] === 1) px.push(x, y);
+  }
+  if (px.length < 400) return 0;
+  const score = (rad: number): number => {
+    const s = Math.sin(rad);
+    const c = Math.cos(rad);
+    // Rotate about the page centre and give every projection its own bin.
+    // The earlier version clamped out-of-range projections into bin 0, so any
+    // large angle piled the top of the page into one giant bin and won on
+    // every page — straight pages included — and the deskew loop rotated the
+    // image further and further until the staff lines were destroyed.
+    const span = Math.ceil(h / 2 + (w * Math.abs(s)) / 2) + 2;
+    const bins = 2 * span + 2;
+    const hist = new Int32Array(bins);
+    for (let i = 0; i < px.length; i += 2) {
+      const r = Math.round((px[i + 1] - h / 2) * c - (px[i] - w / 2) * s) + span;
+      hist[r] += 1;
+    }
+    let total = 0;
+    for (let i = 0; i < bins; i += 1) total += hist[i] * hist[i];
+    return total;
+  };
+  const deg = Math.PI / 180;
+  const base = score(0);
+  if (debug) debug.skewCurve = [-2, -1, -0.75, -0.5, -0.25, 0.25, 0.5, 0.75, 1, 1.5, 2].map((a) => ({ angle: a, score: score(a * deg) }));
+  let best = 0;
+  let bestScore = base;
+  for (let a = -6; a <= 6.001; a += 0.5) {
+    const sc = score(a * deg);
+    if (sc > bestScore) {
+      bestScore = sc;
+      best = a * deg;
+    }
+  }
+  for (let a = -0.5; a <= 0.5001; a += 0.1) {
+    const sc = score(best + a * deg);
+    if (sc > bestScore) {
+      bestScore = sc;
+      best = best + a * deg;
+    }
+  }
+  // A page of printed music is nearly flat. Accept the winner only when it
+  // beats the flat profile by a clear margin and stays inside the tilt a
+  // photo of sheet music can carry; otherwise the page is straight enough
+  // already and rotating it only blurs the lines.
+  if (bestScore < 1.4 * base) {
+    if (debug) debug.skewScores = { base, best: bestScore, bestAngle: best };
+    return 0;
+  }
+  if (Math.abs(best) > 6 * deg) {
+    if (debug) debug.skewScores = { base, best: bestScore, bestAngle: best };
+    return 0;
+  }
+  if (debug) debug.skewScores = { base, best: bestScore, bestAngle: best };
+  return best;
+}
+
+export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) => void, debug?: RecognizeDebug, depth = 0): RecognizeOutcome {
   const ctx = canvas.getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
   const { width: w, height: h } = canvas;
   const img = ctx.getImageData(0, 0, w, h);
   const d = img.data;
   const gray = new Uint8Array(w * h);
-  let sum = 0;
   for (let i = 0, p = 0; i < d.length; i += 4, p += 1) {
-    const g = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
-    gray[p] = g;
-    sum += g;
+    gray[p] = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
   }
-  const mean = sum / (w * h);
-  let variance = 0;
-  for (let p = 0; p < gray.length; p += 1) {
-    const diff = gray[p] - mean;
-    variance += diff * diff;
+  // Binarize against each pixel's local background (Bradley/Wellner adaptive
+  // threshold over an integral image), not against one global level. A phone
+  // photo carries an illumination gradient — one part of the page in shade —
+  // and a single global threshold turns the whole shaded half of the page
+  // "dark", merging every staff line into a few giant runs until no staff can
+  // be grouped. A pixel is ink when it is at least 12% darker than its
+  // surroundings; window ~1/12 of the smaller side keeps noteheads dark too
+  // while the background estimate stays clear of the thin staff lines.
+  const integral = new Int32Array((w + 1) * (h + 1));
+  for (let y = 0; y < h; y += 1) {
+    let rowSum = 0;
+    for (let x = 0; x < w; x += 1) {
+      rowSum += gray[y * w + x];
+      integral[(y + 1) * (w + 1) + (x + 1)] = integral[y * (w + 1) + (x + 1)] + rowSum;
+    }
   }
-  const std = Math.sqrt(variance / (w * h));
-  const threshold = mean + 0.1 * std;
+  const win = Math.max(12, Math.round(Math.min(w, h) / 12));
   const dark = new Uint8Array(w * h);
-  for (let p = 0; p < gray.length; p += 1) dark[p] = gray[p] < threshold ? 1 : 0;
+  for (let y = 0; y < h; y += 1) {
+    const y0 = Math.max(0, y - win);
+    const y1 = Math.min(h - 1, y + win);
+    for (let x = 0; x < w; x += 1) {
+      const x0 = Math.max(0, x - win);
+      const x1 = Math.min(w - 1, x + win);
+      const area = (y1 - y0 + 1) * (x1 - x0 + 1);
+      const localMean =
+        (integral[(y1 + 1) * (w + 1) + (x1 + 1)] -
+          integral[y0 * (w + 1) + (x1 + 1)] -
+          integral[(y1 + 1) * (w + 1) + x0] +
+          integral[y0 * (w + 1) + x0]) /
+        area;
+      dark[y * w + x] = gray[y * w + x] < localMean * 0.88 ? 1 : 0;
+    }
+  }
 
   onStage?.(1);
+
+  // Deskew: a phone photo is almost never taken perfectly square to the
+  // page, and even 0.5° of tilt drifts a staff line more than a line-spacing
+  // across the 1200px working view — the line's ink spreads over many rows,
+  // no row reaches the 35% share below, and the page came back "no staves".
+  // Straighten the page first: the projection profile of the binarized ink
+  // peaks when the rotation cancels the page's tilt (staff lines and the
+  // text block all fall onto single rows), so scan small angles for the
+  // sharpest profile and rotate the source by the negative of the winner.
+  const skew = depth < 3 ? estimateSkew(dark, w, h, debug) : 0;
+  if (debug) {
+    (debug.skews ??= []).push(skew);
+    debug.skew = skew;
+  }
+  if (Math.abs(skew) > 0.003) {
+    const straight = document.createElement("canvas");
+    straight.width = w;
+    straight.height = h;
+    const rc = straight.getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
+    rc.fillStyle = "#ffffff";
+    rc.fillRect(0, 0, w, h);
+    rc.save();
+    rc.translate(w / 2, h / 2);
+    rc.rotate(-skew);
+    rc.translate(-w / 2, -h / 2);
+    rc.drawImage(canvas, 0, 0);
+    rc.restore();
+    return recognize(straight, onStage, debug, depth + 1);
+  }
 
   // Rows whose dark share exceeds 35% are staff-line rows; group them into
   // runs (one run = one printed line), then runs into 5-line staves.
@@ -143,8 +280,14 @@ export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) =
     for (let x = 0; x < w; x += 1) count += dark[base + x];
     rowDark[y] = count;
   }
+  if (debug) {
+    let mx = 0;
+    for (let y = 0; y < h; y += 1) if (rowDark[y] > mx) mx = rowDark[y];
+    debug.maxRowShare = Math.round((mx / w) * 1000) / 1000;
+  }
   const lineRows: number[] = [];
   for (let y = 0; y < h; y += 1) if (rowDark[y] > 0.35 * w) lineRows.push(y);
+  if (debug) debug.nLineRows = lineRows.length;
   const runs: Array<{ y0: number; y1: number }> = [];
   for (const y of lineRows) {
     const last = runs[runs.length - 1];
@@ -152,19 +295,52 @@ export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) =
     else runs.push({ y0: y, y1: y });
   }
   const centers = runs.map((r) => (r.y0 + r.y1) / 2);
+  // The prototype grouped runs into staves by comparing each gap with fixed
+  // fractions of the image width (0.008w–0.035w). That holds only at one scan
+  // resolution: a phone photo of the same page, resized to the tool's 1200px
+  // working width, has staff-line gaps far below 0.008w, so every large image
+  // came back "no staves". Line spacing is a fact of the printed page, not of
+  // the pixel width, so estimate it first: each staff of five lines
+  // contributes the same gap four times, so the smallest gap that repeats at
+  // least three times on the page is the spacing, and runs group on it.
+  const gapCounts = new Map<number, number>();
+  for (let i = 1; i < centers.length; i += 1) {
+    const g = Math.round(centers[i] - centers[i - 1]);
+    if (g < 3) continue;
+    gapCounts.set(g, (gapCounts.get(g) ?? 0) + 1);
+  }
+  let spacing = 0;
+  for (const g of [...gapCounts.keys()].sort((a, b) => a - b)) {
+    const near = (gapCounts.get(g) ?? 0) + (g > 3 ? (gapCounts.get(g - 1) ?? 0) : 0) + (gapCounts.get(g + 1) ?? 0);
+    if (near >= 3) {
+      spacing = g;
+      break;
+    }
+  }
+  const inStaff =
+    spacing > 0
+      ? (gap: number) => gap > 0.55 * spacing && gap < 1.7 * spacing
+      : (gap: number) => gap > 0.008 * w && gap < 0.035 * w;
+  if (debug) {
+    debug.nRuns = centers.length;
+    debug.spacing = spacing;
+    debug.centers = centers.slice(0, 40);
+    debug.gaps = centers.slice(1, 41).map((c, i) => Math.round(c - centers[i]));
+  }
   const staves: Staff[] = [];
   let group: number[] = [];
   for (let i = 0; i < centers.length; i += 1) {
-    if (group.length === 0) {
-      group.push(i);
-      continue;
+    if (group.length > 0) {
+      const gap = centers[i] - centers[group[group.length - 1]];
+      if (!inStaff(gap)) {
+        group = [i];
+        continue;
+      }
     }
-    const gap = centers[i] - centers[group[group.length - 1]];
-    if (gap > 0.008 * w && gap < 0.035 * w) {
-      group.push(i);
-    } else {
-      if (group.length === 5) staves.push(makeStaff(group, centers, runs));
-      group = [i];
+    group.push(i);
+    if (group.length === 5) {
+      staves.push(makeStaff(group, centers, runs));
+      group = [];
     }
   }
   if (group.length === 5) staves.push(makeStaff(group, centers, runs));
