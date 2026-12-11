@@ -251,52 +251,46 @@ export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) =
       let top = b.y0;
       let bottom = b.y1;
       if (bh > 1.7 * ls && bw >= 0.45 * ls) {
-        // find the densest band of rows ≈ one head tall
-        const rows: number[] = [];
-        for (let y = b.y0; y <= b.y1; y += 1) {
-          let count = 0;
-          for (let x = b.x0; x <= b.x1; x += 1) count += ink[y * w + x];
-          rows.push(count);
-        }
+        // The blob is taller than one head (stems, beams, or a whole beamed
+        // group surviving as one component). The densest band of rows can land
+        // on a beam that spans the whole staff, so search every band ≈ one
+        // head tall for a region that actually looks like a notehead: trimmed
+        // width within head range, enough ink. Keep the fullest such band.
         const band = Math.max(1, Math.round(ls));
-        let bestY = b.y0;
-        let bestScore = -1;
+        const heads: { cx: number; cy: number; bw: number; inner: number; count: number }[] = [];
         for (let y = b.y0; y + band <= b.y1 + 1; y += 1) {
-          let score = 0;
-          for (let k = 0; k < band; k += 1) score += rows[y - b.y0 + k];
-          if (score > bestScore) {
-            bestScore = score;
-            bestY = y;
-          }
-        }
-        // trim the band to the columns that are actually dark in it
-        let bx0 = b.x0;
-        let bx1 = b.x1;
-        top = bestY;
-        bottom = Math.min(b.y1, bestY + band - 1);
-        let minX = Infinity;
-        let maxX = -Infinity;
-        let count = 0;
-        for (let y = top; y <= bottom; y += 1) {
-          for (let x = b.x0; x <= b.x1; x += 1) {
-            if (ink[y * w + x] === 1) {
-              count += 1;
-              if (x < minX) minX = x;
-              if (x > maxX) maxX = x;
+          const bandBottom = y + band - 1;
+          let minX = Infinity;
+          let maxX = -Infinity;
+          let count = 0;
+          for (let yy = y; yy <= bandBottom; yy += 1) {
+            for (let x = b.x0; x <= b.x1; x += 1) {
+              if (ink[yy * w + x] === 1) {
+                count += 1;
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+              }
             }
           }
+          if (!Number.isFinite(minX) || count < 10) continue;
+          const tbw = maxX - minX + 1;
+          const inner = count / (tbw * band);
+          if (tbw < 0.5 * ls || tbw > 1.9 * ls || inner < 0.35) continue;
+          heads.push({ cx: (minX + maxX) / 2, cy: (y + bandBottom) / 2, bw: tbw, inner, count });
         }
-        if (!Number.isFinite(minX) || count < 10) continue;
-        bx0 = minX;
-        bx1 = maxX;
-        bw = bx1 - bx0 + 1;
-        bh = bottom - top + 1;
-        const inner = count / (bw * bh);
-        if (bw < 0.5 * ls || bw > 1.9 * ls || bh < 0.4 * ls || bh > 1.7 * ls || inner < 0.35) continue;
-        const cx = (bx0 + bx1) / 2;
-        const cy = (top + bottom) / 2;
-        const position = Math.round((cy - staff.top) / (ls / 2));
-        notes.push(makeNote(cx, cy, position, bw, inner, staffIndex, ls));
+        // Neighbouring scan rows all see the same head: keep the fullest band
+        // per head, at least one line-spacing apart.
+        heads.sort((a, z) => z.count - a.count);
+        const picked: typeof heads = [];
+        for (const head of heads) {
+          if (picked.some((p) => Math.abs(p.cx - head.cx) < ls * 0.9 && Math.abs(p.cy - head.cy) < ls * 0.9)) continue;
+          picked.push(head);
+        }
+        if (picked.length === 0) continue;
+        for (const head of picked) {
+          const position = Math.round((head.cy - staff.top) / (ls / 2));
+          notes.push(makeNote(head.cx, head.cy, position, head.bw, head.inner, staffIndex, ls));
+        }
       } else {
         if (bw < 0.5 * ls || bw > 1.9 * ls || bh < 0.4 * ls || bh > 1.7 * ls || b.fill < 0.35) continue;
         const cx = (b.x0 + b.x1) / 2;
