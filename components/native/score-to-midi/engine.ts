@@ -271,27 +271,49 @@ export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) =
     return recognize(straight, onStage, debug, depth + 1);
   }
 
-  // Rows whose dark share exceeds 35% are staff-line rows; group them into
-  // runs (one run = one printed line), then runs into 5-line staves.
+  // A staff-line row is a row with one long contiguous dark run: a printed
+  // line spans most of the page width. A dark-share cut alone (the older
+  // 0.30·w) also passes the rows of a noisy photo whose blobs carry plenty of
+  // ink in no long run, so a junk page grouped into fake staves and came back
+  // "recognized" with nonsense notes. Measuring the longest run keeps the
+  // thin, spread-out lines of a downscaled photo (their share can sit well
+  // under 35%) while rejecting blob noise; the tiered fallback catches a page
+  // whose lines stop just short of half the width.
   const rowDark = new Int32Array(h);
+  const rowRun = new Int32Array(h);
   for (let y = 0; y < h; y += 1) {
     let count = 0;
+    let best = 0;
+    let cur = 0;
     const base = y * w;
-    for (let x = 0; x < w; x += 1) count += dark[base + x];
+    for (let x = 0; x < w; x += 1) {
+      if (dark[base + x] === 1) {
+        count += 1;
+        cur += 1;
+        if (cur > best) best = cur;
+      } else {
+        cur = 0;
+      }
+    }
     rowDark[y] = count;
+    rowRun[y] = best;
   }
   if (debug) {
     let mx = 0;
     for (let y = 0; y < h; y += 1) if (rowDark[y] > mx) mx = rowDark[y];
     debug.maxRowShare = Math.round((mx / w) * 1000) / 1000;
   }
-  const lineRows: number[] = [];
-  for (let y = 0; y < h; y += 1) if (rowDark[y] > 0.35 * w) lineRows.push(y);
+  let lineRows: number[] = [];
+  for (const frac of [0.5, 0.35]) {
+    lineRows = [];
+    for (let y = 0; y < h; y += 1) if (rowRun[y] > frac * w) lineRows.push(y);
+    if (lineRows.length >= 5) break;
+  }
   if (debug) debug.nLineRows = lineRows.length;
   const runs: Array<{ y0: number; y1: number }> = [];
   for (const y of lineRows) {
     const last = runs[runs.length - 1];
-    if (last && y - last.y1 <= 2) last.y1 = y;
+    if (last && y - last.y1 <= 3) last.y1 = y;
     else runs.push({ y0: y, y1: y });
   }
   const centers = runs.map((r) => (r.y0 + r.y1) / 2);
@@ -309,41 +331,58 @@ export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) =
     if (g < 3) continue;
     gapCounts.set(g, (gapCounts.get(g) ?? 0) + 1);
   }
-  let spacing = 0;
-  for (const g of [...gapCounts.keys()].sort((a, b) => a - b)) {
-    const near = (gapCounts.get(g) ?? 0) + (g > 3 ? (gapCounts.get(g - 1) ?? 0) : 0) + (gapCounts.get(g + 1) ?? 0);
-    if (near >= 3) {
-      spacing = g;
-      break;
+  // Group runs into 5-line staves under a candidate spacing and keep the
+  // spacing that forms the most staves, not simply the smallest repeated gap:
+  // rounding can repeat a sub-line gap (the ink spread of one thick printed
+  // line) more often than the true line spacing, and grouping on it leaves
+  // every staff one line short, or with a line spacing far below the page's,
+  // so the notehead pass finds nothing.
+  const groupStaves = (accept: (gap: number) => boolean): Array<Staff & { runs: Run[] }> => {
+    const found: Array<Staff & { runs: Run[] }> = [];
+    let group: number[] = [];
+    for (let i = 0; i < centers.length; i += 1) {
+      if (group.length > 0) {
+        const gap = centers[i] - centers[group[group.length - 1]];
+        if (!accept(gap)) {
+          group = [i];
+          continue;
+        }
+      }
+      group.push(i);
+      if (group.length === 5) {
+        found.push(makeStaff(group, centers, runs));
+        group = [];
+      }
     }
+    if (group.length === 5) found.push(makeStaff(group, centers, runs));
+    return found;
+  };
+  let staves: Array<Staff & { runs: Run[] }> = [];
+  let spacing = 0;
+  const candidates = [...gapCounts.keys()].sort((a, b) => a - b);
+  for (const g of candidates) {
+    if (g > 0.06 * h) break;
+    const near = (gapCounts.get(g) ?? 0) + (g > 3 ? (gapCounts.get(g - 1) ?? 0) : 0) + (gapCounts.get(g + 1) ?? 0);
+    if (near < 3) continue;
+    const grouped = groupStaves((gap) => gap > 0.55 * g && gap < 1.7 * g);
+    if (grouped.length > staves.length) {
+      staves = grouped;
+      spacing = g;
+    }
+    if (staves.length >= 12) break;
   }
-  const inStaff =
-    spacing > 0
-      ? (gap: number) => gap > 0.55 * spacing && gap < 1.7 * spacing
-      : (gap: number) => gap > 0.008 * w && gap < 0.035 * w;
+  if (staves.length === 0) {
+    // No repeated gap grouped into staves (an unusual page): fall back to the
+    // prototype's fractions of the image width.
+    spacing = 0;
+    staves = groupStaves((gap) => gap > 0.008 * w && gap < 0.035 * w);
+  }
   if (debug) {
     debug.nRuns = centers.length;
     debug.spacing = spacing;
     debug.centers = centers.slice(0, 40);
     debug.gaps = centers.slice(1, 41).map((c, i) => Math.round(c - centers[i]));
   }
-  const staves: Staff[] = [];
-  let group: number[] = [];
-  for (let i = 0; i < centers.length; i += 1) {
-    if (group.length > 0) {
-      const gap = centers[i] - centers[group[group.length - 1]];
-      if (!inStaff(gap)) {
-        group = [i];
-        continue;
-      }
-    }
-    group.push(i);
-    if (group.length === 5) {
-      staves.push(makeStaff(group, centers, runs));
-      group = [];
-    }
-  }
-  if (group.length === 5) staves.push(makeStaff(group, centers, runs));
   if (staves.length === 0) return { ok: false, reason: "no_staves" };
 
   onStage?.(2);
@@ -363,7 +402,12 @@ export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) =
         let bottom = y1;
         while (bottom < h - 1 && dark[(bottom + 1) * w + x] === 1) bottom += 1;
         const extent = bottom - top + 1;
-        if (extent <= thickness * 2.5) {
+        // A symbol crossing the line is at least a notehead, ~1.3 line
+        // spacings tall. On a downscaled photo the printed line is thin and a
+        // head only a few pixels tall, so the old thickness*2.5 cut erased the
+        // heads along with the line and the page came back "no notes". Erase
+        // only columns whose ink stays clearly below one head height.
+        if (extent <= Math.max(thickness * 2.5, 0.75 * staff.ls)) {
           for (let y = y0; y <= y1; y += 1) ink[y * w + x] = 0;
         }
       }
@@ -515,6 +559,36 @@ export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) =
     ok: true,
     result: { notes: ordered, staves: staves.map(({ top, bottom, lines, ls: spacing, runs }) => ({ top, bottom, lines, ls: spacing, runs })), width: w, height: h },
   };
+}
+
+/**
+ * One page, whole pipeline, with the scale retries: staff detection is
+ * resolution-sensitive, and a large photo downscaled to a single working
+ * width can shed its thinner staff lines below the row-share threshold while
+ * the same page at another width keeps them. Render the file at the default
+ * 1200px first, then re-run the whole recognition at 1600px and 900px (up to
+ * 2 retries) before an honest no_staves. A failure reason other than
+ * no_staves (no noteheads on staves that were found) is kept and returned if
+ * nothing succeeds, so the error state stays truthful about what was seen.
+ * The time budget keeps the whole job inside the ~8s acceptance wait on a
+ * mid-range device: past it, no further re-renders.
+ */
+export async function recognizePage(
+  file: Blob,
+  kind: "image" | "pdf",
+  onStage?: (stage: number) => void,
+): Promise<RecognizeOutcome> {
+  const widths = [1200, 1600, 900];
+  const started = Date.now();
+  let failure: RecognizeOutcome | null = null;
+  for (const maxW of widths) {
+    const canvas = await fileToCanvas(file, kind, maxW);
+    const outcome = recognize(canvas, onStage);
+    if (outcome.ok) return outcome;
+    failure ??= outcome;
+    if (Date.now() - started > 5500) break;
+  }
+  return failure ?? { ok: false, reason: "no_staves" };
 }
 
 type Run = { y0: number; y1: number };

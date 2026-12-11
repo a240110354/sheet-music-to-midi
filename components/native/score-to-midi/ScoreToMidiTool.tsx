@@ -12,12 +12,11 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import {
   MAX_FILE_BYTES,
   consumeQuota,
-  fileToCanvas,
   notesToMidi,
   notesToMusicXml,
   pitchName,
   readQuota,
-  recognize,
+  recognizePage,
   type Note,
   type Quota,
   type Staff,
@@ -212,10 +211,7 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
     setStage(1);
     try {
       await nextPaint();
-      const canvas = await fileToCanvas(file, isPdf ? "pdf" : "image");
-      setStage(2);
-      await nextPaint();
-      const outcome = recognize(canvas, (s) => setStage(s));
+      const outcome = await recognizePage(file, isPdf ? "pdf" : "image", (s) => setStage(s));
       if (!outcome.ok) { showError(outcome.reason); return; }
       setQuota(consumeQuota());
       setNotes(outcome.result.notes);
