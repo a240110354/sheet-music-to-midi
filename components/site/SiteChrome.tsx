@@ -13,7 +13,6 @@
 
 import { useEffect, useId, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
@@ -25,7 +24,14 @@ const normalize = (path: string): string => {
   return trimmed === "" ? "/" : trimmed;
 };
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  /** Override for the path used for aria-current, for callers outside the router. */
+  currentPath?: string;
+}) {
   const t = uiStringsFor(config.language);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -40,7 +46,7 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
     return () => document.removeEventListener("keydown", escape);
   }, [open]);
 
-  const here = normalize(pathname ?? "/");
+  const here = normalize(currentPath ?? pathname ?? "/");
   const isCurrent = (href: string) => normalize(href) === here;
 
   const drawerLinks: NavLink[] = [];
@@ -70,9 +76,8 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
             ))}
           </nav>
           <div className="site-header-end">
-            {config.freeFirstLaunch?.deferred?.includes("google_sign_in") ? null : (
-              <AccountArea className="site-account" />
-            )}
+            {/* Free-first launch: no sign-in control until the owner's Google
+                credentials are live (freeFirstLaunch.deferred). */}
             <button
               type="button"
               className="site-menu-btn"
@@ -93,9 +98,6 @@ export function SiteHeader({ config }: { config: SiteConfig }) {
                 </a>
               ))}
             </nav>
-            {config.freeFirstLaunch?.deferred?.includes("google_sign_in") ? null : (
-              <AccountArea layout="list" />
-            )}
           </div>
         ) : null}
       </header>

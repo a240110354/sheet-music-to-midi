@@ -12,10 +12,7 @@
     {
       "label": "Get Pro",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [

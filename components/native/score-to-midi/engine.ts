@@ -444,7 +444,7 @@ export function notesToMusicXml(notes: Note[]): string {
     )
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "https://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="4.0">
   <work><work-title>Recognized sheet music</work-title></work>
   <identification><creator type="software">Sheet Music to MIDI (in-browser recognition)</creator><encoding><software>Sheet Music to MIDI</software><supports element="accidental" type="yes"/></encoding></identification>
