@@ -74,6 +74,10 @@ async function imageToCanvas(file: Blob, maxW: number): Promise<HTMLCanvasElemen
   canvas.width = Math.max(1, Math.round(bitmap.width * scale));
   canvas.height = Math.max(1, Math.round(bitmap.height * scale));
   const ctx = canvas.getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
+  // A canvas starts transparent black; recognize reads RGB only, so alpha-0
+  // pixels would read as ink. Composite the image over white first.
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
   return canvas;
@@ -199,7 +203,8 @@ export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) =
   for (let start = 0; start < w * h; start += 1) {
     if (ink[start] === 0 || seen[start] === 1) continue;
     let sp = 0;
-    stack[sp += 1] = start;
+    stack[sp] = start;
+    sp += 1;
     seen[start] = 1;
     let x0 = start % w;
     let x1 = x0;
@@ -207,7 +212,8 @@ export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) =
     let y1 = y0;
     let pixels = 0;
     while (sp > 0) {
-      const p = stack[sp -= 1];
+      sp -= 1;
+      const p = stack[sp];
       pixels += 1;
       const x = p % w;
       const y = (p - x) / w;
@@ -215,10 +221,10 @@ export function recognize(canvas: HTMLCanvasElement, onStage?: (stage: number) =
       if (x > x1) x1 = x;
       if (y < y0) y0 = y;
       if (y > y1) y1 = y;
-      if (x > 0 && ink[p - 1] === 1 && seen[p - 1] === 0) { seen[p - 1] = 1; stack[sp += 1] = p - 1; }
-      if (x < w - 1 && ink[p + 1] === 1 && seen[p + 1] === 0) { seen[p + 1] = 1; stack[sp += 1] = p + 1; }
-      if (y > 0 && ink[p - w] === 1 && seen[p - w] === 0) { seen[p - w] = 1; stack[sp += 1] = p - w; }
-      if (y < h - 1 && ink[p + w] === 1 && seen[p + w] === 0) { seen[p + w] = 1; stack[sp += 1] = p + w; }
+      if (x > 0 && ink[p - 1] === 1 && seen[p - 1] === 0) { seen[p - 1] = 1; stack[sp] = p - 1; sp += 1; }
+      if (x < w - 1 && ink[p + 1] === 1 && seen[p + 1] === 0) { seen[p + 1] = 1; stack[sp] = p + 1; sp += 1; }
+      if (y > 0 && ink[p - w] === 1 && seen[p - w] === 0) { seen[p - w] = 1; stack[sp] = p - w; sp += 1; }
+      if (y < h - 1 && ink[p + w] === 1 && seen[p + w] === 0) { seen[p + w] = 1; stack[sp] = p + w; sp += 1; }
     }
     const bw = x1 - x0 + 1;
     const bh = y1 - y0 + 1;
