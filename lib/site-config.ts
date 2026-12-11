@@ -194,6 +194,9 @@ export type SiteConfig = {
   fontLinks?: string[];
   ogImage?: string | null;
   brandLogo?: string | null;
+  /** Free-first launch: the owner has not connected sign-in or payments yet,
+   * so the chrome renders neither control until the deferral is lifted. */
+  freeFirstLaunch?: { reason?: string; deferred?: string[] };
   assetPlan?: AssetPlanEntry[];
   footerGroups?: { title: string; links: { label: string; href: string }[] }[];
   footerNote?: string | null;

@@ -54,7 +54,8 @@
             "cells": [
               "Pages per month",
               "5",
-              "100"
+              "100",
+              "400"
             ],
             "status": "working",
             "recordKey": "plan-pages"
@@ -63,7 +64,8 @@
             "cells": [
               "Monthly price",
               "$0",
-              "$6"
+              "$6",
+              "$15"
             ],
             "status": "working",
             "recordKey": "plan-monthly-price"
@@ -72,6 +74,7 @@
             "cells": [
               "Score library",
               "No",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -81,6 +84,7 @@
             "cells": [
               "Batch conversion",
               "No",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -90,7 +94,8 @@
             "cells": [
               "Priority email support",
               "No",
-              "No"
+              "No",
+              "Yes"
             ],
             "status": "working",
             "recordKey": "plan-support"
