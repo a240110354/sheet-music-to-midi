@@ -108,6 +108,7 @@ function Comparison({ section }: { section: PageSection }) {
           </caption>
           <thead>
             <tr>
+              <th scope="col" className="compare-rowhead" aria-label="Difference" />
               {table.columns.map((column) => (
                 <th key={column} scope="col">
                   {column}

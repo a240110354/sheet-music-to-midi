@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "What you give it",
-          "body": "A photo of printed sheet music or a PDF of digital sheet music. A clear, straight-on picture of one page works best."
+          "body": "A clear, straight-on picture of one page of printed music works best."
         },
         {
           "title": "What you get",
@@ -46,7 +46,7 @@
       "steps": [
         {
           "title": "Add your score",
-          "body": "Upload a photo or PDF of one page of printed music. Sharp focus and even light matter more than a fancy camera."
+          "body": "Sharp focus and even light matter more than a fancy camera."
         },
         {
           "title": "Recognition runs on your device",
@@ -102,7 +102,7 @@
   "faq": [
     {
       "question": "Can I convert a PDF of sheet music to MIDI?",
-      "answer": "Yes. Drop a PDF of printed sheet music on the page and the recognition reads it like a photo. Clean digital PDFs give the best results because the staff lines are crisp; scanned pages follow the scan's quality, so a straight, evenly lit scan converts far better than a crooked or shadowed one."
+      "answer": "Yes. Clean digital PDFs give the best results because the staff lines are crisp; scanned pages follow the scan's quality, so a straight, evenly lit scan converts far better than a crooked or shadowed one."
     },
     {
       "question": "How do I scan sheet music to MIDI?",

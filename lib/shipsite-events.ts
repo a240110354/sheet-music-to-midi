@@ -153,7 +153,7 @@ export function noteOwnReport(url: unknown, body: unknown): void {
     } catch { /* not an event body */ }
   };
   if (typeof body === "string") note(body);
-  else if (typeof Blob !== "undefined" && body instanceof Blob) body.text().then(note, () => undefined);
+  else if (typeof Blob !== "undefined" && body instanceof Blob) body.text().then(note, (): undefined => undefined);
 }
 
 /** Once per page: see the site's own fetch / sendBeacon reports, so a step its helper already sent is not sent again. */
@@ -167,7 +167,7 @@ function watchOwnReports(): void {
     const send = w.fetch;
     if (typeof send === "function") w.fetch = (...args: any[]) => {
       const response = send.apply(w, args);
-      if (args[1]?.body && isEventsRoute(args[0])) response.then((r: Response) => { if (r.ok !== false) noteOwnReport(args[0], args[1].body); }, () => undefined);
+      if (args[1]?.body && isEventsRoute(args[0])) response.then((r: Response) => { if (r.ok !== false) noteOwnReport(args[0], args[1].body); }, (): undefined => undefined);
       return response;
     };
     const nav = w.navigator;
@@ -219,7 +219,7 @@ export function track(name: string, props: Props = {}, options: { kit?: boolean;
     } catch { /* falls through to fetch */ }
     // A keepalive fetch whose answer is never read stays open, and the page never goes idle: its body is cancelled.
     w.fetch(ROUTE, { method: "POST", body: payload, keepalive: true, headers: { "content-type": "application/json" } })
-      .then((response: Response) => response.body?.cancel()).catch(() => undefined);
+      .then((response: Response) => response.body?.cancel()).catch((): undefined => undefined);
   } finally {
     kitSending = false;
   }

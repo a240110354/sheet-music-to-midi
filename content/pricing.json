@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Three plans. Each paid plan also has an annual option billed once a year at ten months' price.",
+      "body": "Three plans.",
       "items": [
         {
           "title": "Free - for trying the converter on one or two scores",
@@ -56,16 +56,6 @@
             ],
             "status": "working",
             "recordKey": "plan-pages"
-          },
-          {
-            "cells": [
-              "Monthly price",
-              "$0",
-              "$6",
-              "$15"
-            ],
-            "status": "working",
-            "recordKey": "plan-monthly-price"
           },
           {
             "cells": [
