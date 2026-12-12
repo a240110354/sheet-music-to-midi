@@ -1,5 +1,5 @@
 {
-  "title": "Pricing - Sheet Music to MIDI",
+  "title": "Sheet Music to MIDI Converter Pricing - Free, Pro & Studio",
   "description": "Free conversion of five score pages a month. Pro at $6/month adds 100 pages, a score library and batch conversion. Studio at $15/month adds 400 pages. Cancel anytime.",
   "h1": "Pricing",
   "heroText": "Plans for everyone from a musician with one score to a teacher running a class through stacks of them. Every plan uses the same recognition, playback and correction; what changes is how much you can convert each month and what the site saves for you between visits.",
@@ -27,7 +27,7 @@
         },
         {
           "title": "Pro - for a student or player converting scores most weeks",
-          "body": "$6 a month, or $5 a month billed $60 yearly. First 10 days free for new customers, then $6/month. Cancel anytime. Keeps every conversion in your score library and batch-converts several scores in one go."
+          "body": "$6 a month, or $5 a month billed $60 yearly. First 10 days free for new customers, then the regular price starts. Cancel anytime. Keeps every conversion in your score library and batch-converts several scores in one go."
         },
         {
           "title": "Studio - for a teacher or arranger converting whole sets of scores",
@@ -115,7 +115,7 @@
   "faq": [
     {
       "question": "What is charged today on the Pro trial?",
-      "answer": "Nothing for the first 10 days if you are a new customer. The card is kept on file and $6/month starts on day 11; you can cancel before that and never pay. The trial terms are shown at checkout before any payment."
+      "answer": "The trial runs free. The card is kept on file and the plan's regular price starts on the day the trial ends; you can cancel before that and never pay. The trial terms are shown at checkout before any payment."
     },
     {
       "question": "Can I cancel my plan?",
@@ -127,7 +127,7 @@
     },
     {
       "question": "What counts as a page?",
-      "answer": "Each page of a score you convert counts as one page against the monthly allowance. A five-page piece uses five of the month's pages. The count resets at the start of each billing month."
+      "answer": "Each page of a score you convert counts as one page against the monthly allowance, and the count resets at the start of each billing month."
     },
     {
       "question": "Do I need an account to try it?",
@@ -184,7 +184,7 @@
             "name": "What is charged today on the Pro trial?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Nothing for the first 10 days if you are a new customer. The card is kept on file and $6/month starts on day 11; you can cancel before that and never pay."
+              "text": "The trial runs free. The card is kept on file and the plan's regular price starts on the day the trial ends; you can cancel before that and never pay."
             }
           },
           {

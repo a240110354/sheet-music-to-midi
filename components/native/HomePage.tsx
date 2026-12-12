@@ -30,6 +30,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     : null;
 
   const faq = content.faq ?? [];
+  const closing = content.sections.find((s) => s.id === "try-it");
 
   return (
     <>
@@ -37,20 +38,24 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main" className="site-container">
         <section className="hero">
           <h1>{content.h1}</h1>
+        </section>
+
+        <ScoreToMidiTool strings={t} offer={offer} />
+
+        <div className="hero-under">
           <p className="hero-lede"><CopyText text={content.heroText} /></p>
           <div className="hero-ctas">
             {content.ctas?.map((cta) => (
               <a key={`${cta.href}-${cta.label}`} className="ss-quiet" href={cta.href}>{cta.label}</a>
             ))}
           </div>
-        </section>
+        </div>
 
-        <ScoreToMidiTool strings={t} offer={offer} />
-
-        {content.sections.map((section) => {
+        {content.sections
+          .filter((section) => section.id !== "try-it")
+          .map((section) => {
           if (section.id === "how-it-works") return <StepsSection key={section.id} section={section} />;
           if (section.id === "limitations") return <CardsSection key={section.id} section={section} />;
-          if (section.id === "try-it") return <ClosingSection key={section.id} section={section} linkLabel={t.closingLink} />;
           return <ItemsSection key={section.id} section={section} />;
         })}
 
@@ -67,6 +72,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
+
+        {closing ? <ClosingSection section={closing} linkLabel={t.closingLink} /> : null}
       </main>
       <SiteFooter config={config} />
     </>

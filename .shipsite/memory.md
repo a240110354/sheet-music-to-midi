@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-12 · QA keeps finding: real-use-run:score-to-midi: the tool showed its error state 0.6 s after the start with water-lilies.jpg (6.2 MB) ("No staff lines found. This doesn't look like printed sheet music — try a clearer photo  — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_6a95cc02-97d)
 
 ## Lessons
 - 2026-12-11 · Attempt the home render_draft on the first turn of a run: the owner's Cloudflare browser daily allowance may be spent by late turns, and a render refused for it cannot be retried until the allowance resets. Also: check_d — why: Home render was refused four times with owner_browser_unavailable:daily_allowance_spent across turns 1-3, and two edit attempts failed on encoding/ambiguity before a read_draft-verified block applied. (from run_81edcb7e-46d)
