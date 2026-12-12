@@ -1,6 +1,6 @@
 {
   "title": "Sheet Music to MIDI - Free Online Converter",
-  "description": "Turn a photo or PDF of printed sheet music into MIDI free, in your browser. Play it back, fix notes, download MIDI and MusicXML. No install, no sign-up to start.",
+  "description": "Turn a photo or PDF of printed sheet music into MIDI free, in your browser. Scan sheet music to MIDI online, play it back, fix notes, download MIDI and MusicXML. No install, no sign-up to start.",
   "h1": "Convert sheet music to MIDI online",
   "heroText": "You have a score on paper or as a PDF and want to hear it. Upload it here, and on-device optical music recognition reads the printed notes and returns a MIDI file plus a MusicXML file. Playback runs right on the page, you can correct wrong notes before you download, and your first conversion needs no account.",
   "ctas": [
@@ -73,7 +73,7 @@
       "items": [
         {
           "title": "Printed notation only",
-          "body": "It reads typeset scores: books, prints and clean PDFs. Handwritten music and heavily marked-up scores will not convert reliably."
+          "body": "It takes PNG and JPEG images and PDF files, up to 12 MB a page. Handwritten music and heavily marked-up scores will not convert reliably."
         },
         {
           "title": "Phone photos can miss notes",
@@ -100,6 +100,14 @@
     }
   ],
   "faq": [
+    {
+      "question": "Can I convert a PDF of sheet music to MIDI?",
+      "answer": "Yes. Drop a PDF of printed sheet music on the page and the recognition reads it like a photo. Clean digital PDFs give the best results because the staff lines are crisp; scanned pages follow the scan's quality, so a straight, evenly lit scan converts far better than a crooked or shadowed one."
+    },
+    {
+      "question": "How do I scan sheet music to MIDI?",
+      "answer": "Yes — that is what this page does. Photograph or scan the printed page, upload it here, and on-device recognition turns it into a MIDI file you can play back, correct and download. No install and no account for your first conversion."
+    },
     {
       "question": "Does it work with handwritten music?",
       "answer": "No. The recognition reads printed notation: typeset scores, method books and clean PDFs. Handwriting, chalkboard-style notation and heavily annotated scores come out with too many wrong notes to be useful. For those, a transcription by ear or a human engraver is still the honest answer."
