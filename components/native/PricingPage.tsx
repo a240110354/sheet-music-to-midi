@@ -31,18 +31,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         </header>
         {sections.map((section) => {
           if (section.id === "plans") return <Plans key={section.id} section={section} />;
-          // Any section carrying a table renders as one: the plan comparison
-          // and the converter-cost table (what other tools charge today).
-          if (section.table)
-            return (
-              <Comparison
-                key={section.id}
-                section={section}
-                // Only the plan comparison marks its middle column; the
-                // converter-cost table is plain reference data.
-                tableClassName={section.id === "comparison" ? "compare-table compare-table--plans" : "compare-table"}
-              />
-            );
+          if (section.id === "comparison") return <Comparison key={section.id} section={section} />;
           if (section.id === "faq") return <BillingQuestions key={section.id} section={section} content={content} />;
           if (section.id === "cta") {
             return (
@@ -85,10 +74,7 @@ function Plans({ section }: { section: PageSection }) {
           const audience = dash === -1 ? "" : item.title.slice(dash + 3);
           return (
             <article className="plan" key={item.title}>
-              <h3 className="plan-name">
-                {name}
-                {item.comingSoon ? <span className="plan-soon">Coming soon</span> : null}
-              </h3>
+              <h3 className="plan-name">{name}</h3>
               {audience ? <p className="plan-audience">{audience}</p> : null}
               <p className="plan-terms">
                 <CopyText text={item.body} />
@@ -101,7 +87,7 @@ function Plans({ section }: { section: PageSection }) {
   );
 }
 
-function Comparison({ section, tableClassName = "compare-table" }: { section: PageSection; tableClassName?: string }) {
+function Comparison({ section }: { section: PageSection }) {
   const table = section.table;
   if (!table) return null;
   return (
@@ -111,7 +97,7 @@ function Comparison({ section, tableClassName = "compare-table" }: { section: Pa
         <CopyText text={section.body ?? ""} />
       </p>
       <div className="compare-wrap">
-        <table className={tableClassName}>
+        <table className="compare-table">
           <caption>
             {table.caption}
             {table.lastCheckedAt ? (

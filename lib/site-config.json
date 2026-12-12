@@ -210,17 +210,6 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
-    },
-    {
-      "path": "/methodology/",
-      "contentKey": "methodology",
-      "role": "guide",
-      "title": "Optical Music Recognition: How Sheet Music Becomes MIDI",
-      "description": "How our engine reads a scanned or PDF score step by step: staff-line detection, note recognition, pitch mapping, and fixing mistakes in the note editor.",
-      "index": true,
-      "navLabel": "How it works",
-      "lastModified": "2026-12-12",
-      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -231,10 +220,6 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
-    },
-    {
-      "label": "How it works",
-      "href": "/methodology/"
     }
   ],
   "navGroups": [],
@@ -839,10 +824,6 @@
         {
           "label": "Converter",
           "href": "/"
-        },
-        {
-          "label": "How it works",
-          "href": "/methodology/"
         },
         {
           "label": "Pricing",
