@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-12 · Resolved 2026-12: components/ShipsitePlanAction.tsx (checkout-retry chrome, data-shipsite-checkout-retry marker) was deleted and Layout.tsx renders plan actions as plain <div className="ss-plan-action">; free_first_entry (from run_ebc6d92a-eb7)
 - 2026-12-12 · The free_first_entry_points floor flags components/ShipsitePlanAction.tsx:54 (platform-owned, read-only): its retry-hint dedupe marker data-shipsite-checkout-retry substring-matches the floor's data-shipsite-checkout sca — why: run_build_check refuses while any floor stands, so every check on this site is held by a platform file, not by site code; only the platform renaming that attribute (e.g. data-shipsite-retry-hint) unblocks it. (from run_789e954d-171)
 - 2026-12-12 · QA keeps finding: real-use-run:score-to-midi: the tool showed its error state 0.6 s after the start with water-lilies.jpg (6.2 MB) ("No staff lines found. This doesn't look like printed sheet music — try a clearer photo  — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_6a95cc02-97d)
 

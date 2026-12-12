@@ -39,7 +39,6 @@ import "../app/frame.css";
 import { Children, Fragment, isValidElement } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { PageIndex } from "./PageIndex";
-import { ShipsitePlanAction } from "./ShipsitePlanAction";
 import { SiteEvents } from "./SiteEvents";
 
 /**
@@ -368,7 +367,7 @@ export function PlanCard({ name, price, period, terms, features, action, feature
       {terms ? <p className="ss-plan-terms">{inline(terms)}</p> : null}
       {features?.length ? <ul className="ss-plan-features">{features.map((feature, index) => <li key={index}>{inline(feature)}</li>)}</ul> : null}
       {children}
-      {action ? <ShipsitePlanAction>{action}</ShipsitePlanAction> : null}
+      {action ? <div className="ss-plan-action">{action}</div> : null}
     </article>
   );
 }
