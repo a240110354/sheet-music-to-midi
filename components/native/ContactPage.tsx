@@ -47,7 +47,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         )}
         {back ? (
           <p className="contact-back">
-            <a className="ss-secondary" href={back.href}>
+            <a className="ss-quiet" href={back.href}>
               {back.label}
             </a>
           </p>

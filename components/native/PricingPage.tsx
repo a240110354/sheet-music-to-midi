@@ -35,7 +35,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           if (section.id === "faq") return <BillingQuestions key={section.id} section={section} content={content} />;
           if (section.id === "cta") {
             return (
-              <section key={section.id} className="page-section">
+              <section key={section.id} id={section.id} className="page-section">
                 <h2>{section.title}</h2>
                 <p>
                   <CopyText text={section.body ?? ""} />
@@ -60,7 +60,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
 
 function Plans({ section }: { section: PageSection }) {
   return (
-    <section className="page-section">
+    <section className="page-section" id={section.id}>
       <h2>{section.title}</h2>
       <p>
         <CopyText text={section.body ?? ""} />
@@ -91,7 +91,7 @@ function Comparison({ section }: { section: PageSection }) {
   const table = section.table;
   if (!table) return null;
   return (
-    <section className="page-section">
+    <section className="page-section" id={section.id}>
       <h2>{section.title}</h2>
       <p>
         <CopyText text={section.body ?? ""} />
@@ -138,7 +138,7 @@ function Comparison({ section }: { section: PageSection }) {
 
 function BillingQuestions({ section, content }: { section: PageSection; content: NativeRouteProps["content"] }) {
   return (
-    <section className="page-section">
+    <section className="page-section" id={section.id}>
       <h2>{section.title}</h2>
       <p>
         <CopyText text={section.body ?? ""} />
