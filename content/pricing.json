@@ -1,25 +1,21 @@
 {
-  "title": "Sheet Music to MIDI Converter Pricing - Free, Pro & Studio",
-  "description": "Free conversion of five score pages a month. Pro at $6/month adds 100 pages, a score library and batch conversion. Studio at $15/month adds 400 pages. Cancel anytime.",
+  "title": "Pricing - Sheet Music to MIDI",
+  "description": "What sheet-music-to-MIDI converters cost, and how this free browser tool compares: five score pages a month, no sign-up, paid plans coming soon.",
   "h1": "Pricing",
-  "heroText": "Plans for everyone from a musician with one score to a teacher running a class through stacks of them. Every plan uses the same recognition, playback and correction; what changes is how much you can convert each month and what the site saves for you between visits.",
+  "heroText": "Sheet-music-to-MIDI converters mostly start around $5 a month or $19 once. This one converts free in your browser — five score pages a month, playback and correction on the page, no account needed. Below: what the other tools charge today, and what our paid plans will cost when they arrive.",
   "ctas": [
     {
       "label": "Start free",
       "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Three plans. Each paid plan also has an annual option billed once a year at ten months' price.",
+      "body": "The free plan is the whole product today. Pro and Studio are planned at the prices below — sales are not open yet — and each paid plan will also have an annual option billed once a year at ten months' price.",
       "items": [
         {
           "title": "Free - for trying the converter on one or two scores",
@@ -27,11 +23,13 @@
         },
         {
           "title": "Pro - for a student or player converting scores most weeks",
-          "body": "$6 a month, or $5 a month billed $60 yearly. First 10 days free for new customers, then the regular price starts. Cancel anytime. Keeps every conversion in your score library and batch-converts several scores in one go."
+          "body": "$6 a month, or $5 a month billed $60 yearly. Keeps every conversion in your score library and batch-converts several scores in one go. First 10 days free when sales open.",
+          "comingSoon": true
         },
         {
           "title": "Studio - for a teacher or arranger converting whole sets of scores",
-          "body": "$15 a month, or $12.50 a month billed $150 yearly. Everything in Pro, including the library and batch conversion, with priority email support."
+          "body": "$15 a month, or $12.50 a month billed $150 yearly. Everything in Pro, including the library and batch conversion, with priority email support.",
+          "comingSoon": true
         }
       ]
     },
@@ -42,6 +40,7 @@
       "table": {
         "caption": "Plan comparison",
         "columns": [
+          "",
           "Free",
           "Pro",
           "Studio"
@@ -102,9 +101,66 @@
       }
     },
     {
+      "id": "converters",
+      "title": "What other sheet-music-to-MIDI converters cost",
+      "body": "The tools ranking for this job already charge for it. Their figures below were read from their own pricing pages on 11 December 2026; ours is what you can use right now.",
+      "table": {
+        "caption": "Converter pricing compared",
+        "columns": [
+          "Converter",
+          "What it costs",
+          "Free tier",
+          "How it runs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "This tool (Sheet Music to MIDI)",
+              "$0. Paid plans coming soon.",
+              "5 pages a month, no sign-up",
+              "In your browser, on your own device"
+            ],
+            "status": "working",
+            "recordKey": "converter-this-tool"
+          },
+          {
+            "cells": [
+              "Soundslice",
+              "Plus $5 a month or $50 a year; Teacher $20 a month",
+              "2 scanned pages a month",
+              "In your browser"
+            ],
+            "status": "working",
+            "recordKey": "converter-soundslice"
+          },
+          {
+            "cells": [
+              "ScoreCloud",
+              "Plus $5.99 a month; Songwriter $11.99 a month; Pro $20.99 a month",
+              "10 saved songs",
+              "Desktop app and browser"
+            ],
+            "status": "working",
+            "recordKey": "converter-scorecloud"
+          },
+          {
+            "cells": [
+              "ScanScore",
+              "One-time desktop licence from $19",
+              "E-mail-gated trial scan",
+              "Windows, Mac or Android app"
+            ],
+            "status": "working",
+            "recordKey": "converter-scanscore"
+          }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
+    },
+    {
       "id": "faq",
-      "title": "Billing questions",
-      "body": "Short answers to what people ask before they pay."
+      "title": "Pricing questions",
+      "body": "Short answers to what people ask about cost and billing."
     },
     {
       "id": "cta",
@@ -114,8 +170,8 @@
   ],
   "faq": [
     {
-      "question": "What is charged today on the Pro trial?",
-      "answer": "The trial runs free. The card is kept on file and the plan's regular price starts on the day the trial ends; you can cancel before that and never pay. The trial terms are shown at checkout before any payment."
+      "question": "When can I buy Pro or Studio?",
+      "answer": "They are coming soon. The plans and prices are already fixed — $6 and $15 a month, each with an annual twin at ten months' price — and this page changes the moment checkout opens. Until then the whole site runs on the free plan, with no sign-up."
     },
     {
       "question": "Can I cancel my plan?",
@@ -154,25 +210,29 @@
             "@type": "Offer",
             "name": "Pro",
             "price": "6",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/PreOrder"
           },
           {
             "@type": "Offer",
             "name": "Pro yearly",
             "price": "60",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/PreOrder"
           },
           {
             "@type": "Offer",
             "name": "Studio",
             "price": "15",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/PreOrder"
           },
           {
             "@type": "Offer",
             "name": "Studio yearly",
             "price": "150",
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/PreOrder"
           }
         ]
       },
@@ -181,10 +241,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is charged today on the Pro trial?",
+            "name": "When can I buy Pro or Studio?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The trial runs free. The card is kept on file and the plan's regular price starts on the day the trial ends; you can cancel before that and never pay."
+              "text": "They are coming soon. The plans and prices are already fixed — $6 and $15 a month, each with an annual twin at ten months' price — and this page changes the moment checkout opens. Until then the whole site runs on the free plan, with no sign-up."
             }
           },
           {

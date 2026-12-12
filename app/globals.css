@@ -599,6 +599,18 @@ button:not(:disabled) { cursor: pointer; }
   background: var(--accent);
 }
 .plan-note { margin: 0; color: var(--text-soft); font-size: 0.92rem; }
+.plan-soon {
+  display: inline-block;
+  margin-inline-start: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
+}
 .plan-cta { margin-top: 6px; }
 .plan-cta .ss-secondary { min-height: 44px; display: inline-flex; align-items: center; }
 
@@ -624,8 +636,11 @@ button:not(:disabled) { cursor: pointer; }
 .compare-table thead th { border-top: none; color: var(--text); font-weight: 700; }
 .compare-table tbody th { font-weight: 600; color: var(--text); }
 .compare-table td { color: var(--text-soft); }
-.compare-table th:nth-child(3),
-.compare-table td:nth-child(3) { background: var(--accent-soft); }
+/* Only the plan comparison marks its recommended column (Pro, the third
+   cell: the first is the row-header column). The converter-cost table on
+   the same page shares the class but not the highlight. */
+.compare-table--plans th:nth-child(3),
+.compare-table--plans td:nth-child(3) { background: var(--accent-soft); }
 .compare-note { margin: 10px 0 0; color: var(--text-soft); font-size: 0.92rem; }
 
 .page-section { margin-top: 56px; }
