@@ -326,7 +326,9 @@ button:not(:disabled) { cursor: pointer; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.smtm-drop { display: grid; justify-items: center; gap: 12px; text-align: center; }
+/* Square corners: a drop zone is a field inside the tool's card, not a card within the card
+   (the rounded, bordered box inside the tool frame read as a nested card). */
+.smtm-drop { display: grid; justify-items: center; gap: 12px; text-align: center; border-radius: 0; }
 .smtm-drop-title { margin: 0; font-weight: 600; max-width: 26ch; text-wrap: balance; }
 .smtm-drop-note { margin: 0; color: var(--text-soft); font-size: 0.9rem; max-width: 34ch; }
 .smtm-choose { width: 100%; max-width: 320px; }
