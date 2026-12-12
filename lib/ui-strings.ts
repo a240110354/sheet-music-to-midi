@@ -22,6 +22,7 @@ const primary = {
   menuOpen: "Menu",
   menuClose: "Close menu",
   footerRights: "© {year} Sheet Music to MIDI. All rights reserved.",
+  lastUpdated: "Last updated {date}.",
 
   // Tool — input
   toolIntro: "Choose a page of printed music to hear it as MIDI.",

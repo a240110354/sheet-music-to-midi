@@ -31,6 +31,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   const faq = content.faq ?? [];
   const closing = content.sections.find((s) => s.id === "try-it");
+  // The newest "(read YYYY-MM-DD)" fact-check date in the copy, shown as a
+  // visible last-updated line (it also feeds the page's JSON-LD dateModified).
+  const updated = content.sections
+    .flatMap((s) => (s.items ?? []).map((i) => i.body.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? null))
+    .filter((d): d is string => d !== null)
+    .sort()
+    .at(-1) ?? null;
+  const updatedLabel = updated ? t.lastUpdated.replace("{date}", updated) : null;
 
   return (
     <>
@@ -49,6 +57,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               <a key={`${cta.href}-${cta.label}`} className="ss-quiet" href={cta.href}>{cta.label}</a>
             ))}
           </div>
+          {updatedLabel ? (
+            <p className="ss-hint">
+              <time dateTime={updated ?? undefined}>{updatedLabel}</time>
+            </p>
+          ) : null}
         </div>
 
         {content.sections
