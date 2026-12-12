@@ -1,0 +1,62 @@
+{
+  "title": "Contact Sheet Music to MIDI",
+  "description": "Write about a result that looks wrong, a missing feature, a billing question or a privacy request. The contact form reaches the person who runs this site directly.",
+  "h1": "Contact Sheet Music to MIDI",
+  "heroText": "The form below reaches the person who runs Sheet Music to MIDI, and every message is read. Say what you were doing in the tool and what you expected, and most questions are answered in one reply.",
+  "ctas": [
+    {
+      "label": "Back to the converter",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "A few details in your first message make the answer fast.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Name the pdf sheet music you scanned, the passage that came out wrong, and the notes you expected. A wrong measure in the MIDI file is easy to fix once we can reproduce it."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you tried and what you wanted the online converter to do. Requests go straight into the work list."
+        },
+        {
+          "title": "Billing or a plan question",
+          "body": "Say which plan you are on and what happened at checkout. [Pricing](/pricing/) shows what each plan costs today."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Ask us to delete a message you sent or data tied to your account. The [privacy policy](/privacy/) lists what we keep."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Three things sit outside what we can do, each said once here.",
+      "items": [
+        {
+          "title": "Other apps",
+          "body": "We cannot support Soundslice, ScanScore, ScoreCloud or any other sheet music scanner; ask its own maker."
+        },
+        {
+          "title": "Permission to copy music",
+          "body": "We cannot say whether you may redistribute a copyrighted score. Ask the rights holder."
+        },
+        {
+          "title": "Transcription by ear",
+          "body": "We convert what the printed page shows. We cannot type out a piece from a recording for you."
+        }
+      ]
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Replies go to the address you type into the form, so double-check it. There is no ticket queue and no phone line: the form is the way in, and it goes only to this site's owner."
+    }
+  ]
+}

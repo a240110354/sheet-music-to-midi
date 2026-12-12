@@ -1,0 +1,145 @@
+// The home page: the converter leads, then the page answers what a first-time
+// visitor asks — how it works, what it does honestly and well, where it
+// struggles — and ends back at the tool. Copy comes from content/home.json
+// (frozen); every word the page's own code writes comes from lib/ui-strings.
+
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import type { PaywallOffer } from "@/components/Paywall";
+import type { PageSection } from "@/lib/content";
+import { uiStringsFor } from "@/lib/ui-strings";
+import ScoreToMidiTool from "./score-to-midi/ScoreToMidiTool";
+import { CopyText } from "./CopyText";
+import type { NativeRouteProps } from "./registry";
+
+export default function HomePage({ content, config }: NativeRouteProps) {
+  const t = uiStringsFor(config.language);
+
+  // Sales are paused this launch (free-first launch: Google sign-in keys and
+  // the payment platform are not wired yet — lib/site-config.json). When the
+  // owner opens them, this offer — the pricing contract's entry tier, Pro
+  // with its 10-day free trial — turns the tool's limit and result cards on
+  // by itself; nothing else on the page changes.
+  const offer: PaywallOffer | null = config.publicSalesAllowed === true
+    ? {
+        id: "pro-trial",
+        tierId: "pro",
+        button: t.offerButton,
+        terms: t.offerTerms,
+        href: "/api/pay/checkout?plan=pro&offer=pro-trial",
+      }
+    : null;
+
+  const faq = content.faq ?? [];
+
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main" className="site-container">
+        <section className="hero">
+          <h1>{content.h1}</h1>
+          <p className="hero-lede"><CopyText text={content.heroText} /></p>
+          <div className="hero-ctas">
+            {content.ctas?.map((cta) => (
+              <a key={`${cta.href}-${cta.label}`} className="ss-quiet" href={cta.href}>{cta.label}</a>
+            ))}
+          </div>
+        </section>
+
+        <ScoreToMidiTool strings={t} offer={offer} />
+
+        {content.sections.map((section) => {
+          if (section.id === "how-it-works") return <StepsSection key={section.id} section={section} />;
+          if (section.id === "limitations") return <CardsSection key={section.id} section={section} />;
+          if (section.id === "try-it") return <ClosingSection key={section.id} section={section} linkLabel={t.closingLink} />;
+          return <ItemsSection key={section.id} section={section} />;
+        })}
+
+        {faq.length > 0 ? (
+          <section className="home-section">
+            <h2>{t.faqTitle}</h2>
+            <div className="faq-list">
+              {faq.map((item) => (
+                <div key={item.question}>
+                  <h3>{item.question}</h3>
+                  <p><CopyText text={item.answer} /></p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
+
+function ItemsSection({ section }: { section: PageSection }) {
+  return (
+    <section className="home-section" id={section.id}>
+      <h2>{section.title}</h2>
+      {section.body ? <p className="section-body"><CopyText text={section.body} /></p> : null}
+      {section.items?.length ? (
+        <div className="explain-grid">
+          {section.items.map((item) => (
+            <div key={item.title} className="explain-item">
+              <h3>{item.title}</h3>
+              <p><CopyText text={item.body} /></p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+function StepsSection({ section }: { section: PageSection }) {
+  return (
+    <section className="home-section" id={section.id}>
+      <h2>{section.title}</h2>
+      {section.body ? <p className="section-body"><CopyText text={section.body} /></p> : null}
+      {section.steps?.length ? (
+        <ol className="steps">
+          {section.steps.map((step) => (
+            <li key={step.title}>
+              <div>
+                <h3>{step.title}</h3>
+                <p><CopyText text={step.body} /></p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </section>
+  );
+}
+
+function CardsSection({ section }: { section: PageSection }) {
+  return (
+    <section className="home-section" id={section.id}>
+      <h2>{section.title}</h2>
+      {section.body ? <p className="section-body"><CopyText text={section.body} /></p> : null}
+      {section.items?.length ? (
+        <div className="cards-grid">
+          {section.items.map((item) => (
+            <div key={item.title} className="card-item">
+              <h3>{item.title}</h3>
+              <p><CopyText text={item.body} /></p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+function ClosingSection({ section, linkLabel }: { section: PageSection; linkLabel: string }) {
+  return (
+    <section className="home-section" id={section.id}>
+      <h2>{section.title}</h2>
+      {section.body ? <p className="section-body"><CopyText text={section.body} /></p> : null}
+      <div className="closing-link">
+        <a className="ss-primary" href="#converter">{linkLabel}</a>
+      </div>
+    </section>
+  );
+}
