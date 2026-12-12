@@ -29,15 +29,19 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           <div className="contact-card">
             <ContactForm t={t} />
           </div>
-          {first ? <AsideList section={first} /> : null}
+          {first ? <AsideList id={first.id} section={first} /> : null}
         </div>
         {rest.map((section) =>
           section.items?.length ? (
-            <section key={section.id} className="page-section">
+            <section key={section.id} id={section.id} className="page-section">
               <AsideList section={section} />
             </section>
           ) : (
-            <section key={section.id} className="page-section contact-next">
+            <section
+              key={section.id}
+              id={section.id}
+              className="page-section contact-next"
+            >
               <h2>{section.title}</h2>
               <p>
                 <CopyText text={section.body ?? ""} />
@@ -58,9 +62,9 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   );
 }
 
-function AsideList({ section }: { section: PageSection }) {
+function AsideList({ id, section }: { id?: string; section: PageSection }) {
   return (
-    <aside className="contact-aside">
+    <aside id={id} className="contact-aside">
       <h2>{section.title}</h2>
       <p>
         <CopyText text={section.body ?? ""} />
