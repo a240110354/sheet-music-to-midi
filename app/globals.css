@@ -220,11 +220,11 @@ button:not(:disabled) { cursor: pointer; }
 /* ------------------------------------------------------------------ */
 /* Home: hero leads with the tool; sections follow the visitor's arc.  */
 /* ------------------------------------------------------------------ */
-.hero { padding-block: 44px 26px; }
+.hero { padding-block: 18px 14px; }
 .hero h1 {
   margin: 0 0 12px;
   font-size: clamp(1.9rem, 3.6vw, 2.6rem);
-  max-width: 26ch;
+  text-align: center;
   text-wrap: balance;
 }
 .hero-lede {
@@ -294,6 +294,7 @@ button:not(:disabled) { cursor: pointer; }
 .card-item h3 { margin: 0 0 6px; font-size: 1.08rem; }
 .card-item p { margin: 0; color: var(--text-soft); text-wrap: pretty; }
 
+.faq-section { max-width: 74ch; margin-inline: auto; }
 .faq-list { display: grid; gap: 18px; margin-top: 22px; max-width: 74ch; }
 .faq-list h3 { margin: 0 0 4px; font-size: 1.08rem; }
 .faq-list p { margin: 0; color: var(--text); text-wrap: pretty; }
@@ -327,6 +328,20 @@ button:not(:disabled) { cursor: pointer; }
 /* Square corners: a drop zone is a field inside the tool's card, not a card within the card
    (the rounded, bordered box inside the tool frame read as a nested card). */
 .smtm-drop { display: grid; justify-items: center; gap: 12px; text-align: center; border-radius: 0; }
+/* First screen is the tool (frame.css .ss-hero-tool pattern): under the one-line H1, the upload area
+   grows into the room so the tool card is the page's subject (~35% of 1440×900) in the idle state. */
+@media (min-width: 701px) {
+  .smtm[data-state="idle"] .smtm-drop { min-block-size: clamp(14rem, 48svh, 30rem); }
+}
+/* The five steps read beside the files table: no half-empty screen, one anchor for the scanning eye. */
+.steps-flow { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; align-items: start; }
+@media (max-width: 760px) {
+  .steps-flow { grid-template-columns: minmax(0, 1fr); }
+}
+.steps-flow .home-figure { margin-top: 0; }
+.home-figure { margin: 22px 0 0; }
+.home-figure img { max-width: 100%; height: auto; border-radius: var(--radius-inner); }
+.home-figure figcaption { margin-top: 8px; color: var(--text-soft); font-size: 0.9rem; }
 .smtm-drop-title { margin: 0; font-weight: 600; max-width: 26ch; text-wrap: balance; }
 .smtm-drop-note { margin: 0; color: var(--text-soft); font-size: 0.9rem; max-width: 34ch; }
 .smtm-choose { width: 100%; max-width: 320px; }
@@ -466,7 +481,7 @@ button:not(:disabled) { cursor: pointer; }
   font-size: var(--text-display);
   text-wrap: balance;
 }
-.page-lede { margin: 0; color: var(--text-soft); font-size: 1.12rem; max-width: 66ch; text-wrap: pretty; }
+.page-lede { margin: 0; color: var(--text-soft); font-size: 1.12rem; max-width: 56ch; text-wrap: pretty; }
 .page-lede a { color: var(--accent); }
 
 .visually-hidden {
@@ -478,8 +493,10 @@ button:not(:disabled) { cursor: pointer; }
   white-space: nowrap;
 }
 
-/* Documents: privacy, terms, cookie policy, refunds. */
-.doc { max-width: 74ch; padding-bottom: 8px; }
+/* Documents: privacy, terms, cookie policy, refunds. The 52ch measure keeps
+   body lines inside the 45–75-character reading range (this face fits ~1.3
+   characters per ch). */
+.doc { max-width: 52ch; padding-bottom: 8px; }
 .doc-section { margin-top: 44px; }
 .doc-section h2 { margin: 0 0 10px; font-size: 1.35rem; text-wrap: balance; }
 .doc-body { margin: 0; text-wrap: pretty; }
@@ -624,6 +641,9 @@ button:not(:disabled) { cursor: pointer; }
 .compare-table td { color: var(--text-soft); }
 .compare-table th:nth-child(3),
 .compare-table td:nth-child(3) { background: var(--accent-soft); }
+/* Home's own tables carry no recommended column, so no column is lit. */
+.compare-table-plain th:nth-child(3),
+.compare-table-plain td:nth-child(3) { background: none; }
 .compare-note { margin: 10px 0 0; color: var(--text-soft); font-size: 0.92rem; }
 
 .page-section { margin-top: 56px; }

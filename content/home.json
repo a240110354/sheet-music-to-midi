@@ -2,7 +2,7 @@
   "title": "Sheet Music to MIDI - Free Online Converter",
   "description": "Turn a photo or PDF of printed sheet music to MIDI free, in your browser. Play it back, fix wrong notes, download MIDI and MusicXML. No install, no sign-up.",
   "h1": "Convert sheet music to MIDI online",
-  "heroText": "You have a score on paper or as a PDF and want to hear it. Upload it here, and on-device [optical music recognition](/methodology/) reads the printed notes and returns a MIDI file plus a MusicXML file. Playback runs right on the page, you can correct wrong notes before you download, and your first conversion needs no account.",
+  "heroText": "You have a score on paper or as a PDF and want to hear it. Upload it here to turn sheet music to MIDI in one pass: on-device [optical music recognition](/methodology/) reads the printed notes and returns a MIDI file plus a MusicXML file. Playback runs right on the page, you can correct wrong notes before you download, and your first conversion needs no account.",
   "ctas": [
     {
       "label": "Convert a score now",
@@ -62,9 +62,17 @@
         },
         {
           "title": "Download MIDI and MusicXML",
-          "body": "The MIDI file plays your score anywhere MIDI plays. The MusicXML export opens in music notation software such as MuseScore, Sibelius or Finale, where you can transpose midi parts, edit voices and engrave the piece properly."
+          "body": "Both files download together: the MIDI to play anywhere MIDI plays, the MusicXML to open in notation software and edit properly."
         }
       ],
+      "table": {
+        "caption": "What one conversion returns",
+        "columns": ["File", "Opens in", "Good for"],
+        "rows": [
+          { "cells": ["MIDI (.mid)", "Any MIDI player or DAW", "Hearing the score, transposing it in an editor"] },
+          { "cells": ["MusicXML (.xml)", "MuseScore, Sibelius, Finale", "Editing voices, transposing parts, engraving the piece properly"] }
+        ]
+      },
       "image": {
         "src": "/images/score-on-desk.png",
         "alt": "A page of printed sheet music open on a desk in front of the musician reading it",
@@ -90,18 +98,27 @@
         },
         {
           "title": "How it compares",
-          "body": "Desktop optical music recognition programs sell recognition as an install, from $19 one-time ([ScanScore](https://scanscore.com/pricing/), read 2026-12-11); online, [Soundslice](https://www.soundslice.com/plans/) caps its free plan at 2 scanned pages a month (read 2026-12-11). Here the recognition runs free on your device, five pages a month, and every conversion is playable and correctable on the page before download."
+          "body": "Desktop recognition sells as a desktop install; online converters meter their free pages. The table lines this page up against both, on where the work runs and what it costs."
         },
         {
           "title": "Found a wrong result?",
           "body": "If a conversion comes out clearly wrong, [tell us what you converted and what you expected](/contact/) and we will look at it."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Where this page sits next to a desktop install and an online free plan",
+        "columns": ["This page", "ScanScore (desktop install)", "Soundslice (online free plan)"],
+        "rows": [
+          { "cells": ["Where recognition runs", "On your device, in the browser — the score never leaves it", "On your computer, after an install", "Online"] },
+          { "cells": ["What recognition costs", "Free, and every conversion is playable and correctable on the page before download", "$19 one-time (read 2026-12-11)", "Paid plans; the free plan is capped at 2 scanned pages a month (read 2026-12-11)"] }
+        ],
+        "lastCheckedAt": "2026-12-11"
+      }
     },
     {
       "id": "try-it",
       "title": "Ready to hear your score?",
-      "body": "Scroll up, add a page, and press play."
+      "body": "Scroll up, add a page, and press play. Sheet music to MIDI conversion here stays on this one tab — recognition, playback, correction and download all run in your browser, so there is no upload wait and nothing to install."
     }
   ],
   "faq": [
@@ -111,7 +128,7 @@
     },
     {
       "question": "How do I scan sheet music to MIDI?",
-      "answer": "Yes — that is what this page does. Photograph or scan the printed page, upload it here, and on-device recognition turns it into a MIDI file you can play back, correct and download. No install and no account for your first conversion."
+      "answer": "Yes — scanning sheet music to MIDI is exactly what this page does. Photograph or scan the printed page, upload it here, and on-device recognition turns it into a MIDI file you can play back, correct and download. No install and no account for your first conversion."
     },
     {
       "question": "Does it work with handwritten music?",

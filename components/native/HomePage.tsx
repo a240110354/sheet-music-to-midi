@@ -5,7 +5,7 @@
 
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { PaywallOffer } from "@/components/Paywall";
-import type { PageSection } from "@/lib/content";
+import type { PageSection, PageTable } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ScoreToMidiTool from "./score-to-midi/ScoreToMidiTool";
 import { CopyText } from "./CopyText";
@@ -34,7 +34,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   // The newest "(read YYYY-MM-DD)" fact-check date in the copy, shown as a
   // visible last-updated line (it also feeds the page's JSON-LD dateModified).
   const updated = content.sections
-    .flatMap((s) => (s.items ?? []).map((i) => i.body.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? null))
+    .flatMap((s) => [
+      ...((s.items ?? []).map((i) => i.body.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? null)),
+      ...((s.table?.rows ?? []).map((r) => r.cells.join(" ").match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? null)),
+      s.table?.lastCheckedAt ?? null,
+    ])
     .filter((d): d is string => d !== null)
     .sort()
     .at(-1) ?? null;
@@ -73,7 +77,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         })}
 
         {faq.length > 0 ? (
-          <section className="home-section">
+          <section className="home-section faq-section">
             <h2>{t.faqTitle}</h2>
             <div className="faq-list">
               {faq.map((item) => (
@@ -117,6 +121,7 @@ function StepsSection({ section }: { section: PageSection }) {
     <section className="home-section" id={section.id}>
       <h2>{section.title}</h2>
       {section.body ? <p className="section-body"><CopyText text={section.body} /></p> : null}
+      <div className="steps-flow">
       {section.steps?.length ? (
         <ol className="steps">
           {section.steps.map((step) => (
@@ -135,6 +140,8 @@ function StepsSection({ section }: { section: PageSection }) {
           {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
         </figure>
       ) : null}
+      </div>
+      {section.table ? <SectionTable table={section.table} /> : null}
     </section>
   );
 }
@@ -154,7 +161,46 @@ function CardsSection({ section }: { section: PageSection }) {
           ))}
         </div>
       ) : null}
+      {section.table ? <SectionTable table={section.table} /> : null}
     </section>
+  );
+}
+
+function SectionTable({ table }: { table: PageTable }) {
+  return (
+    <div className="compare-wrap">
+      <table className="compare-table compare-table-plain">
+        <caption>
+          {table.caption}
+          {table.lastCheckedAt ? (
+            <span className="compare-checked">
+              <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+            </span>
+          ) : null}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" className="compare-rowhead" aria-label="Detail" />
+            {table.columns.map((column) => (
+              <th key={column} scope="col">{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row.cells[0]}>
+              {row.cells.map((cell, index) =>
+                index === 0 ? (
+                  <th key={index} scope="row">{cell}</th>
+                ) : (
+                  <td key={index}>{cell}</td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
