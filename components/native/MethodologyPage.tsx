@@ -32,6 +32,9 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
         </header>
         {sections.map((section) => (
           <section key={section.id} id={section.id} className="page-section">
+            {(section.aliases ?? []).map((alias) => (
+              <span key={alias} id={alias} aria-hidden="true" />
+            ))}
             <h2>{section.title}</h2>
             {section.body ? (
               <p>
