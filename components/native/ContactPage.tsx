@@ -24,6 +24,13 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           <p className="page-lede">
             <CopyText text={content.heroText} />
           </p>
+          {content.dateModified ? (
+            <p className="ss-hint">
+              <time dateTime={content.dateModified}>
+                {t.lastUpdated.replace("{date}", content.dateModified)}
+              </time>
+            </p>
+          ) : null}
         </header>
         <div className="contact-grid">
           <div className="contact-card">

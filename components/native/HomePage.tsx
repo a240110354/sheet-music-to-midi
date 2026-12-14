@@ -129,6 +129,12 @@ function StepsSection({ section }: { section: PageSection }) {
           ))}
         </ol>
       ) : null}
+      {section.image ? (
+        <figure className="home-figure">
+          <img src={section.image.src} alt={section.image.alt} width={480} loading="lazy" />
+          {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
+        </figure>
+      ) : null}
     </section>
   );
 }
