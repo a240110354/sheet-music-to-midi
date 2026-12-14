@@ -1,131 +1,128 @@
 {
   "title": "Optical Music Recognition: How Sheet Music Becomes MIDI",
-  "description": "How our engine reads a scanned or PDF score step by step: staff-line detection, note recognition, pitch mapping, and fixing mistakes in the note editor.",
-  "h1": "Optical Music Recognition: How a Score Becomes MIDI",
-  "heroText": "Optical music recognition is the craft of teaching a computer to read a picture of a score the way you read it: find the staves, find the notes, work out what pitch and length each one has. This page walks through exactly how our converter does that, where it struggles, and how you fix the odd wrong note before you download.",
+  "description": "How optical music recognition reads staff lines, notes and rhythm from a printed score or PDF and turns it into MIDI you can play, correct and edit — explained plainly.",
+  "h1": "Optical Music Recognition: How Sheet Music Becomes MIDI",
+  "heroText": "Optical music recognition is a program that looks at a picture of a score and works out which notes it shows. Here is how that pipeline runs on this site — what the engine reads, where it struggles, and how you check and fix its output before anything is exported.",
   "ctas": [
     {
-      "label": "Try it on your own score",
+      "label": "Convert a score",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See what it costs",
-      "href": "/pricing/"
     }
   ],
   "sections": [
     {
-      "id": "what-is-omr",
-      "title": "What optical music recognition is",
-      "body": "Optical music recognition (OMR) is software that reads an image of printed music and works out which notes, rhythms and other markings it contains. It is the sheet-music cousin of the text recognition in a scanner app: pixels go in, musical meaning comes out. The converter on this site runs the whole recognition process on your own device, inside your browser tab — the score is never sent anywhere."
-    },
-    {
-      "id": "steps",
-      "title": "The conversion, step by step",
-      "body": "Every conversion follows the same five steps, usually in seconds.",
+      "id": "pipeline",
+      "title": "From image to MIDI: the pipeline",
+      "body": "Nothing is installed and nothing leaves your device: the recognition runs in your browser. The same five steps run for every score.",
       "items": [
         {
-          "title": "1. Your score goes in",
-          "body": "You upload an image or a PDF of a printed score."
+          "title": "1. Upload or photograph the score",
+          "body": "The converter accepts an image or a PDF. It straightens the page and finds where the music starts."
         },
         {
-          "title": "2. Staff-line detection",
-          "body": "The engine finds the staves — the horizontal five-line systems — and everything that belongs to each one."
+          "title": "2. Run recognition",
+          "body": "The engine maps the symbols on the page into notes, producing an editable score right on the page."
         },
         {
-          "title": "3. Note-head recognition",
-          "body": "On each staff it locates the note heads, stems, beams, rests, clefs and other symbols."
+          "title": "3. Preview playback",
+          "body": "You hear the recognized score as MIDI in the browser before you decide anything. This is deliberate: the result is visible and audible before any payment."
         },
         {
-          "title": "4. Pitch and rhythm mapping",
-          "body": "Each note head's position against the staff lines becomes a pitch; its shape and beams become its duration."
+          "title": "4. Correct errors if needed",
+          "body": "Notes the engine is unsure about are flagged, and you fix them on the page. The next section on correction shows how."
         },
         {
-          "title": "5. MIDI and MusicXML out",
-          "body": "The recognized score is assembled and offered as a MIDI and a MusicXML file, playable on the page first."
+          "title": "5. Download MIDI or MusicXML",
+          "body": "The finished file opens in another editor — a player, a DAW, or notation software."
         }
       ]
     },
     {
-      "id": "plain-words",
-      "title": "What those steps actually mean",
-      "body": "No jargon left undefined — here is each stage in everyday terms.",
+      "id": "what-the-engine-reads",
+      "title": "What the engine reads, in order",
+      "body": "Recognition is layered: each stage depends on the one before it. If an early stage fails, everything after it inherits the error.",
       "items": [
         {
-          "title": "Staff-line detection: finding the lines",
-          "body": "Printed music is built on groups of five long horizontal lines called staves (one staff per hand or instrument). The engine scans the page for those line patterns first, because until it knows where the staves are, it doesn't know where notes can possibly sit. It then imagines the lines away — erasing them from its internal picture — so only the symbols remain, standing on empty ground."
+          "title": "Staff lines",
+          "body": "First the engine finds the five-line staves. They anchor everything: pitch is measured against them, so a broken or skewed staff line distorts every note on it."
         },
         {
-          "title": "Note-head recognition: finding the notes",
-          "body": "A note head is the round or oval blob at the centre of a note; hollow heads and filled heads mean different note lengths, and beams are the thick bars joining groups of fast notes. The engine matches the shapes it finds against everything it knows printed music looks like, the same way you recognise a letter at a glance rather than measuring it."
+          "title": "Note heads",
+          "body": "Next come the note heads themselves — filled, hollow, whole. These carry the pitch positions."
         },
         {
-          "title": "Pitch mapping: reading the height",
-          "body": "On a staff, the vertical position of a note head is its pitch: a head sitting on the second line from the bottom is one specific key, a head in the gap above it is the next key up. The engine measures each head's height against its staff, reads the clef (the symbol at the start that names which keys the lines stand for), and assigns every note its key. Rhythm comes from the head's shape — filled, hollow, with or without a stem or beam."
+          "title": "Stems and beams",
+          "body": "Then the stems attached to those heads and the beams joining them. This is where durations come from: a single beam means eighth notes, a double beam sixteenths, and so on."
+        },
+        {
+          "title": "Pitch and rhythm",
+          "body": "Finally the engine combines the layers: vertical position against the staff gives each note its pitch, and stems, beams, dots and flags give it its duration. Clefs and key signatures resolve the pitch names."
+        }
+      ]
+    },
+    {
+      "id": "image-quality",
+      "title": "Why printed scores recognize more cleanly than photos",
+      "body": "The engine is reading shapes against the staff lines, so it does best when those shapes are sharp, straight and evenly dark. A PDF of engraved music is exactly that: the staff lines are mathematically straight, the contrast is uniform, and there is nothing between the symbols. A photograph adds skew, shadows, page curl and uneven ink, and each of those lands hardest on the earliest stage — the staff detection — so the damage spreads.",
+      "items": [
+        {
+          "title": "Photograph the page flat",
+          "body": "Lay the page on a flat surface and shoot from directly above, not at an angle. A warped or tilted staff line is the most common cause of a page full of wrong pitches."
+        },
+        {
+          "title": "Light it evenly",
+          "body": "Avoid shadows from your hand, phone or a side lamp. Even, diffused light keeps the ink one shade of dark instead of several."
+        },
+        {
+          "title": "Fill the frame with the page",
+          "body": "Get close enough that the staff lines are thick and crisp on the image, and crop out the desk, hands and background."
+        },
+        {
+          "title": "Prefer a scan or a PDF when you have one",
+          "body": "If the score exists as a PDF or you have access to a scanner, use it. It skips every problem a camera introduces."
         }
       ]
     },
     {
       "id": "accuracy",
-      "title": "When recognition works well, and when it doesn't",
-      "body": "Honest answer: it depends on the score. The engine was built around cleanly printed music, and it says so when it is unsure.",
+      "title": "Accuracy and its honest limits",
+      "body": "Clean, engraved printed music converts well. Handwritten copies, dense piano reductions, facsimiles of old engravings and heavily marked-up scores convert noticeably worse, because every irregularity lands on the early stages of the pipeline. No optical music recognition — desktop, open-source or browser-based — reads those pages perfectly, and this one does not claim to.",
       "items": [
         {
-          "title": "Converts well",
-          "body": "Clean printed scores: sharp scan or photo, even spacing between notes, straight pages, standard engraving. Think published method books, classical editions and neat PDF exports."
+          "title": "Typical misreads",
+          "body": "When the engine errs, it errs most often on duration: beamed groups read as the wrong note value, ties get dropped, and dotted rhythms come out straight. Occasional octave errors and a missing or extra note in dense chords also happen. Pitch on clear printed staves is its strongest layer."
         },
         {
-          "title": "Hard or unreliable",
-          "body": "Very dense staves where symbols nearly touch, handwritten music, and pages shot at an angle or curved like the inside of a book. Skew and curvature shift every note's height, and shifted height means wrong pitch."
-        },
-        {
-          "title": "What happens when it is unsure",
-          "body": "Notes the engine cannot read with confidence are flagged in the result. A flagged note is a question for you to answer, never a guess presented as correct — you hear it in playback and decide."
+          "title": "Low confidence is flagged, not smoothed over",
+          "body": "Where the engine cannot read a symbol with confidence, it marks the note for your review instead of presenting a guess as correct. A flagged note is the method being honest with you; an unflagged wrong note would be the method pretending otherwise."
         }
       ]
     },
     {
-      "id": "fixing-mistakes",
-      "title": "Fixing the odd wrong note",
-      "body": "Recognition gets you 95% of the way; the on-page note editor gets you the rest. The fix takes about a minute.",
-      "items": [
-        {
-          "title": "Hear it",
-          "body": "Play the converted score on the page. Your ear finds the wrong note faster than your eyes — a clanger jumps out of a melody you know."
-        },
-        {
-          "title": "Spot it",
-          "body": "Stop where it sounded wrong and look at the recognized notes there, including any the engine flagged as low-confidence."
-        },
-        {
-          "title": "Correct it",
-          "body": "Click the note and move it to the right pitch, or change its duration if a rhythm came out short or long. Repeat until the playback matches the paper."
-        },
-        {
-          "title": "Export again",
-          "body": "Download the corrected MIDI or MusicXML. The download always reflects what is on the page, edits included."
-        }
-      ]
+      "id": "correction",
+      "title": "Fixing the few notes it got wrong",
+      "body": "The recognized score arrives on the page as an editable score, not a finished file. Flagged notes show you where to look first, and playback tells your ear what your eyes might miss: a wrong duration sounds wrong even when it looks plausible. You click the note in question, correct its pitch or duration, replay, and move on. In practice on clean printed scores this is a handful of edits, not a re-entry of the piece — which is the whole point of the method. Conversion, playback and correction are all part of the free tier; heavier monthly use maps to the plans on the [pricing page](/pricing/)."
     },
     {
-      "id": "version",
-      "title": "Which engine this page describes",
-      "body": "Recognition improves release by release, so this page describes the engine as it stood at this page's last update: 2026-12-11. Whenever the recognition engine ships a new version, we re-read this page and move the date. If the converter's behaviour and this page ever disagree, trust the converter — and expect this page to catch up on the next revision."
+      "id": "midi-vs-musicxml",
+      "title": "When MIDI fits, and when to also take MusicXML",
+      "body": "MIDI is note and timing data: it plays, it transposes, it drops into a band file or a DAW as a starting track. If your goal is hearing the piece, practicing along, transposing it to another key or handing a part to a band, MIDI alone is the right export. MusicXML carries the same notes plus the notation — key signatures, markings, layout intent — so notation software can open it as a score you can re-engrave and print. When your destination is notation software, take both: MIDI to check by ear, MusicXML to edit on the page. Both download from the same result."
+    },
+    {
+      "id": "sources",
+      "title": "Sources and verification",
+      "body": "The method here is built on published, open optical music recognition research — the same family of staff detection and symbol recognition techniques as the local open-source OMR tools musicians have used for years — running as a browser application instead of a desktop install. What is claimed on this page is deliberately narrow. The pipeline steps, what the engine reads and in what order, and the free tier's playback-before-payment are facts about this product. The limits — worse results on handwriting and old engravings, durations as the most common misread — are stated as limits, not averaged into a blanket accuracy number, because no verified figure exists to state. Where the site has no measurement, it says so rather than inventing one."
     }
   ],
   "faq": [
     {
-      "question": "Does my score leave my device?",
-      "answer": "No. The whole pipeline described above runs in your browser tab, so the image or PDF stays on your machine from upload to download."
+      "question": "Does it work on handwritten music?",
+      "answer": "Not reliably. The method is built for engraved printed music and clean scans of it. Handwritten copies have irregular staff lines and note shapes, which is precisely what the early stages of the pipeline depend on, so handwritten pages are among the scores this tool converts worst rather than best."
     },
     {
-      "question": "Why does handwriting fail?",
-      "answer": "The engine recognises printed symbols by matching them against the shapes of standard music engraving. Handwriting breaks every one of those shapes: heads are uneven, stems lean, spacing is irregular, so there is no reliable pattern to match. Hand-copied scores are best retyped or read off a cleanly printed edition instead."
-    },
-    {
-      "question": "A note sounds wrong but isn't flagged. Can I still trust it?",
-      "answer": "Flags catch what the engine doubts, not what it gets quietly wrong. That's why playback exists: trust your ear over both the flags and the silence between them, and correct anything that sounds off in the note editor before you export."
+      "question": "Can I convert an audio recording instead of sheet music?",
+      "answer": "No. Optical music recognition reads images of scores; it does not transcribe audio. Turning a recording into MIDI is a different problem entirely, and this site does not attempt it."
     }
   ]
 }

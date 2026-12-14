@@ -210,6 +210,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "Optical Music Recognition: How Sheet Music Becomes MIDI",
+      "description": "How optical music recognition reads staff lines, notes and rhythm from a printed score or PDF and turns it into MIDI you can play, correct and edit — explained plainly.",
+      "index": true,
+      "navLabel": "How recognition works",
+      "lastModified": "2026-12-14",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -828,6 +839,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "How recognition works",
+          "href": "/methodology/"
         }
       ]
     },

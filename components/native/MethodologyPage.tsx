@@ -1,5 +1,4 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import type { PageSection } from "../../lib/content";
 
 import { CopyText } from "./CopyText";
 import type { NativeRouteProps } from "./registry";
