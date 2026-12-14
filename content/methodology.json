@@ -14,7 +14,7 @@
     {
       "id": "what-is-omr",
       "title": "What optical music recognition is",
-      "body": "Optical music recognition, usually shortened to OMR and sometimes called music OCR, is software that looks at an image of a score and works out which notes it shows. Where document OCR reads a line of letters left to right, OMR reads a two-dimensional layout of staves, noteheads, stems and markings, and turns it into note data a computer can play and edit. Here it runs entirely in your browser, on your own device: nothing is installed, nothing is uploaded, and the recognized score appears on the page before you download anything.",
+      "body": "Optical music recognition, usually shortened to OMR and sometimes called music OCR, is software that looks at an image of a score and works out which notes it shows. Where document OCR reads a line of letters left to right, OMR reads a two-dimensional layout of staves, noteheads, stems and markings, and turns it into note data a computer can play and edit. Here it runs entirely in your browser, on your own device: nothing is installed, nothing is uploaded, and the recognized score appears on the page before you download anything. The technique is the same family of staff detection and symbol recognition the published OMR literature describes ([Calvo-Zaragoza & Rizo, 2018](https://www.mdpi.com/2076-3417/8/4/606)).",
       "items": [
         {
           "title": "What goes in",
@@ -28,7 +28,10 @@
     },
     {
       "id": "what-the-engine-reads",
-      "aliases": ["plain-words"],
+      "aliases": [
+        "plain-words",
+        "steps"
+      ],
       "title": "The engine reads a score in five layers",
       "body": "Recognition is layered: each stage depends on the one before it, and if an early stage fails, everything after it inherits the error. The five layers run in this order. See it on your own page afterwards: [upload a score image, listen on the page, fix wrong notes, download MIDI and MusicXML](/).",
       "items": [
@@ -85,7 +88,7 @@
     {
       "id": "accuracy",
       "title": "Honest accuracy limits and common misreads",
-      "body": "Clean, engraved printed music converts well. Handwritten copies, dense piano reductions, facsimiles of old engravings and heavily marked-up scores convert noticeably worse, because every irregularity lands on the early stages of the pipeline. No optical music recognition — desktop, open-source or browser-based — reads those pages perfectly, and this one does not claim to.",
+      "body": "Clean, engraved printed music converts well. Handwritten copies, dense piano reductions, facsimiles of old engravings and heavily marked-up scores convert noticeably worse, because every irregularity lands on the early stages of the pipeline. No optical music recognition — desktop suites, open-source engines like [Audiveris](https://github.com/Audiveris/audiveris) or browser-based tools — reads those pages perfectly, and this one does not claim to.",
       "items": [
         {
           "title": "Typical misreads",
@@ -95,13 +98,17 @@
     },
     {
       "id": "correction",
-      "aliases": ["fixing-mistakes"],
+      "aliases": [
+        "fixing-mistakes"
+      ],
       "title": "Fixing wrong notes on the page: low confidence is marked, not hidden",
       "body": "The recognized score arrives on the page as an editable score, not a finished file. Where the engine cannot read a symbol with confidence, it marks the note for your review instead of presenting a guess as correct: a flagged note is the method being honest with you, and an unflagged wrong note would be it pretending otherwise. Flagged notes show you where to look first, and playback tells your ear what your eyes might miss, since a wrong duration sounds wrong even when it looks plausible. You correct the note's pitch or duration, replay, and move on — on clean printed scores a handful of edits, not a re-entry of the piece. Conversion, playback and correction all run free in your browser, with no account. Try it: [upload a score image, listen on the page, fix wrong notes, download MIDI and MusicXML](/)."
     },
     {
       "id": "midi-vs-musicxml",
-      "aliases": ["version"],
+      "aliases": [
+        "version"
+      ],
       "title": "When you still need MusicXML",
       "body": "MIDI is note and timing data: it plays, it transposes, it drops into a band file or a DAW as a starting track. If your goal is hearing the piece, practicing along, transposing it to another key or handing a part to a band, MIDI alone is the right export.",
       "items": [

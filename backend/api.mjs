@@ -227,7 +227,7 @@ async function handleContact(request, env) {
   }
   const id = randomId("msg");
   await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
-    .bind(id, "/contact/", JSON.stringify(fields), new Date().toISOString());
+    .bind(id, "/contact/", JSON.stringify(fields), new Date().toISOString()).run();
   return json({ ok: true, id });
 }
 
@@ -238,7 +238,7 @@ async function handleEvents(request, env) {
   } catch {
     return new Response(null, { status: 204 });
   }
-  const rows = Array.isArray(body) ? body : Array.isArray(body?.events) ? body.events : [];
+  const rows = Array.isArray(body) ? body : Array.isArray(body?.events) ? body.events : typeof body?.name === "string" ? [body] : [];
   // purchase, refund, checkout_started and checkout_completed are revenue
   // events: only the Worker's own code writes them, so a browser post that
   // carries one is refused outright and stores nothing.
@@ -252,7 +252,7 @@ async function handleEvents(request, env) {
         String(event?.name ?? "unknown").slice(0, 100),
         JSON.stringify(event?.props ?? {}).slice(0, 4000),
         typeof event?.path === "string" ? event.path.slice(0, 300) : null,
-        typeof event?.sid === "string" ? event.sid.slice(0, 100) : null,
+        typeof event?.sid === "string" ? event.sid.slice(0, 100) : typeof body?.sid === "string" ? body.sid.slice(0, 100) : null,
         now,
       ),
     );

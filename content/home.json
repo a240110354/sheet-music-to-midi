@@ -1,6 +1,6 @@
 {
   "title": "Sheet Music to MIDI - Free Online Converter",
-  "description": "Turn a photo or PDF of printed sheet music into MIDI free, in your browser. Scan sheet music to MIDI online, play it back, fix notes, download MIDI and MusicXML. No install, no sign-up to start.",
+  "description": "Turn a photo or PDF of printed sheet music to MIDI free, in your browser. Play it back, fix wrong notes, download MIDI and MusicXML. No install, no sign-up.",
   "h1": "Convert sheet music to MIDI online",
   "heroText": "You have a score on paper or as a PDF and want to hear it. Upload it here, and on-device [optical music recognition](/methodology/) reads the printed notes and returns a MIDI file plus a MusicXML file. Playback runs right on the page, you can correct wrong notes before you download, and your first conversion needs no account.",
   "ctas": [
@@ -64,7 +64,12 @@
           "title": "Download MIDI and MusicXML",
           "body": "The MIDI file plays your score anywhere MIDI plays. The MusicXML export opens in music notation software such as MuseScore, Sibelius or Finale, where you can transpose midi parts, edit voices and engrave the piece properly."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/score-on-desk.png",
+        "alt": "A page of printed sheet music open on a desk in front of the musician reading it",
+        "caption": "Reading a printed score at a desk: the job this page automates. Photograph: Library of Congress, no known copyright restrictions (via Wikimedia Commons)."
+      }
     },
     {
       "id": "limitations",
