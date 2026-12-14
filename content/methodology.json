@@ -13,6 +13,7 @@
   "sections": [
     {
       "id": "pipeline",
+      "aliases": ["what-is-omr", "steps"],
       "title": "From image to MIDI: the pipeline",
       "body": "Nothing is installed and nothing leaves your device: the recognition runs in your browser. The same five steps run for every score.",
       "items": [
@@ -40,6 +41,7 @@
     },
     {
       "id": "what-the-engine-reads",
+      "aliases": ["plain-words"],
       "title": "What the engine reads, in order",
       "body": "Recognition is layered: each stage depends on the one before it. If an early stage fails, everything after it inherits the error.",
       "items": [
@@ -101,11 +103,13 @@
     },
     {
       "id": "correction",
+      "aliases": ["fixing-mistakes"],
       "title": "Fixing the few notes it got wrong",
       "body": "The recognized score arrives on the page as an editable score, not a finished file. Flagged notes show you where to look first, and playback tells your ear what your eyes might miss: a wrong duration sounds wrong even when it looks plausible. You click the note in question, correct its pitch or duration, replay, and move on. In practice on clean printed scores this is a handful of edits, not a re-entry of the piece — which is the whole point of the method. Conversion, playback and correction are all part of the free tier; heavier monthly use maps to the plans on the [pricing page](/pricing/)."
     },
     {
       "id": "midi-vs-musicxml",
+      "aliases": ["version"],
       "title": "When MIDI fits, and when to also take MusicXML",
       "body": "MIDI is note and timing data: it plays, it transposes, it drops into a band file or a DAW as a starting track. If your goal is hearing the piece, practicing along, transposing it to another key or handing a part to a band, MIDI alone is the right export. MusicXML carries the same notes plus the notation — key signatures, markings, layout intent — so notation software can open it as a score you can re-engrave and print. When your destination is notation software, take both: MIDI to check by ear, MusicXML to edit on the page. Both download from the same result."
     },

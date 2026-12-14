@@ -86,7 +86,6 @@ button:not(:disabled) { cursor: pointer; }
 /* ------------------------------------------------------------------ */
 .site-header {
   background: var(--surface);
-  border-bottom: 1px solid var(--line);
 }
 .site-header-row {
   width: 100%;
@@ -169,8 +168,7 @@ button:not(:disabled) { cursor: pointer; }
 /* Footer: the config's groups as columns, then the small print.       */
 /* ------------------------------------------------------------------ */
 .site-footer {
-  background: var(--surface);
-  border-top: 1px solid var(--line);
+  background: var(--surface-alt);
   margin-top: 72px;
 }
 .site-footer-grid {

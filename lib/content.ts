@@ -58,6 +58,8 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
+  /** Extra rendered anchor ids this section also answers (frozen outline links). */
+  aliases?: string[];
   items?: { title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;
