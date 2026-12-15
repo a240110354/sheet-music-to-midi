@@ -30,7 +30,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     : null;
 
   const faq = content.faq ?? [];
-  const closing = content.sections.find((s) => s.id === "try-it");
   // The newest "(read YYYY-MM-DD)" fact-check date in the copy, shown as a
   // visible last-updated line (it also feeds the page's JSON-LD dateModified).
   const updated = content.sections
@@ -68,9 +67,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           ) : null}
         </div>
 
-        {content.sections
-          .filter((section) => section.id !== "try-it")
-          .map((section) => {
+        {content.sections.map((section) => {
           if (section.id === "how-it-works") return <StepsSection key={section.id} section={section} />;
           if (section.id === "limitations") return <CardsSection key={section.id} section={section} />;
           return <ItemsSection key={section.id} section={section} />;
@@ -90,8 +87,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
 
-        {closing ? <ClosingSection section={closing} linkLabel={t.closingLink} /> : null}
       </main>
+
       <SiteFooter config={config} />
     </>
   );
@@ -201,17 +198,5 @@ function SectionTable({ table }: { table: PageTable }) {
         </tbody>
       </table>
     </div>
-  );
-}
-
-function ClosingSection({ section, linkLabel }: { section: PageSection; linkLabel: string }) {
-  return (
-    <section className="home-section" id={section.id}>
-      <h2>{section.title}</h2>
-      {section.body ? <p className="section-body"><CopyText text={section.body} /></p> : null}
-      <div className="closing-link">
-        <a className="ss-primary" href="#converter">{linkLabel}</a>
-      </div>
-    </section>
   );
 }

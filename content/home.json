@@ -42,7 +42,7 @@
     {
       "id": "how-it-works",
       "title": "How the conversion works",
-      "body": "Five steps from a picture of a score to files you can edit. The whole path stays on this page.",
+      "body": "Five steps from a picture of a score to files you can edit. [How the recognition works](/methodology/) covers the method in depth.",
       "steps": [
         {
           "title": "Add your score",
@@ -50,34 +50,21 @@
         },
         {
           "title": "Recognition runs on your device",
-          "body": "Optical music recognition maps the printed notes, rhythms and rests to pitch and timing. Nothing is sent anywhere while it works."
+          "body": "Optical music recognition maps the printed notes to pitch and timing. Nothing is sent anywhere while it works."
         },
         {
           "title": "Listen on the page",
-          "body": "MIDI playback plays the recognized score right in the browser, so you hear what the software understood before you commit to a file."
+          "body": "Playback plays the recognized score right in the browser before you commit to a file."
         },
         {
           "title": "Fix wrong notes",
-          "body": "Recognition is good but not perfect. Click a note the engine misread and correct it before you export, so the file you take away is the one you meant."
+          "body": "Click a note the engine misread and correct it before you export."
         },
         {
           "title": "Download MIDI and MusicXML",
-          "body": "Both files download together: the MIDI to play anywhere MIDI plays, the MusicXML to open in notation software and edit properly."
+          "body": "Both files download together: the MIDI to play anywhere, the MusicXML to open in notation software and edit."
         }
-      ],
-      "table": {
-        "caption": "What one conversion returns",
-        "columns": ["File", "Opens in", "Good for"],
-        "rows": [
-          { "cells": ["MIDI (.mid)", "Any MIDI player or DAW", "Hearing the score, transposing it in an editor"] },
-          { "cells": ["MusicXML (.xml)", "MuseScore, Sibelius, Finale", "Editing voices, transposing parts, engraving the piece properly"] }
-        ]
-      },
-      "image": {
-        "src": "/images/score-on-desk.png",
-        "alt": "A page of printed sheet music open on a desk in front of the musician reading it",
-        "caption": "Reading a printed score at a desk: the job this page automates. Photograph: Library of Congress, no known copyright restrictions (via Wikimedia Commons)."
-      }
+      ]
     },
     {
       "id": "limitations",
@@ -97,10 +84,6 @@
           "body": "Dense piano writing, small-print ornaments and two-staff layouts convert, but expect to fix more notes than on a simple melody or lead sheet."
         },
         {
-          "title": "How it compares",
-          "body": "Desktop recognition sells as a desktop install; online converters meter their free pages. The table lines this page up against both, on where the work runs and what it costs."
-        },
-        {
           "title": "Found a wrong result?",
           "body": "If a conversion comes out clearly wrong, [tell us what you converted and what you expected](/contact/) and we will look at it."
         }
@@ -114,37 +97,28 @@
         ],
         "lastCheckedAt": "2026-12-11"
       }
-    },
-    {
-      "id": "try-it",
-      "title": "Ready to hear your score?",
-      "body": "Scroll up, add a page, and press play. Sheet music to MIDI conversion here stays on this one tab — recognition, playback, correction and download all run in your browser, so there is no upload wait and nothing to install."
     }
   ],
   "faq": [
     {
       "question": "Can I convert a PDF of sheet music to MIDI?",
-      "answer": "Yes. Clean digital PDFs give the best results because the staff lines are crisp; scanned pages follow the scan's quality, so a straight, evenly lit scan converts far better than a crooked or shadowed one."
-    },
-    {
-      "question": "How do I scan sheet music to MIDI?",
-      "answer": "Yes — scanning sheet music to MIDI is exactly what this page does. Photograph or scan the printed page, upload it here, and on-device recognition turns it into a MIDI file you can play back, correct and download. No install and no account for your first conversion."
+      "answer": "Yes — clean digital PDFs convert best because the staff lines are crisp; scans follow the scan's quality."
     },
     {
       "question": "Does it work with handwritten music?",
-      "answer": "No. The recognition reads printed notation: typeset scores, method books and clean PDFs. Handwriting, chalkboard-style notation and heavily annotated scores come out with too many wrong notes to be useful. For those, a transcription by ear or a human engraver is still the honest answer."
-    },
-    {
-      "question": "Can I change the key of the result?",
-      "answer": "The tool returns the score in its original key. To transpose midi output, open the downloaded file in a MIDI editor or the MusicXML file in notation software, select the part and transpose there. The files are built to open cleanly in common editors for exactly this next step."
+      "answer": "No. The recognition reads printed notation only, so handwriting needs a transcription by ear or an engraver."
     },
     {
       "question": "Does my score get uploaded somewhere?",
-      "answer": "No. Recognition runs on your own device inside the browser, so the image you convert never leaves your computer or phone. See the [privacy policy](/privacy/) for the full picture of what the site stores, which is essentially just the account email if you sign up for a plan."
+      "answer": "No. Recognition runs on your own device in the browser; the [privacy policy](/privacy/) has the full picture."
+    },
+    {
+      "question": "Can I change the key of the result?",
+      "answer": "The result keeps the original key — open the downloaded MIDI or MusicXML in an editor and transpose there."
     },
     {
       "question": "What does the paid plan add?",
-      "answer": "More monthly pages, a saved score library and batch conversion, on top of the same playback and note correction. Prices and allowances are on the [pricing page](/pricing/), and the [refund policy](/refund/) covers the billing terms before you pay."
+      "answer": "More monthly pages, a saved score library and batch conversion; prices are on the [pricing page](/pricing/), billing terms on the [refund policy](/refund/)."
     }
   ],
   "schema": {
