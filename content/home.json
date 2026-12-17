@@ -1,74 +1,153 @@
 {
-  "title": "Sheet Music to MIDI - Free Online Converter",
-  "description": "Turn a photo or PDF of printed sheet music to MIDI free, in your browser. Play it back, fix wrong notes, download MIDI and MusicXML. No install, no sign-up.",
-  "h1": "Convert sheet music to MIDI online",
-  "heroText": "You have a score on paper or as a PDF and want to hear it. Upload it here to turn sheet music to MIDI in one pass: on-device [optical music recognition](/methodology/) reads the printed notes and returns a MIDI file plus a MusicXML file. Playback runs right on the page, you can correct wrong notes before you download, and your first conversion needs no account.",
+  "title": "Sheet Music to MIDI — Free Online Converter",
+  "description": "Convert sheet music to MIDI free in your browser. Upload a PDF or photo, hear the score play back, fix notes, and download MIDI and MusicXML. No account needed.",
+  "h1": "Sheet Music to MIDI",
+  "heroText": "Drop in a PDF or photo of printed sheet music and get a MIDI file that plays it back — free, with no account. The converter reads both clefs and two voices, honors the key signature, handles multi-page PDFs, and also gives you a MusicXML export for your notation software. If a note came out wrong, fix it on the page before you download.",
   "ctas": [
     {
-      "label": "Convert a score now",
+      "label": "Convert my sheet music",
       "href": "/",
-      "primary": true
+      "primary": true,
+      "action": "link"
     },
     {
-      "label": "See what Pro adds",
+      "label": "See paid plans",
       "href": "/pricing/",
-      "primary": false
+      "primary": false,
+      "action": "link"
     }
   ],
   "sections": [
     {
-      "id": "limitations",
-      "title": "What it does well, and what it does not",
-      "body": "Honest limits, so you know whether this tool fits your score before you spend time on it.",
+      "id": "tool",
+      "title": "Convert a score right here",
+      "body": "This is the converter. Give it one score at a time, up to 3 pages, and it recognizes the notation on your device — nothing is uploaded to a server. Play the result in the page, drag any wrong note back where it belongs, then download your MIDI and MusicXML files.",
       "items": [
         {
-          "title": "Printed notation only",
-          "body": "It takes PNG and JPEG images and PDF files, up to 12 MB a page. Handwritten music and heavily marked-up scores will not convert reliably."
+          "title": "What it reads",
+          "body": "PDFs and photos of printed music. Both clefs, two voices per staff, key-signature accidentals, and scores up to 3 pages on the free tier."
         },
         {
-          "title": "Phone photos can miss notes",
-          "body": "Recognition quality follows image quality. Curved pages, shadows and skewed angles produce wrong notes; a flat scanner or a good straight-on phone shot produces far fewer."
+          "title": "What you get",
+          "body": "A MIDI file for playback and DAWs, plus a MusicXML export that opens in MuseScore, Sibelius, Dorico, Finale and other music notation software."
         },
         {
-          "title": "Complex scores take correction",
-          "body": "Dense piano writing, small-print ornaments and two-staff layouts convert, but expect to fix more notes than on a simple melody or lead sheet."
-        },
-        {
-          "title": "Found a wrong result?",
-          "body": "If a conversion comes out clearly wrong, [tell us what you converted and what you expected](/contact/) and we will look at it."
+          "title": "What it costs",
+          "body": "Free. No account, no sign-up, no trial email. Paid plans add batch conversion, longer scores and a saved library — see the [pricing page](/pricing/)."
         }
       ],
       "table": {
-        "caption": "Where this page sits next to a desktop install and an online free plan",
-        "columns": ["This page", "ScanScore (desktop install)", "Soundslice (online free plan)"],
+        "caption": "Free tier at a glance",
+        "columns": [
+          "What you can do",
+          "Free limit"
+        ],
         "rows": [
-          { "cells": ["Where recognition runs", "On your device, in the browser — the score never leaves it", "On your computer, after an install", "Online"] },
-          { "cells": ["What recognition costs", "Free, and every conversion is playable and correctable on the page before download", "$19 one-time (read 2026-12-11)", "Paid plans; the free plan is capped at 2 scanned pages a month (read 2026-12-11)"] }
+          {
+            "cells": [
+              "Scores per job",
+              "1"
+            ],
+            "status": "working",
+            "recordKey": "free-scores-per-job",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "Pages per score",
+              "3"
+            ],
+            "status": "working",
+            "recordKey": "free-max-pages",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-11"
+          },
+          {
+            "cells": [
+              "Downloads",
+              "MIDI and MusicXML"
+            ],
+            "status": "working",
+            "recordKey": "free-downloads",
+            "evidenceRefs": [],
+            "observedAt": "2026-12-11"
+          }
         ],
         "lastCheckedAt": "2026-12-11"
       }
+    },
+    {
+      "id": "how-it-works",
+      "title": "From paper to MIDI in five steps",
+      "body": "The whole job happens on this page. Recognition is optical music recognition (OMR): the converter reads the printed symbols the way a musician reads them, then rebuilds the score as playable data. The reading engine builds on the same idea as [an open-source optical music recognition project](https://github.com/Luckolite/Sheet-Music-Recognition) that turns score images and PDFs into MusicXML and MIDI.",
+      "steps": [
+        {
+          "title": "Add your score",
+          "body": "Upload a PDF or take a photo of the page. Printed scores convert best; straight-on, evenly lit photos beat angled, shadowed ones."
+        },
+        {
+          "title": "Recognition runs on your device",
+          "body": "The converter finds the staves, noteheads, stems, beams and accidentals, reads the key signature, and separates the two voices. Your file never leaves your browser."
+        },
+        {
+          "title": "Hear it play back",
+          "body": "Press play and listen to the recognized score before you commit to anything. Wrong pitches and rhythms are obvious the moment you hear them."
+        },
+        {
+          "title": "Fix the wrong notes",
+          "body": "Click a note and move it to the right pitch or length. Small fixes take seconds, and you see the score as you correct it."
+        },
+        {
+          "title": "Download MIDI and MusicXML",
+          "body": "Take the MIDI file to a DAW or player, and the MusicXML to your notation editor. Both download from this page."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "Where the converter draws the line",
+      "body": "Honest limits, stated before you spend time on a score the tool cannot read well. The [methodology page](/methodology/) explains how recognition measures itself.",
+      "items": [
+        {
+          "title": "Printed music, not handwriting",
+          "body": "Handwritten manuscripts and heavily stylized engravings defeat note recognition. Clean printed scores and most engraved PDFs convert well."
+        },
+        {
+          "title": "Photo quality matters",
+          "body": "A skewed, blurry or shadowed photo loses notes at the edges. Photograph the page flat, from above, in even light — or scan it."
+        },
+        {
+          "title": "Dense scores are hardest",
+          "body": "Very small staves, dense orchestral layouts and heavy articulation marks raise the error rate. Check playback and expect to fix a few notes."
+        },
+        {
+          "title": "Complex rhythms need a check",
+          "body": "Dotted and tied figures across beats are where most recognition errors land. Play back before downloading and correct what you hear."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Can I convert a PDF of sheet music to MIDI?",
-      "answer": "Yes — clean digital PDFs convert best because the staff lines are crisp; scans follow the scan's quality."
+      "question": "Is this sheet music to MIDI converter really free?",
+      "answer": "Yes. You can convert sheet music to MIDI free, one score at a time, up to 3 pages, with no account. Playback, note correction, and both downloads are included. Paid plans start when you want batch conversion, scores up to 30 pages, or a saved library. Other converters charge for this job — [Soundslice's plans start at $5 a month](https://www.soundslice.com/plans/) (checked 11 December 2026)."
     },
     {
-      "question": "Does it work with handwritten music?",
-      "answer": "No. The recognition reads printed notation only, so handwriting needs a transcription by ear or an engraver."
+      "question": "What files do I get, and what opens them?",
+      "answer": "Two files: a MIDI file that plays in any MIDI player and imports into a DAW, and a MusicXML file that opens in MuseScore, Sibelius, Dorico, Finale and most other music notation software. You can edit the score further there as digital sheet music."
     },
     {
-      "question": "Does my score get uploaded somewhere?",
-      "answer": "No. Recognition runs on your own device in the browser; the [privacy policy](/privacy/) has the full picture."
+      "question": "Can I transpose the MIDI file?",
+      "answer": "Yes, on the Studio plan. Transpose on export moves the score to the key you need as the MIDI is written. On the free and Pro plans, you can transpose after importing the MusicXML into your notation software."
     },
     {
-      "question": "Can I change the key of the result?",
-      "answer": "The result keeps the original key — open the downloaded MIDI or MusicXML in an editor and transpose there."
+      "question": "Does my score get uploaded anywhere?",
+      "answer": "No. Recognition runs in your browser on your own device. Your file stays with you; the site's server never receives your score."
     },
     {
-      "question": "What does the paid plan add?",
-      "answer": "More monthly pages, a saved score library and batch conversion; prices are on the [pricing page](/pricing/), billing terms on the [refund policy](/refund/)."
+      "question": "What if the melody comes out wrong?",
+      "answer": "Play the result back, fix the wrong notes on the page, and download again. If a whole score converts badly — pitches, rhythm or both — please tell us through the form on the [contact page](/contact/), with the score and what you expected, so recognition can improve."
     }
   ],
   "schema": {
@@ -78,29 +157,26 @@
         "@type": "SoftwareApplication",
         "name": "Sheet Music to MIDI",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "description": "Free online converter that turns photos and PDFs of printed sheet music into MIDI and MusicXML files, with in-page playback and note correction.",
+        "operatingSystem": "Any (browser)",
+        "description": "Free online converter that turns PDFs and photos of printed sheet music into MIDI and MusicXML files, with in-page playback and note correction.",
         "offers": [
           {
             "@type": "Offer",
             "name": "Free",
             "price": "0",
-            "priceCurrency": "USD",
-            "description": "5 score pages a month"
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "name": "Pro",
             "price": "6",
-            "priceCurrency": "USD",
-            "description": "100 score pages a month, score library, batch conversion"
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "name": "Studio",
             "price": "15",
-            "priceCurrency": "USD",
-            "description": "400 score pages a month, priority email support"
+            "priceCurrency": "USD"
           }
         ]
       }
