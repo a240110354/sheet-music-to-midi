@@ -487,7 +487,9 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
                 onChange={(e) => {
                   setTempoText(e.target.value);
                   const v = Number(e.target.value);
-                  setTempoError(Number.isFinite(v) && v >= 40 && v <= 240 ? null : t.tempoInvalid);
+                  const ok = Number.isFinite(v) && v >= 40 && v <= 240;
+                  setTempoError(ok ? null : t.tempoInvalid);
+                  if (ok && phase === "error" && !errorText) setPhase("waiting");
                 }}
               />
             </label>
@@ -541,6 +543,12 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
           </div>
         ) : null}
         <div ref={outputRef} data-tool-output data-state={phase}>
+          {phase === "error" && !errorText && tempoError ? (
+            <div className="smtm-tempo-box" role="status" data-error="tempo_range">
+              <p className="smtm-tempo-title">{t.tempoFixTitle}</p>
+              <p>{t.tempoFixLine}</p>
+            </div>
+          ) : null}
           {phase === "working" ? (
             <div className="smtm-working">
               <p className="smtm-stage">{stageName}</p>

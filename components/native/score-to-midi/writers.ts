@@ -76,7 +76,7 @@ export function buildMidi(notes: TimedNote[], tempo: number): Uint8Array<ArrayBu
     trackBytes.push(bytes);
   }
 
-  const header = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 1, 0, 3, (TPB >> 8) & 255, TPB & 255];
+  const header = [0, 1, 0, 3, (TPB >> 8) & 255, TPB & 255];
   const all = [...chunk("MThd", header), ...trackBytes.flatMap((b) => chunk("MTrk", b))];
   return new Uint8Array(all);
 }

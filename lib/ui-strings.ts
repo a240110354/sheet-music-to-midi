@@ -32,6 +32,8 @@ const primary = {
   tempoLabel: "Tempo (BPM)",
   tempoPlaceholder: "120",
   tempoInvalid: "Tempo must be between 40 and 240.",
+  tempoFixTitle: "Fix the tempo",
+  tempoFixLine: "Set a tempo between 40 and 240 BPM, then convert again.",
   startConvert: "Convert to MIDI",
   startNotReady: "Choose a score file first",
   trySample: "Try the sample score",

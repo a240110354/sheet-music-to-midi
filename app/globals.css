@@ -68,6 +68,13 @@
   margin-inline: auto;
   padding-inline: 24px;
 }
+/* The chrome and the body share one content edge: the header row, the footer
+   grid and this container all use max-width + equal padding. The platform's
+   :where(main) lines grid would put this main's children on a nested feature
+   line 36px inside that edge, so lay this main out as a block instead. */
+main.site-container {
+  display: block;
+}
 
 .skip-link {
   position: absolute;
@@ -401,6 +408,16 @@ button:not(:disabled) { cursor: pointer; }
   justify-items: start;
 }
 .smtm-error-box p { margin: 0; }
+.smtm-tempo-box {
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius-inner);
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+}
+.smtm-tempo-box p { margin: 0; }
+.smtm-tempo-title { font-weight: 700; color: var(--text); }
 
 .smtm-strip-scroll {
   max-height: 430px;
@@ -637,6 +654,7 @@ button:not(:disabled) { cursor: pointer; }
   overflow-x: auto;
   border-radius: var(--radius-inner);
   background: var(--surface);
+  padding: 14px 18px;
 }
 .compare-table { width: 100%; border-collapse: collapse; font-size: 0.97rem; min-width: 540px; }
 .compare-table th,
