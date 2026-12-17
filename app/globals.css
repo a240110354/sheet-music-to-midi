@@ -47,10 +47,15 @@
 /* Tokens the kit's components expect; derived from the recipe.        */
 /* ------------------------------------------------------------------ */
 :root {
+  /* Aliases onto the recipe's tokens (components/native/recipe-styles.ts):
+     the recipe owns --background/--surface/--text/--accent/--line/--radius. */
+  --font-display: 'Young Serif', serif;
+  --text-soft: #4b565b;
   --text-muted: var(--text-soft);
   --radius-control: var(--radius);
-  --accent-soft: #f9e9ec;
-  --accent-line: #e3c3ca;
+  --accent-soft: #e7f1ec;
+  --accent-line: #9dc2b1;
+  --accent-ink: var(--accent-deep);
   --container: 1088px;
 }
 

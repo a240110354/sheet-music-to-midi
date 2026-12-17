@@ -1,24 +1,24 @@
 {
-  "title": "Refunds - Sheet Music to MIDI",
-  "description": "The first 10 days are free for new customers, so you can try before you pay. Cancel anytime, and write to us through the contact form for a refund.",
-  "h1": "Refunds",
-  "heroText": "The fairest refund policy is one where you rarely need it: the first 10 days are free for new customers, so nobody pays before trying the tool on real scores.",
+  "title": "Refunds and Cancellation — Sheet Music to MIDI",
+  "description": "How to cancel a Sheet Music to MIDI plan, what cancellation does, and how to request a refund.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "You can cancel a paid plan at any time, and cancellation always stops the next charge. This page explains exactly what happens after you cancel and how a refund request works.",
   "ctas": [],
   "sections": [
     {
-      "id": "try-before-you-pay",
-      "title": "Try it before you pay",
-      "body": "New customers get the first 10 days of a monthly plan free, then the normal price from [pricing](/pricing/). Use them on real pdf sheet music, check the MIDI playback against the printed page, and cancel inside the 10 days to never be charged."
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "Cancel whenever you like, from your account or through the message form on the contact page. Cancellation takes effect at the end of the period you have already paid for: you keep full access until that date, and no further charge is made. Credits and access do not transfer past it."
     },
     {
-      "id": "asking-for-a-refund",
-      "title": "Asking for a refund",
-      "body": "If a charge went out and the tool did not do its job for you, write through the [contact page](/contact/) with the email on the account and roughly when you were charged. We read every request and aim to leave you treated fairly, which for a real failure of the tool means your money back."
+      "id": "requesting-a-refund",
+      "title": "Requesting a refund",
+      "body": "Send a refund request through the message form on the contact page. Include the email address you paid with, the date of the charge and the amount, so the request can be matched to the payment. Monthly and yearly subscriptions are reviewed case by case; the $1 first-month offer is charged once and refunds of it are handled the same way. Approved refunds go back to the original payment method."
     },
     {
-      "id": "after-you-cancel",
-      "title": "After you cancel",
-      "body": "Cancelling stops the next charge. Your plan, including its monthly page allowance and downloads, stays active to the end of the period you paid for, and files you already exported keep working anywhere."
+      "id": "what-refunds-do-not-cover",
+      "title": "What refunds do not cover",
+      "body": "A refund is not a substitute for the free tier. The converter is free to try before you pay, so a result you could check before buying is not grounds for one. If a conversion of a clean printed score failed badly, tell us: that is a bug report we want, and we will make it right."
     }
   ]
 }

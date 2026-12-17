@@ -1,39 +1,38 @@
 {
-  "title": "Privacy Policy - Sheet Music to MIDI",
-  "description": "How Sheet Music to MIDI handles your files and your data: note recognition runs in your browser, contact-form messages are kept, and payments go through a payment provider.",
-  "h1": "Privacy Policy",
-  "heroText": "The short version: your score never leaves your device. This page says what the site keeps, what it never sees, and how to have data removed.",
+  "title": "Privacy Policy — Sheet Music to MIDI",
+  "description": "How Sheet Music to MIDI handles your data: scores stay on your device, accounts hold an email address only, and there are no advertising or tracking cookies.",
+  "h1": "Privacy policy",
+  "heroText": "Short version: your scores never leave your device. This page says exactly what the site does hold.",
   "ctas": [],
   "sections": [
     {
-      "id": "your-files-stay-local",
-      "title": "Your files stay on your device",
-      "body": "Note recognition runs in your browser. The photo or pdf sheet music you open is processed on your own computer, and neither the image nor the MIDI file produced from it is uploaded to us. Close the tab and the working data is gone."
+      "id": "scores",
+      "title": "Your scores",
+      "body": "Recognition runs in your browser. The score you upload or photograph is processed on your own device and is not sent to this site's server, not stored by the site, and not seen by anyone here. What you download is yours; what you do not download, the site never had."
     },
     {
-      "id": "what-we-keep",
-      "title": "What the site keeps",
-      "body": "The site keeps only what you knowingly give it.",
-      "items": [
-        {
-          "title": "Contact messages",
-          "body": "If you write through the contact form, we keep your message and email address to answer you, and delete them on request."
-        },
-        {
-          "title": "Account and payment data",
-          "body": "Paid plans are billed by a payment provider. It holds your card details; the site holds your account email and plan status, nothing more."
-        }
-      ]
+      "id": "account-data",
+      "title": "Account data",
+      "body": "If you buy a plan, the site holds the email address you sign in with, your plan and its limits, and the saved library of scores the plan gives you. You can request deletion of any of it through the form on the contact page, and the site deletes it."
     },
     {
-      "id": "choices",
-      "title": "Your choices",
-      "body": "You can ask for deletion of anything tied to you through the contact page, and you can use the tool with no account at all. Cookie storage is described on the [cookies page](/cookies/)."
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments run through Stripe. Stripe processes your payment details under its own privacy policy; this site receives only the payment records it needs to keep your plan active and to handle refunds and disputes."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and tracking",
+      "body": "This site sets no advertising or tracking cookies. The cookies it does use are described on the cookie policy page."
     },
     {
       "id": "your-files",
       "title": "Your Files",
       "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
 }

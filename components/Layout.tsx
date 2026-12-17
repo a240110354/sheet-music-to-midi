@@ -162,9 +162,9 @@ export function ToolFrame({ id, label, input, result, options, optionsLabel, chi
   );
 }
 
-/** Rows of fields on one grid: every label, control and value lines up with the rows above and below. */
-export function Fields({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={join("ss-fields", className)}>{children}</div>;
+/** Use columns for two or three short settings with labels above. Keep long inputs and sliders on aligned rows. */
+export function Fields({ children, className, columns }: { children: ReactNode; className?: string; columns?: 2 | 3 }) {
+  return <div className={join("ss-fields", className)} data-columns={columns}>{children}</div>;
 }
 
 /** One label | control | value row of Fields (a slider and its reading, a select, an input). */
@@ -345,13 +345,16 @@ export function Faq({ items, className }: { items: readonly FaqEntry[]; classNam
 /**
  * The pricing plans side by side, filling their row by their own width; put it in a Section. `periods`: the
  * monthly / yearly switch's two labels in the page's language, which shows the cards whose `billing` matches (a card
- * without `billing` shows under both); `defaultPeriod` is the one checked first.
+ * without `billing` shows under both); `defaultPeriod` is the one checked first. Keep both recurring variants inside
+ * this one Plans, with billing="month" and billing="year" on the respective PlanCard. Render a shared card only once.
+ * For complex labels, pass the group's accessible name in the page's language as `periods.label`.
  */
-export function Plans({ children, periods, defaultPeriod = "month", className }: { children: ReactNode; periods?: { month: ReactNode; year: ReactNode }; defaultPeriod?: "month" | "year"; className?: string }) {
+export function Plans({ children, periods, defaultPeriod = "month", className }: { children: ReactNode; periods?: { month: ReactNode; year: ReactNode; label?: string }; defaultPeriod?: "month" | "year"; className?: string }) {
+  const label = periods?.label ?? (typeof periods?.month === "string" && typeof periods.year === "string" ? `${periods.month} / ${periods.year}` : undefined);
   return (
     <div className={join("ss-plans-wrap", className)}>
       {periods ? (
-        <fieldset className="ss-plan-periods">
+        <fieldset className="ss-plan-periods" aria-label={label}>
           {(["month", "year"] as const).map((period) => (
             <label key={period}><input type="radio" name="ss-billing" value={period} defaultChecked={period === defaultPeriod} />{periods[period]}</label>
           ))}

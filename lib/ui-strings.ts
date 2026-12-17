@@ -29,6 +29,14 @@ const primary = {
   chooseFile: "Choose score file",
   dropHint: "Drop a page of printed music here",
   fileTypes: "JPG, PNG or PDF of printed sheet music, up to 12 MB.",
+  tempoLabel: "Tempo (BPM)",
+  tempoPlaceholder: "120",
+  tempoInvalid: "Tempo must be between 40 and 240.",
+  startConvert: "Convert to MIDI",
+  startNotReady: "Choose a score file first",
+  trySample: "Try the sample score",
+  seekAria: "Playback position",
+  pageLabel: "Page {n} of {total}",
   changeFile: "Choose a different file",
   previewAlt: "The page you uploaded",
 
@@ -41,7 +49,7 @@ const primary = {
   progressLabel: "Recognizing your page",
 
   // Tool — result
-  resultSummary: "{notes} notes on {staves} staves, played back at 120 BPM.",
+  resultSummary: "{notes} notes, {measures} measures ({key}), played at {tempo} BPM.",
   play: "Play",
   pause: "Pause",
   playAria: "Play the recognized notes",
@@ -50,7 +58,7 @@ const primary = {
   downloadMidi: "Download MIDI",
   downloadMusicXml: "Download MusicXML",
   correctionsTitle: "Check the notes",
-  correctionsHint: "Wrong pitch or length? Fix it here — playback and both downloads follow.",
+  correctionsHint: "Wrong pitch? Drag the note up or down the staff to fix it — playback and both downloads follow.",
   pitchLabel: "Pitch",
   beatsLabel: "Beats",
   removeNote: "Remove note {n}",

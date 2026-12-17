@@ -1,6 +1,6 @@
 {
-  "title": "Sheet Music to MIDI",
-  "description": "Turn sheet music PDFs and photos into MIDI files free in your browser. Hear it play back, correct the notes, download the MIDI - no install, no sign-up.",
+  "title": "Sheet Music to MIDI — Free Online Converter",
+  "description": "Convert sheet music to MIDI free in your browser. Upload a PDF or a photo, hear the recognized score play back, fix any notes, and download MIDI and MusicXML.",
   "brandName": "Sheet Music to MIDI",
   "domain": "sheet-music-to-midi.shipsite-preview.dev",
   "language": "en",
@@ -225,88 +225,100 @@
   ],
   "nav": [
     {
-      "label": "Converter",
+      "label": "Convert",
       "href": "/"
     },
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Methodology",
+      "href": "/methodology/"
     }
   ],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#f7f7f5",
+    "background": "#f2f3ef",
     "surface": "#ffffff",
-    "text": "#17171e",
-    "accent": "#b01230",
+    "text": "#171c1e",
+    "accent": "#1c7c64",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "A single paper sheet: one content edge down the page, the to",
-    "navigationModel": "Header with the wordmark left, three grouped links (Converte",
-    "heroComposition": "Ink headline at display size and one lead sentence, then the",
-    "radiusFamily": "Soft 10px outer corners on cards, buttons and the tool frame",
-    "buttonGeometry": "Filled rectangles, 48px minimum height, generous horizontal",
-    "surfaceTreatment": "Cards are one tone step up from the paper ground — white fil",
-    "backgroundTexture": "None: the paper ground is flat, like clean unprinted stock;",
-    "dataDisplay": "Recognition results draw as note chips on five staff lines r",
-    "iconLanguage": "Thin drawn marks from notation: note heads, stems, a flag —",
+    "layoutArchetype": "A single centered working column: the converter deck owns th",
+    "navigationModel": "One-row header: wordmark left, Convert / Pricing / Methodolo",
+    "heroComposition": "One compact h1 that reads as the tool's name, then the conve",
+    "radiusFamily": "14px outer corners on cards and the converter deck, 8px inne",
+    "buttonGeometry": "Filled flat rectangles, 44px minimum height, generous horizo",
+    "surfaceTreatment": "Cards and the deck are white fills one step up from the pape",
+    "backgroundTexture": "None: the ground is flat cool paper. The only drawn texture",
+    "dataDisplay": "Real tables with quiet rules only where rows need them; the",
+    "iconLanguage": "Thin drawn notation marks: noteheads, stems, play and pause",
     "sectionSequence": [
       "tool",
       "how-it-works",
       "limitations",
-      "try-it"
+      "faq",
+      "closing-action"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "The result's note chips enter with one short fade-rise when",
-      "The primary button's fill deepens one step on press",
-      "The whole working wait is a named-stage progress bar with ti"
+      "the viridian playhead sweeps the staff while playback runs",
+      "recognition stages tick off as chips beside a single progres",
+      "the result's noteheads enter with a short opacity rise"
     ],
-    "typeScale": 1.35,
+    "typeScale": 1.45,
     "headingWeight": 400,
     "headingCase": "none",
-    "contentMeasure": 70,
+    "contentMeasure": 72,
     "maxWidth": 1160,
     "colors": {
-      "background": "#f7f7f5",
+      "background": "#f2f3ef",
       "surface": "#ffffff",
-      "text": "#17171e",
-      "accent": "#b01230",
-      "secondary": "#2b4570",
+      "text": "#171c1e",
+      "accent": "#1c7c64",
+      "secondary": "#0b3b31",
       "gradient": {
         "angle": 165,
-        "from": "#eedcdd",
-        "to": "#e2b2ba"
+        "from": "#d8e5de",
+        "to": "#b2cfc5"
       },
-      "font": "'Source Sans 3',system-ui,-apple-system,sans-serif",
-      "headingFont": "'Young Serif',Georgia,serif"
+      "font": "'Public Sans', ui-sans-serif, system-ui, sans-serif",
+      "headingFont": "'Young Serif', serif"
     },
     "variantDefaults": {
-      "hero": "Headline plus one lead sentence only — no badge row, no seco"
+      "hero": "One compact title line only — no badge row, no second paragr",
+      "primaryButton": "Filled viridian rectangle, 44px min height, white 600-weight",
+      "secondaryButton": "Quiet underlined text link in deep viridian, 24px+ tap area,",
+      "slider": "6px line-colour track, 22px round viridian thumb, current va",
+      "select": "Same input family as fields: white fill, 1px line-colour edg",
+      "input": "White fill, 1px line-colour edge, 8px radius, 44px min heigh",
+      "uploadArea": "Dashed 2px line-colour edge on white, a Choose file button i",
+      "notReadyButton": "Same shape, fill and label position as ready; 0.55 opacity p"
     },
-    "aestheticDirection": "engraver's desk",
+    "aestheticDirection": "engraver's proof — notation ink on cool green-grey paper wit",
     "customDialect": {
       "space": {
-        "related": 1,
-        "group": 1.05,
+        "related": 0.9,
+        "group": 1,
         "section": 1.15
       },
       "headingTracking": "-0.01em",
-      "displayFloorBoost": 1,
+      "displayFloorBoost": 1.1,
       "textureOpacity": 0,
       "motion": {
-        "duration": 1,
-        "distance": 1,
+        "duration": 0.8,
+        "distance": 0.8,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Your paper, playing back.",
-      "lede": "Drop in a photo or PDF of a printed score, hear it as MIDI in your browser, fix the notes and download."
+      "headline": "Paper that plays.",
+      "lede": "Drop in a printed score and hear it play back as MIDI — free, in your browser."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -320,33 +332,56 @@
         },
         {
           "type": "hero",
-          "variant": "ink headline at display size with one lead sentence, no badg",
-          "source": "tool",
+          "variant": "one compact title line reading as the tool's name, nothing e",
           "emphasis": "lead"
         },
         {
           "type": "tool",
-          "variant": "one paper-white converter card: crimson-edged drop zone, one",
+          "variant": "converter deck: an upload well with a Choose file button and",
+          "source": "tool",
           "capability": "score-to-midi",
-          "motion": "result note chips enter with a short fade-rise when recognit"
+          "motion": "the playhead sweeps the staff during playback; progress stag"
         },
         {
-          "type": "steps",
-          "variant": "five steps as a quiet numbered walk with the desk photograph",
-          "source": "how-it-works",
-          "collapse": "stack"
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "plain numbered walk at text size",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "dataGrid",
+                  "variant": "free-tier-at-a-glance table, quiet rules only where the tabl",
+                  "source": "tool"
+                }
+              ]
+            }
+          ]
         },
         {
-          "type": "cards",
-          "variant": "honest limits as surface-fill panels, no outlines, the compa",
-          "source": "limitations",
-          "collapse": "stack"
+          "type": "prose",
+          "variant": "honest-limits list, quiet emphasis, two-column at desktop me",
+          "source": "limitations"
+        },
+        {
+          "type": "faq"
         },
         {
           "type": "actions",
-          "variant": "one closing action in the tool's own verb linking back to th",
-          "source": "try-it",
-          "emphasis": "lead"
+          "variant": "one closing action in the tool's own verb, linking to #tool",
+          "source": "how-it-works"
         },
         {
           "type": "footer"
@@ -355,42 +390,6 @@
     }
   },
   "routeCompositions": {
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "tool",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "capability": "score-to-midi"
-          },
-          {
-            "type": "steps",
-            "source": "how-it-works",
-            "collapse": "stack"
-          },
-          {
-            "type": "cards",
-            "source": "limitations",
-            "collapse": "stack"
-          },
-          {
-            "type": "actions",
-            "source": "try-it"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
     "/pricing/": {
       "root": {
         "type": "shell",
@@ -400,29 +399,87 @@
           },
           {
             "type": "hero",
-            "source": "plans",
+            "variant": "h1 plus the billing toggle line, every price on the first sc",
             "emphasis": "lead"
           },
           {
             "type": "cards",
-            "variant": "three plan cards side by side, Free quieter in outline-free",
-            "source": "plans",
-            "collapse": "stack"
+            "variant": "plan cards side by side: Free quieter, Pro highlighted with",
+            "source": "plans"
           },
           {
-            "type": "table",
-            "variant": "one comparison table, recommended column tinted, mobilePrese",
-            "source": "comparison",
-            "collapse": "scroll"
+            "type": "dataGrid",
+            "variant": "plan comparison table, recommended column tinted, rows group",
+            "source": "comparison"
           },
           {
             "type": "faq",
-            "source": "faq",
-            "collapse": "stack"
+            "variant": "collapsed billing questions",
+            "source": "faq"
           },
           {
             "type": "actions",
+            "variant": "one closing action: Convert a score free, linking to the hom",
             "source": "cta"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/methodology/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "editorial long-read head at display size",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-conversion-works"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "one column-width figure of the visitor's real moment, small"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "limits kept beside the method they qualify",
+                    "source": "accuracy-and-limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "sources and checking, quiet emphasis",
+            "source": "sources"
+          },
+          {
+            "type": "actions",
+            "variant": "one action: Try it on your own score, linking to the home to",
+            "source": "closing"
           },
           {
             "type": "footer"
@@ -438,145 +495,101 @@
             "type": "nav"
           },
           {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1 plus one line",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four quiet reasons-to-write as a list, not a card grid",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "how-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
             "type": "hero",
-            "source": "what-to-write-about",
+            "variant": "one compact title line reading as the tool's name, nothing e",
             "emphasis": "lead"
           },
           {
-            "type": "cards",
-            "source": "what-to-write-about",
-            "collapse": "stack"
+            "type": "tool",
+            "variant": "converter deck: an upload well with a Choose file button and",
+            "source": "tool",
+            "capability": "score-to-midi",
+            "motion": "the playhead sweeps the staff during playback; progress stag"
           },
           {
-            "type": "cards",
-            "source": "what-we-cannot-help-with",
-            "collapse": "stack"
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "plain numbered walk at text size",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "dataGrid",
+                    "variant": "free-tier-at-a-glance table, quiet rules only where the tabl",
+                    "source": "tool"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "prose",
-            "source": "what-happens-next"
+            "variant": "honest-limits list, quiet emphasis, two-column at desktop me",
+            "source": "limitations"
+          },
+          {
+            "type": "faq"
           },
           {
             "type": "actions",
-            "source": "what-happens-next"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/privacy/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "your-files-stay-local"
-          },
-          {
-            "type": "prose",
-            "source": "your-files-stay-local"
-          },
-          {
-            "type": "cards",
-            "source": "what-we-keep",
-            "collapse": "stack"
-          },
-          {
-            "type": "prose",
-            "source": "choices"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/terms/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "the-service"
-          },
-          {
-            "type": "prose",
-            "source": "the-service"
-          },
-          {
-            "type": "prose",
-            "source": "acceptable-use"
-          },
-          {
-            "type": "prose",
-            "source": "plans-and-billing"
-          },
-          {
-            "type": "prose",
-            "source": "liability"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/cookies/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "what-we-store"
-          },
-          {
-            "type": "cards",
-            "source": "what-we-store",
-            "collapse": "stack"
-          },
-          {
-            "type": "prose",
-            "source": "what-we-do-not-store"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/refund/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "try-before-you-pay"
-          },
-          {
-            "type": "prose",
-            "source": "try-before-you-pay"
-          },
-          {
-            "type": "prose",
-            "source": "asking-for-a-refund"
-          },
-          {
-            "type": "prose",
-            "source": "after-you-cancel"
+            "variant": "one closing action in the tool's own verb, linking to #tool",
+            "source": "how-it-works"
           },
           {
             "type": "footer"
@@ -589,108 +602,67 @@
   "toolSpecs": [
     {
       "id": "score-to-midi",
-      "title": "Score to MIDI converter",
+      "title": "Sheet Music to MIDI converter",
       "jtbd": "Given a photo or PDF of printed sheet music, recognize the notation on the visitor's device and return a MIDI file and a MusicXML file that play back the printed score, with in-page playback and note correction before download.",
       "inputs": [
         {
-          "id": "score",
+          "id": "score-file",
           "kind": "file",
-          "label": "Score photo or PDF",
+          "label": "Choose a score file (PDF or photo, up to 3 pages)",
           "required": true,
           "typical": {
-            "kind": "photo",
-            "profile": "a straight-on photo or scan of one printed score page, 1-6 MB JPEG, PNG or PDF"
+            "kind": "score",
+            "profile": "a clean printed or engraved page as a 1-6 MB PDF, or a 12 MP straight-on phone photo; free tier takes up to 3 pages"
           }
+        },
+        {
+          "id": "tempo",
+          "kind": "number",
+          "label": "Tempo (BPM)",
+          "placeholder": "120"
         }
       ],
       "output": {
-        "label": "Playable, correctable score with MIDI and MusicXML downloads",
-        "description": "Recognition runs in the browser and shows its stage and progress; when it completes the result area draws the recognized notes as chips on five staff lines, Play and Stop play them in-page, clicking a"
+        "label": "Playback, then MIDI and MusicXML downloads",
+        "description": "The recognized notes drawn on a staff with a playhead; play and stop controls; per-note correction by dragging; a Download MIDI button and a Download MusicXML button, each saving a standard file."
       },
       "acceptance": [
         {
-          "id": "recognize-and-play",
-          "given": {},
+          "id": "printed-staff-converts-and-plays",
+          "given": {
+            "tempo": "120"
+          },
           "expect": [],
           "actions": [
             {
               "do": "upload",
-              "target": "score",
-              "fixture": "image-png"
+              "target": "score-file",
+              "fixture": "score-png"
             },
             {
-              "do": "wait",
-              "ms": 2000
+              "do": "click",
+              "target": "@primary"
             },
             {
               "do": "wait-for",
-              "target": "[data-tool-output]",
+              "target": "[data-tool]",
               "attr": "data-state",
-              "value": "recognized",
+              "value": "success",
               "timeoutMs": 8000
             },
             {
               "do": "assert-count",
               "target": "[data-note]",
-              "min": 1
-            },
-            {
-              "do": "click",
-              "target": "Play"
+              "min": 4
             },
             {
               "do": "expect-audio"
-            }
-          ]
-        },
-        {
-          "id": "download-midi",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "score",
-              "fixture": "image-png"
-            },
-            {
-              "do": "wait",
-              "ms": 2000
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool-output]",
-              "attr": "data-state",
-              "value": "recognized",
-              "timeoutMs": 8000
             },
             {
               "do": "download",
               "target": "Download MIDI",
-              "type": "mid"
-            }
-          ]
-        },
-        {
-          "id": "download-musicxml",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "score",
-              "fixture": "image-png"
-            },
-            {
-              "do": "wait",
-              "ms": 2000
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool-output]",
-              "attr": "data-state",
-              "value": "recognized",
-              "timeoutMs": 8000
+              "type": "midi",
+              "minSeconds": 1
             },
             {
               "do": "download",
@@ -698,16 +670,73 @@
               "type": "xml"
             }
           ]
+        },
+        {
+          "id": "no-staff-lines-is-a-clear-error",
+          "given": {
+            "tempo": "120"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "No staff lines found"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "score-file",
+              "fixture": "image-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "value": "error",
+              "timeoutMs": 8000
+            }
+          ],
+          "expectedState": "error"
+        },
+        {
+          "id": "tempo-out-of-range-asks-again",
+          "given": {
+            "tempo": "400"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "between 40 and 240"
+            }
+          ],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "score-file",
+              "fixture": "score-png"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            }
+          ],
+          "expectedState": "error"
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Recognition runs entirely in the visitor's browser using an open-source optical music recognition library loaded from the site's own files (open-source browser OMR proves this path is real, ev_020, ev"
+      "privacyNote": "Recognition runs entirely in the visitor's browser; the score file never leaves the device and the site's server never receives it."
     }
   ],
   "runtimeRequirements": {
     "requiresCapability": true,
-    "requiredCapabilityOperations": [],
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
     "toolPromises": [
       "Given a photo or PDF of printed sheet music, recognize the notation on the visitor's device and return a MIDI file and a MusicXML file that play back the printed score, with in-page playback and note correction before download."
     ],
@@ -722,10 +751,10 @@
   "demandSelectionHash": "f14d25c93b0746cffab591f26c03fd6b65b63ddbc37dbb0940d75d5023d67606",
   "assetPlan": [
     {
-      "path": "/images/entities/plan-pages.svg",
-      "subject": "Pages per month",
+      "path": "/images/entities/free-scores-per-job.svg",
+      "subject": "Scores per job",
       "purpose": "",
-      "alt": "Pages per month",
+      "alt": "Scores per job",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -734,16 +763,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "plan-pages",
+      "recordKey": "free-scores-per-job",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/plan-monthly-price.svg",
-      "subject": "Monthly price",
+      "path": "/images/entities/free-max-pages.svg",
+      "subject": "Pages per score",
       "purpose": "",
-      "alt": "Monthly price",
+      "alt": "Pages per score",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -752,16 +781,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "plan-monthly-price",
+      "recordKey": "free-max-pages",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/plan-library.svg",
-      "subject": "Score library",
+      "path": "/images/entities/free-downloads.svg",
+      "subject": "Downloads",
       "purpose": "",
-      "alt": "Score library",
+      "alt": "Downloads",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -770,16 +799,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "plan-library",
+      "recordKey": "free-downloads",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/plan-batch.svg",
-      "subject": "Batch conversion",
+      "path": "/images/entities/cmp-max-pages.svg",
+      "subject": "Pages per score",
       "purpose": "",
-      "alt": "Batch conversion",
+      "alt": "Pages per score",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -788,16 +817,16 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "plan-batch",
+      "recordKey": "cmp-max-pages",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/plan-support.svg",
-      "subject": "Priority email support",
+      "path": "/images/entities/cmp-batch.svg",
+      "subject": "Batch queue",
       "purpose": "",
-      "alt": "Priority email support",
+      "alt": "Batch queue",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -806,13 +835,85 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "plan-support",
+      "recordKey": "cmp-batch",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-library.svg",
+      "subject": "Saved library",
+      "purpose": "",
+      "alt": "Saved library",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-library",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-parts.svg",
+      "subject": "Per-part export (one MIDI per voice)",
+      "purpose": "",
+      "alt": "Per-part export (one MIDI per voice)",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-parts",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-transpose.svg",
+      "subject": "Transpose on export",
+      "purpose": "",
+      "alt": "Transpose on export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-transpose",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-commercial.svg",
+      "subject": "Commercial use of exports",
+      "purpose": "",
+      "alt": "Commercial use of exports",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-commercial",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#F7F7F5;--surface:#FFFFFF;--surface-alt:#EFEEE9;--text:#17171E;--text-soft:#4A4A55;--accent:#B01230;--on-accent:#FFFFFF;--secondary:#2B4570;--line:#DAD8D2;--radius:10px;--radius-inner:6px;--font-display:'Young Serif',Georgia,serif;--font-body:'Source Sans 3',system-ui,sans-serif}body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:-0.01em;line-height:1.15}a{color:var(--secondary);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{color:var(--accent)}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius);min-height:48px;font-weight:600;padding:0 28px;border:none}.ss-primary:hover{background:#97102A}.ss-primary:active{background:#7E0D23}.ss-primary[aria-disabled=true]{background:var(--accent);opacity:.45;cursor:not-allowed}.ss-primary[aria-disabled=true]:hover{background:var(--accent)}.ss-secondary{background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius);min-height:48px;padding:0 24px}.ss-secondary:hover{border-color:var(--text)}.ss-secondary:active{background:var(--surface-alt)}.ss-quiet{background:none;border:none;color:var(--secondary);text-decoration:underline;text-underline-offset:2px;min-height:24px;padding:8px 4px}.ss-quiet:hover{color:var(--accent)}.ss-primary:focus-visible,.ss-secondary:focus-visible,.ss-quiet:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}.ss-drop{border:2px dashed var(--accent);border-radius:var(--radius-inner);background:var(--surface);padding:32px}.ss-drop:hover{background:var(--surface-alt)}.ss-drop.is-dragover{border-style:solid;background:var(--surface-alt)}input[type=text],input[type=email],input[type=search],textarea,select{appearance:none;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-inner);padding:12px;color:var(--text);font-family:var(--font-body)}select{padding-right:44px}select:focus,select:hover{border-color:var(--text)}.ss-select-wrap{position:relative}.ss-select-wrap::after{content:\"\";position:absolute;right:16px;top:50%;width:10px;height:10px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}input[type=range]{appearance:none;height:6px;border-radius:3px;background:var(--line)}input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}input[type=range]:hover::-webkit-slider-thumb{background:#97102A}.ss-tool{background:var(--surface);border-radius:var(--radius);border:1px solid var(--line)}.ss-note-chip{background:var(--text);border-radius:50%}.ss-note-chip.is-corrected{background:var(--accent)}.card,.ss-band{background:var(--surface);border-radius:var(--radius)}.highlight-plan{border-top:4px solid var(--accent)}@media (prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}",
+  "recipeCss": ":root{--background:#F2F3EF;--surface:#FFFFFF;--surface-alt:#E8EBE4;--text:#171C1E;--text-quiet:#4B565B;--accent:#1C7C64;--accent-deep:#0B3B31;--on-accent:#FFFFFF;--line:#C9D0CB;--radius:14px;--radius-inner:8px;--staff-ink:#171C1E;}html{background:var(--background);color:var(--text);font-family:'Public Sans',ui-sans-serif,system-ui,sans-serif;font-size:17px;line-height:1.6;}h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;letter-spacing:-0.01em;color:var(--text);}a{color:var(--accent-deep);}a:hover{color:var(--accent);}.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-inner);font-weight:600;}button.ss-primary:hover{background:#17705A;}button.ss-primary:active{background:#125F4C;}button.ss-primary[aria-disabled='true']{background:var(--accent);color:var(--on-accent);opacity:.55;cursor:not-allowed;}.ss-secondary{color:var(--accent-deep);text-decoration:underline;text-underline-offset:3px;}.ss-drop{background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius);}.ss-drop:hover,.ss-drop.is-dragover{border-color:var(--accent);background:var(--surface-alt);}.ss-field input,.ss-field select,.ss-field textarea{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-inner);color:var(--text);}.ss-field input:focus-visible,.ss-field select:focus-visible,.ss-field textarea:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.staff-mark{stroke:var(--staff-ink);}.playhead{background:var(--accent);}@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
@@ -823,7 +924,7 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
     "https://fonts.googleapis.com/css2?family=Young+Serif:wght@400;700&display=swap"
   ],
   "ogImage": null,
@@ -877,7 +978,7 @@
       ]
     }
   ],
-  "footerNote": "Sheet Music to MIDI is an independent site run by its owner, not affiliated with ScanScore, Soundslice, MuseScore, Sibelius or Finale. Recognition is good but not perfect: check playback against your printed page before you rely on a conversion.",
+  "footerNote": "Sheet Music to MIDI is an independent site run by its owner and is not affiliated with MuseScore, Sibelius, Dorico, Finale, ScanScore or Soundslice. Recognition runs on your device; results are yours to check by ear before you rely on them.",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [

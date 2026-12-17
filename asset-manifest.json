@@ -1,10 +1,14 @@
 {
   "available": [
-    "/images/entities/plan-pages.svg",
-    "/images/entities/plan-monthly-price.svg",
-    "/images/entities/plan-library.svg",
-    "/images/entities/plan-batch.svg",
-    "/images/entities/plan-support.svg"
+    "/images/entities/free-scores-per-job.svg",
+    "/images/entities/free-max-pages.svg",
+    "/images/entities/free-downloads.svg",
+    "/images/entities/cmp-max-pages.svg",
+    "/images/entities/cmp-batch.svg",
+    "/images/entities/cmp-library.svg",
+    "/images/entities/cmp-parts.svg",
+    "/images/entities/cmp-transpose.svg",
+    "/images/entities/cmp-commercial.svg"
   ],
   "missing": []
 }

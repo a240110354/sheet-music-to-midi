@@ -1,39 +1,38 @@
 {
-  "title": "Terms of Service - Sheet Music to MIDI",
-  "description": "The terms for using this free online converter: use scores you have the rights to, plans bill as priced, and the service is provided as is.",
-  "h1": "Terms of Service",
-  "heroText": "These terms cover the free online converter and the paid plans on this site. Plain language, and each point in one place.",
+  "title": "Terms of Service — Sheet Music to MIDI",
+  "description": "Terms for using Sheet Music to MIDI: what the service does, what it does not promise, plan terms, and acceptable use.",
+  "h1": "Terms of service",
+  "heroText": "What this service is, what it promises, and the few rules around using it.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service does",
-      "body": "Sheet Music to MIDI converts a photo or pdf sheet music file of printed notation into a MIDI file and a MusicXML file, with playback and note correction before download. Output accuracy depends on print quality; no conversion is guaranteed perfect."
+      "id": "service",
+      "title": "The service",
+      "body": "Sheet Music to MIDI is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to ScanScore, Soundslice, MuseScore, or any other company, product or publisher named on the site. Product and company names belong to their owners."
     },
     {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Scan only scores you have the right to use. Do not use the site to break a score's license, to attack the service, or to resell the service itself.",
-      "items": [
-        {
-          "title": "Your scores",
-          "body": "You keep the rights to your input and your output. We claim nothing over either."
-        },
-        {
-          "title": "Fair use of the service",
-          "body": "Automated bulk scraping of the site is not permitted. Ordinary use, free or paid, is."
-        }
-      ]
+      "id": "results",
+      "title": "Results and accuracy",
+      "body": "Optical music recognition is imperfect: a converted score can contain wrong pitches, rhythms or voicing, especially from photos, dense layouts or handwritten music. The site states its measured accuracy on the [methodology page](/methodology/) and promises no guaranteed result. Check playback and correct notes before relying on a converted file."
     },
     {
-      "id": "plans-and-billing",
+      "id": "plans",
       "title": "Plans and billing",
-      "body": "Paid plans bill as shown on the [pricing page](/pricing/), in US dollars, and renew until cancelled. Cancelling stops the next charge; the refund terms are on the [refund page](/refund/)."
+      "body": "Paid plans bill through Stripe at the prices shown on the pricing page: Pro at $6 a month or $60 a year, Studio at $15 a month or $150 a year. Plans renew until cancelled, and you can cancel anytime; your plan then runs to the end of the paid period. The prices and limits on the pricing page are the terms of each plan."
+    },
+    {
+      "id": "use",
+      "title": "Acceptable use",
+      "body": "Convert only scores you have the right to use. The converter gives you a file from your own input; what you may legally do with a copyrighted score is your responsibility, unchanged by this tool. Do not use the service to break access controls or the law."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "The service is provided as is, without warranties. To the extent law allows, the site is not liable for indirect losses or for how you use the files it produces."
+      "body": "The site provides the converter as it is, without warranty. To the extent the law allows, the site is not liable for losses that follow from a converted file's errors or from reliance on one."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
 }
