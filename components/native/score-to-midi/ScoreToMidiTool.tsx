@@ -133,7 +133,9 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
 
   const tempo = Number(tempoText);
   const tempoOk = Number.isFinite(tempo) && tempo >= 40 && tempo <= 240;
-  const ready = file !== null && tempoOk;
+  // Ready once the input exists; an out-of-range tempo is a field error, not a
+  // blocked button (P17): the press surfaces the message instead of a grey bar.
+  const ready = file !== null;
 
   useEffect(() => {
     notesRef.current = notes;
@@ -377,6 +379,9 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
     }
     if (!tempoOk) {
       setTempoError(t.tempoInvalid);
+      setErrorText("");
+      setErrorCode(undefined);
+      setPhase("error");
       tempoRef.current?.focus();
       return;
     }
@@ -411,11 +416,7 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
 
   const stageName = stage <= 1 ? t.stage1 : stage === 2 ? t.stage2 : stage === 3 ? t.stage3 : t.stage4;
   const spb = tempoOk ? 60 / tempo : 0.5;
-  const startLabel = ready
-    ? t.startConvert
-    : file !== null && !tempoOk
-      ? t.tempoInvalid
-      : t.startNotReady;
+  const startLabel = ready ? t.startConvert : t.startNotReady;
   const offerShowable = offer !== null && offerIsShowable(offer);
 
   return (
