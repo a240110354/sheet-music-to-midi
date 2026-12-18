@@ -520,9 +520,17 @@ button:not(:disabled) { cursor: pointer; }
    characters per ch). */
 .doc { max-width: 52ch; padding-bottom: 8px; }
 .doc-section { margin-top: 44px; }
-.doc-section h2 { margin: 0 0 10px; font-size: 1.35rem; text-wrap: balance; }
+.doc-section h2 { margin: 0 0 10px; font-size: var(--text-title); text-wrap: balance; }
 .doc-body { margin: 0; text-wrap: pretty; }
 .doc-body a { color: var(--accent); }
+
+/* One measure for reading text and headings on every page; section figures. */
+main p, main li { max-width: 72ch; }
+main h2, main h3 { max-width: 60ch; }
+.page-figure { margin: 18px 0; }
+.page-figure img { max-width: 100%; height: auto; border-radius: 8px; }
+.page-figure figcaption { margin-top: 6px; font-size: 0.9rem; color: var(--text-muted); }
+input[type="number"] { border-color: var(--text-muted); }
 .doc-items { display: grid; gap: 14px; margin-top: 16px; }
 .doc-item { background: var(--surface); border-radius: var(--radius); padding: 14px 18px; }
 .doc-item h3 { margin: 0 0 4px; font-size: 1.06rem; }
@@ -537,7 +545,7 @@ button:not(:disabled) { cursor: pointer; }
 /* Contact: the form leads; what to write about sits beside it. */
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 28px;
   margin-top: 30px;
   align-items: start;

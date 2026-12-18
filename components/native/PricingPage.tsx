@@ -1,6 +1,8 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { PageSection } from "../../lib/content";
 
+import { Faq } from "../Layout";
+
 import { CopyText } from "./CopyText";
 import type { NativeRouteProps } from "./registry";
 
@@ -144,16 +146,13 @@ function BillingQuestions({ section, content }: { section: PageSection; content:
       <p>
         <CopyText text={section.body ?? ""} />
       </p>
-      <div className="faq-list">
-        {(content.faq ?? []).map((item) => (
-          <div key={item.question}>
-            <h3>{item.question}</h3>
-            <p>
-              <CopyText text={item.answer} />
-            </p>
-          </div>
-        ))}
-      </div>
+      <Faq
+        items={(content.faq ?? []).map((item) => ({
+          question: item.question,
+          answer: <CopyText text={item.answer} />,
+          key: item.question,
+        }))}
+      />
     </section>
   );
 }

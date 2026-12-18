@@ -1,6 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 
 import { CopyText } from "./CopyText";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 // The methodology guide: how the recognition engine reads a score, from
@@ -20,6 +21,13 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
           <p className="page-lede">
             <CopyText text={content.heroText} />
           </p>
+          {content.dateModified ? (
+            <p className="ss-hint">
+              <time dateTime={content.dateModified}>
+                {uiStringsFor(config.language).lastUpdated.replace("{date}", content.dateModified)}
+              </time>
+            </p>
+          ) : null}
           {content.ctas?.length ? (
             <p className="page-ctas">
               {content.ctas.map((cta) => (
@@ -36,6 +44,12 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
               <span key={alias} id={alias} aria-hidden="true" />
             ))}
             <h2>{section.title}</h2>
+            {section.image ? (
+              <figure className="page-figure">
+                <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+                {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
+              </figure>
+            ) : null}
             {section.body ? (
               <p>
                 <CopyText text={section.body} />

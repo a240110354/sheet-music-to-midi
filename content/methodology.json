@@ -2,7 +2,7 @@
   "title": "Optical Music Recognition: How Sheet Music Becomes MIDI",
   "description": "How optical music recognition reads staff lines, notes and rhythm from a printed score or PDF and turns it into MIDI you can play, correct and edit — explained plainly.",
   "h1": "Optical Music Recognition: How Sheet Music Becomes MIDI",
-  "heroText": "Optical music recognition is a program that looks at a picture of a score and works out which notes it shows. This guide is about the method itself: what the engine reads, where it struggles, and how you check and fix its output before anything is exported.",
+  "heroText": "This guide is about the method itself: what the engine reads, where it struggles, and how you check and fix its output before anything is exported.",
   "ctas": [
     {
       "label": "Convert a score",
@@ -30,7 +30,8 @@
       "id": "what-the-engine-reads",
       "aliases": [
         "plain-words",
-        "steps"
+        "steps",
+        "principle"
       ],
       "title": "The engine reads a score in five layers",
       "body": "Recognition is layered: each stage depends on the one before it, and if an early stage fails, everything after it inherits the error. The five layers run in this order. See it on your own page afterwards: [upload a score image, listen on the page, fix wrong notes, download MIDI and MusicXML](/).",
@@ -60,6 +61,11 @@
     {
       "id": "image-quality",
       "title": "Why printed scores recognize cleaner than photos",
+      "image": {
+        "src": "/images/methodology-practice-desk.png",
+        "alt": "A printed score lying flat on a practice desk, photographed from directly above",
+        "caption": "Flat, evenly lit, filling the frame: the habits the photo tips below ask for are what make a photo read like a scan."
+      },
       "body": "The engine is reading shapes against the staff lines, so it does best when those shapes are sharp, straight and evenly dark. A PDF of engraved music is exactly that: the staff lines are mathematically straight, the contrast is uniform, and there is nothing between the symbols. A photograph adds skew, shadows, page curl and uneven ink, and each of those lands hardest on the earliest stage — the staff detection — so the damage spreads."
     },
     {
@@ -116,8 +122,25 @@
     },
     {
       "id": "sources",
+      "aliases": [
+        "ending"
+      ],
       "title": "Sources and verification",
-      "body": "The recognition here belongs to the same family of staff detection and symbol recognition techniques the published, open optical music recognition literature describes: end-to-end neural models trained on engraved corpora such as PrIMuS ([Calvo-Zaragoza & Rizo, 2018](https://www.mdpi.com/2076-3417/8/4/606)), and open-source engines like [Audiveris](https://github.com/Audiveris/audiveris) that musicians have run on the desktop for years, packaged here as a browser application instead of an install. The claims on this page are deliberately narrow. What the engine reads, in what order, and the limits — worse results on handwriting and old engravings, durations as the most common misread — are facts about this method, stated as limits rather than averaged into a blanket accuracy number, because no verified figure exists to state. Where there is no measurement, the page says so instead of inventing one."
+      "body": "The recognition here belongs to the same family of staff detection and symbol recognition techniques the published, open optical music recognition literature describes — and the claims on this page are deliberately narrow.",
+      "items": [
+        {
+          "title": "The published work",
+          "body": "End-to-end neural models trained on engraved corpora such as PrIMuS ([Calvo-Zaragoza & Rizo, 2018](https://www.mdpi.com/2076-3417/8/4/606))."
+        },
+        {
+          "title": "The open-source engines",
+          "body": "[Audiveris](https://github.com/Audiveris/audiveris), which musicians have run on the desktop for years — packaged here as a browser application instead of an install."
+        },
+        {
+          "title": "What this page claims",
+          "body": "What the engine reads, in what order, and the limits — worse results on handwriting and old engravings, durations as the most common misread — are facts about this method, stated as limits rather than averaged into a blanket accuracy number, because no verified figure exists to state. Where there is no measurement, the page says so instead of inventing one."
+        }
+      ]
     }
   ],
   "faq": [
@@ -129,5 +152,6 @@
       "question": "Looking to convert an audio recording?",
       "answer": "That is a different job from reading sheet music. Head to the converter on the [home page](/) and upload a score image or PDF instead."
     }
-  ]
+  ],
+  "dateModified": "2026-12-18"
 }

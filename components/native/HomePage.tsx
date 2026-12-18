@@ -8,6 +8,7 @@ import type { PaywallOffer } from "@/components/Paywall";
 import type { PageSection, PageTable } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import ScoreToMidiTool from "./score-to-midi/ScoreToMidiTool";
+import { Closing } from "@/components/Layout";
 import { CopyText } from "./CopyText";
 import type { NativeRouteProps } from "./registry";
 
@@ -30,6 +31,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     : null;
 
   const faq = content.faq ?? [];
+  const closing = (content.sections ?? []).find((section) => section.id === "closing");
   // The newest "(read YYYY-MM-DD)" fact-check date in the copy, shown as a
   // visible last-updated line (it also feeds the page's JSON-LD dateModified).
   const updated = content.sections
@@ -67,11 +69,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           ) : null}
         </div>
 
-        {content.sections.map((section) => {
-          if (section.id === "how-it-works") return <StepsSection key={section.id} section={section} />;
-          if (section.id === "limitations") return <CardsSection key={section.id} section={section} />;
-          return <ItemsSection key={section.id} section={section} />;
-        })}
+        {content.sections
+          .filter((section) => section.id !== "closing")
+          .map((section) => {
+            if (section.id === "how-it-works") return <StepsSection key={section.id} section={section} />;
+            if (section.id === "limitations") return <CardsSection key={section.id} section={section} />;
+            return <ItemsSection key={section.id} section={section} />;
+          })}
 
         {faq.length > 0 ? (
           <section className="home-section faq-section">
@@ -85,6 +89,15 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               ))}
             </div>
           </section>
+        ) : null}
+
+        {closing ? (
+          <Closing
+            id={closing.id}
+            title={closing.title}
+            line={closing.body}
+            action={<a className="ss-primary" href="#tool">Choose a score file</a>}
+          />
         ) : null}
 
       </main>

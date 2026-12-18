@@ -21,11 +21,11 @@
     {
       "id": "tool",
       "title": "Convert a score right here",
-      "body": "This is the converter. Give it one score at a time, up to 3 pages, and it recognizes the notation on your device — nothing is uploaded to a server. Play the result in the page, drag any wrong note back where it belongs, then download your MIDI and MusicXML files.",
+      "body": "This is the converter. Give it one score at a time, and it recognizes the notation on your device — nothing is uploaded to a server. Play the result in the page, drag any wrong note back where it belongs, then download your MIDI and MusicXML files.",
       "items": [
         {
           "title": "What it reads",
-          "body": "PDFs and photos of printed music. Both clefs, two voices per staff, key-signature accidentals, and scores up to 3 pages on the free tier."
+          "body": "PDFs and photos of printed music. Both clefs, two voices per staff, and key-signature accidentals."
         },
         {
           "title": "What you get",
@@ -100,7 +100,7 @@
         },
         {
           "title": "Download MIDI and MusicXML",
-          "body": "Take the MIDI file to a DAW or player, and the MusicXML to your notation editor. Both download from this page."
+          "body": "Download both from the result panel on this page, and the job is done."
         }
       ]
     },
@@ -126,16 +126,21 @@
           "body": "Dotted and tied figures across beats are where most recognition errors land. Play back before downloading and correct what you hear."
         }
       ]
+    },
+    {
+      "id": "closing",
+      "title": "Convert a score now",
+      "body": "One score file is all it takes: the converter plays it back, a wrong note moves back with a drag, and both downloads are free."
     }
   ],
   "faq": [
     {
       "question": "Is this sheet music to MIDI converter really free?",
-      "answer": "Yes. You can convert sheet music to MIDI free, one score at a time, up to 3 pages, with no account. Playback, note correction, and both downloads are included. Paid plans start when you want batch conversion, scores up to 30 pages, or a saved library. Other converters charge for this job — [Soundslice's plans start at $5 a month](https://www.soundslice.com/plans/) (checked 11 December 2026)."
+      "answer": "Yes. Conversion is free with no account — the free limits in the table above are all of it. Other converters charge for this job — [Soundslice's plans start at $5 a month](https://www.soundslice.com/plans/) (checked 11 December 2026)."
     },
     {
       "question": "What files do I get, and what opens them?",
-      "answer": "Two files: a MIDI file that plays in any MIDI player and imports into a DAW, and a MusicXML file that opens in MuseScore, Sibelius, Dorico, Finale and most other music notation software. You can edit the score further there as digital sheet music."
+      "answer": "The two downloads described under the converter above — every conversion gives you both files."
     },
     {
       "question": "Can I transpose the MIDI file?",
@@ -147,7 +152,7 @@
     },
     {
       "question": "What if the melody comes out wrong?",
-      "answer": "Play the result back, fix the wrong notes on the page, and download again. If a whole score converts badly — pitches, rhythm or both — please tell us through the form on the [contact page](/contact/), with the score and what you expected, so recognition can improve."
+      "answer": "Use the converter's own play and fix controls, described above with the tool. If a whole score converts badly — pitches, rhythm or both — please tell us through the form on the [contact page](/contact/), with the score and what you expected, so recognition can improve."
     }
   ],
   "schema": {
