@@ -72,7 +72,7 @@ export function buildMidi(notes: TimedNote[], tempo: number): Uint8Array<ArrayBu
       bytes.push(...varint(item.tick - prev), ...item.bytes);
       prev = item.tick;
     }
-    bytes.push(0xff, 0x2f, 0x00);
+    bytes.push(0x00, 0xff, 0x2f, 0x00); // Zero delta before the end-of-track event.
     trackBytes.push(bytes);
   }
 

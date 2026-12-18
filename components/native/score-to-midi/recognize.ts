@@ -885,6 +885,13 @@ function classifyStaff(
     const fill = c.ink / (bw * bh);
     if (bw <= ls * 2.2 && bh <= ls * 1.6) {
       if (bw <= ls * 0.55) {
+        // The vertical-run mask can leave just the dense central columns
+        // of a filled head. Unlike thin hollow walls, these stand alone;
+        // exclude the clef region where curls can leave similar fragments.
+        if (c.cx >= clefEnd && fill >= 0.68 && bw >= Math.max(5, ls * 0.3) && bh >= ls * 0.5) {
+          pushHead(c.cx, c.cy, false, false);
+          continue;
+        }
         // A staff line removed through a hollow head's hole leaves the two
         // outline walls as separate thin fragments; pair them into one head.
         walls.push({ x: c.cx, y: c.cy, w: bw });
