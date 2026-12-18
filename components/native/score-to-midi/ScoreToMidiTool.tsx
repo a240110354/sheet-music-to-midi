@@ -115,6 +115,7 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
   const [quota, setQuota] = useState<{ used: number; limit: number } | null>(null);
   const [limitHit, setLimitHit] = useState(false);
   const [downloads, setDownloads] = useState({ midi: "", xml: "" });
+  const [dragOver, setDragOver] = useState(false);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const tempoRef = useRef<HTMLInputElement | null>(null);
@@ -433,7 +434,17 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
       <p className="smtm-intro">{t.toolIntro}</p>
       <div className="smtm-panel">
         <div className="smtm-inputrow">
-          <div className={`ss-drop smtm-drop${inputError ? " has-error" : ""}`}>
+          <div
+            className={`ss-drop smtm-drop${inputError ? " has-error" : ""}${dragOver ? " is-dragover" : ""}`}
+            data-over={dragOver ? "" : undefined}
+            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragOver(false);
+              handleFile(e.dataTransfer.files?.[0] ?? null);
+            }}
+          >
             <input
               ref={inputRef}
               type="file"
@@ -457,7 +468,11 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
             ) : (
               <p className="smtm-drop-title">{t.dropHint}</p>
             )}
-            <button type="button" className={fileMeta ? "ss-secondary smtm-choose" : "ss-primary smtm-choose"}>
+            <button
+              type="button"
+              className={fileMeta ? "ss-secondary smtm-choose" : "ss-primary smtm-choose"}
+              onClick={() => inputRef.current?.click()}
+            >
               {fileMeta ? t.changeFile : t.chooseFile}
             </button>
             {inputError ? (

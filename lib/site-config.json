@@ -979,6 +979,7 @@
     }
   ],
   "footerNote": "Sheet Music to MIDI is an independent site run by its owner and is not affiliated with MuseScore, Sibelius, Dorico, Finale, ScanScore or Soundslice. Recognition runs on your device; results are yours to check by ear before you rely on them.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -987,7 +988,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-JGYRFWGWBP"
   },
