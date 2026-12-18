@@ -126,8 +126,8 @@
       "answer": "No. Recognition, playback, correction and both downloads run free in your browser, with no account. If paid plans are ever added, what they change will be described on the [pricing page](/pricing/)."
     },
     {
-      "question": "Can I convert an audio recording instead of sheet music?",
-      "answer": "No. Optical music recognition reads images of scores; it does not transcribe audio. Turning a recording into MIDI is a different problem entirely, and this site does not attempt it."
+      "question": "Looking to convert an audio recording?",
+      "answer": "That is a different job from reading sheet music. Head to the converter on the [home page](/) and upload a score image or PDF instead."
     }
   ]
 }

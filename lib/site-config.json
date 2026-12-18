@@ -219,7 +219,7 @@
       "description": "How optical music recognition reads staff lines, notes and rhythm from a printed score or PDF and turns it into MIDI you can play, correct and edit — explained plainly.",
       "index": true,
       "navLabel": "How recognition works",
-      "lastModified": "2026-12-14",
+      "lastModified": "2026-12-17",
       "canonical": "/methodology/"
     }
   ],
@@ -987,6 +987,7 @@
       "payment_platform"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-JGYRFWGWBP"
   },
