@@ -65,6 +65,9 @@ export const recDebug = {
   staffHeads: [] as number[],
   staffRests: [] as number[],
   clefs: [] as number[][],
+  headComps: [] as number[][],
+  walls: [] as number[][],
+  clefEnd: 0,
 };
 /** Diatonic index of each clef's top line: treble top line is F5, bass A3. */
 const TOP_LINE_D: Record<ClefName, number> = { treble: 38, bass: 26 };
@@ -858,21 +861,28 @@ function classifyStaff(
     comps.push({ x0: bx0 + mx0, y0: by0 + ry0, x1: bx1 + mx0, y1: by1 + ry0, ink, cx: mx0 + sx / ink, cy: ry0 + sy / ink });
   }
   const walls: { x: number; y: number; w: number }[] = [];
+  const stems: { cx: number; y0: number; y1: number }[] = [];
+  recDebug.clefEnd = clefEnd;
   for (const c of comps) {
     const bw = c.x1 - c.x0 + 1;
     const bh = c.y1 - c.y0 + 1;
-    if (c.cx < clefEnd) continue; // clef material, by position
+    recDebug.headComps.push([Math.round(c.cx), Math.round(c.cy), c.x0, c.y0, c.x1, c.y1, bw, bh, c.ink]);
+    // Clef material, by position — but a note's thin outline walls are
+    // head-sized, not tall like clef strokes, and the first note of a staff
+    // can sit close enough to the clef to fall inside clefEnd.
+    if (c.cx < clefEnd && !(bw <= ls * 0.55 && bh <= ls * 1.6)) continue;
     if (c.cy < top - ls * 2.9 || c.cy > bottom + ls * 2.9) continue;
+    if (bw <= ls * 0.5 && bh >= ls * 1.2) { stems.push(c); continue; } // stem or barline
     // Accidentals, key-signature digits and time-signature digits are tall
     // and narrow; they are classified below, never as heads.
     if (bw <= ls * 1.1 && bh >= ls * 1.35 && bh <= ls * 3.6) continue;
-    if (bw <= ls * 0.5 && bh >= ls * 1.2) continue; // stem or barline
     const fill = c.ink / (bw * bh);
     if (bw <= ls * 2.2 && bh <= ls * 1.6) {
       if (bw <= ls * 0.55) {
         // A staff line removed through a hollow head's hole leaves the two
         // outline walls as separate thin fragments; pair them into one head.
         walls.push({ x: c.cx, y: c.cy, w: bw });
+        recDebug.walls.push([Math.round(c.cx), Math.round(c.cy), bw]);
         continue;
       }
       pushHead(c.cx, c.cy, fill < 0.62, fill < 0.62 && bw > ls * 1.15);
@@ -900,6 +910,21 @@ function classifyStaff(
     walls.splice(pair, 1);
     walls.splice(i, 1);
     i--;
+  }
+  // A hollow half note whose far arc merged into its own stem leaves one
+  // outline wall and no partner; recover the head from that wall and the
+  // stem beside it (the stem attaches to one side of the head, at about a
+  // head width away, vertically level with it).
+  for (const p of walls) {
+    const stem = stems.find(
+      (s) =>
+        Math.abs(s.cx - p.x) >= ls * 0.8 &&
+        Math.abs(s.cx - p.x) <= ls * 1.7 &&
+        p.y >= s.y0 - ls * 0.2 &&
+        p.y <= s.y1 + ls * 0.2,
+    );
+    if (!stem) continue;
+    pushHead((p.x + stem.cx) / 2, p.y, true, Math.abs(stem.cx - p.x) > ls * 1.15);
   }
   for (const rest of rests) notes.push(rest);
   heads.sort((a, b) => a.x - b.x);
