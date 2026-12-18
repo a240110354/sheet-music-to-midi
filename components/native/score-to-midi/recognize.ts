@@ -67,6 +67,7 @@ export const recDebug = {
   clefs: [] as number[][],
   headComps: [] as number[][],
   walls: [] as number[][],
+  scanBest: [] as number[][],
   clefEnd: 0,
 };
 /** Diatonic index of each clef's top line: treble top line is F5, bass A3. */
@@ -1073,6 +1074,8 @@ function scanHeads(
   const step = Math.max(1, Math.round(ls * 0.18));
   const coreA = a * 0.3;
   const coreB = bb * 0.3;
+  let maxInk = 0;
+  let bestSeed = "";
   for (let cy = Math.round(c.y0 + bb); cy <= c.y1 - bb + 1; cy += step) {
     for (let cx = Math.round(c.x0 + a); cx <= c.x1 - a + 1; cx += step) {
       let ink = 0;
@@ -1093,8 +1096,12 @@ function scanHeads(
         }
       }
       if (ink >= full * 0.5) found.push({ x: cx, y: cy, score: ink, hollow: coreInk < coreArea * 0.3 });
+      if (ink > maxInk) { maxInk = ink; bestSeed = `${cx},${cy}`; }
     }
   }
+  (recDebug as unknown as Record<string, unknown[]>).scanBest?.push([
+    Math.round(c.x0), Math.round(c.y0), Math.round(c.x1), Math.round(c.y1),
+    maxInk, Math.round(full), bestSeed]);
   found.sort((p, q) => q.score - p.score);
   const kept: typeof found = [];
   for (const f of found) {
