@@ -282,7 +282,13 @@ function findStaffRuns(bin: Uint8Array, w: number, h: number): StaffRun[] {
   cx0 = Math.max(0, cx0 - 1);
   cx1 = Math.min(w - 1, cx1 + 1);
   const cw = cx1 - cx0 + 1;
-  const need = cw * 0.32;
+  // Coverage thresholds follow the page's scale: a small render has thin,
+  // antialiased lines and more interruptions (beams, slurs, hairline gaps),
+  // so it cannot reach the ink share a large engraving can. The thick-run
+  // filter below still removes text rows and bars that slip in at the low
+  // end, so a relaxed threshold here costs no false lines.
+  const cover = w >= 2400 ? 0.3 : w >= 1600 ? 0.26 : 0.2;
+  const need = Math.max(4, cw * cover);
   let y = 0;
   while (y < h) {
     let c = 0;
@@ -312,7 +318,7 @@ function findStaffRuns(bin: Uint8Array, w: number, h: number): StaffRun[] {
           count++;
         }
       }
-      if (count > cw * 0.45) runs.push({ y0: start, y1: y, center: (start + y - 1) / 2, x0, x1 });
+      if (count > cw * (cover + 0.05) && x1 - x0 > cw * 0.35) runs.push({ y0: start, y1: y, center: (start + y - 1) / 2, x0, x1 });
     }
   }
   // second phase: a staff line is thin relative to the line spacing. Drop
@@ -372,7 +378,9 @@ export function recognizeCanvas(canvas: HTMLCanvasElement, onStage?: (stage: num
       continue;
     }
     const gap = run.center - group[group.length - 1].center;
-    if (gap > ls * 0.55 && gap < ls * 1.75) {
+    // A group survives one missing line: the gap where a line dropped out is
+    // about twice the spacing, and buildStaff below interpolates it.
+    if (gap > ls * 0.55 && gap < ls * 2.05) {
       group.push(run);
     } else {
       flushGroup(group);
@@ -381,31 +389,103 @@ export function recognizeCanvas(canvas: HTMLCanvasElement, onStage?: (stage: num
   }
   flushGroup(group);
 
-  function flushGroup(g: StaffRun[]) {
-    while (g.length >= 5) {
-      const five = g.slice(0, 5);
+  // Build one staff from the group's leading runs. Engraved pages regularly
+  // lose a staff line (a hairline stroke, a fold, antialiasing at small
+  // scale) and sometimes show a doubled edge, so the window may hold 4-6
+  // runs: each of the five nominal line centres snaps to the nearest run,
+  // missing lines are interpolated from their neighbours and uneven spacing
+  // up to ~40% is tolerated. The hypothesis whose first run sits one line
+  // down (a lost top line) competes with the plain one; the better match wins.
+  function buildStaff(cand: StaffRun[]): { lines: StaffRun[]; ls: number; consumed: number } | null {
+    let best: { lines: StaffRun[]; ls: number; consumed: number; matched: number; err: number } | null = null;
+    for (let size = Math.min(6, cand.length); size >= 4; size--) {
+      const win = cand.slice(0, size);
       const spacings: number[] = [];
-      for (let i = 1; i < 5; i++) spacings.push(five[i].center - five[i - 1].center);
-      const mean = spacings.reduce((a, b) => a + b, 0) / 4;
-      const even = spacings.every((s) => Math.abs(s - mean) < mean * 0.3);
-      const width = Math.min(...five.map((r) => r.x1)) - Math.max(...five.map((r) => r.x0));
-      if (even && width > mean * 12 && mean > ls * 0.7 && mean < ls * 1.4) {
-        staffRuns.push(five);
-        g = g.slice(5);
-        // the next staff of a system may follow closer than ls*1.75? no: within
-        // a staff the gaps are mean; between staves the gap is larger, so a new
-        // group starts on the next iteration of the outer loop.
-        recDebug.staffLines.push(five.map((r) => r.center));
+      for (let i = 1; i < win.length; i++) {
+        const s = win[i].center - win[i - 1].center;
+        if (s > ls * 0.5 && s < ls * 1.55) spacings.push(s);
+      }
+      if (spacings.length < win.length - 3) continue;
+      spacings.sort((a, b) => a - b);
+      const mean = spacings[spacings.length >> 1];
+      if (mean < ls * 0.6 || mean > ls * 1.6) continue;
+      for (const baseOff of [0, -mean]) {
+        const base = win[0].center + baseOff;
+        const snapped: (StaffRun | null)[] = [];
+        let li = 0;
+        let err = 0;
+        for (let k = 0; k < 5; k++) {
+          const target = base + k * mean;
+          let bestI = -1;
+          let bestD = Infinity;
+          for (let i = li; i < win.length; i++) {
+            const d = Math.abs(win[i].center - target);
+            if (d < bestD) {
+              bestD = d;
+              bestI = i;
+            }
+          }
+          if (bestI >= 0 && bestD <= mean * 0.42) {
+            snapped.push(win[bestI]);
+            err += bestD;
+            li = bestI + 1;
+          } else {
+            snapped.push(null);
+          }
+        }
+        const matched = snapped.filter(Boolean).length;
+        if (matched < 4) continue;
+        if (best && (matched < best.matched || (matched === best.matched && err >= best.err))) continue;
+        const lines: StaffRun[] = [];
+        for (let k = 0; k < 5; k++) {
+          const hit = snapped[k];
+          if (hit) {
+            lines.push(hit);
+            continue;
+          }
+          let pI = k - 1;
+          let nI = k + 1;
+          while (pI >= 0 && !snapped[pI]) pI--;
+          while (nI < 5 && !snapped[nI]) nI++;
+          const p = (pI >= 0 ? snapped[pI] : snapped[nI]) as StaffRun;
+          const q = (nI < 5 ? snapped[nI] : snapped[pI]) as StaffRun;
+          const t = pI >= 0 && nI < 5 ? (k - pI) / (nI - pI) : 1;
+          const thick = Math.max(1, Math.round((p.y1 - p.y0 + (q.y1 - q.y0)) / 2));
+          const center = p.center + (q.center - p.center) * t;
+          const y0 = Math.max(0, Math.round(center - thick / 2));
+          lines.push({
+            y0,
+            y1: Math.min(h, y0 + thick),
+            center,
+            x0: Math.max(0, Math.round(p.x0 + (q.x0 - p.x0) * t)),
+            x1: Math.min(w - 1, Math.round(p.x1 + (q.x1 - p.x1) * t)),
+          });
+        }
+        const width = Math.min(...lines.map((r) => r.x1)) - Math.max(...lines.map((r) => r.x0));
+        if (width <= mean * 7) continue;
+        best = { lines, ls: mean, consumed: li, matched, err };
+      }
+    }
+    return best ? { lines: best.lines, ls: best.ls, consumed: best.consumed } : null;
+  }
+
+  function flushGroup(g: StaffRun[]) {
+    while (g.length >= 4) {
+      const built = buildStaff(g);
+      if (built) {
+        staffRuns.push(built.lines);
+        g = g.slice(built.consumed);
+        recDebug.staffLines.push(built.lines.map((r) => r.center));
         staves.push({
           clef: "treble",
-          lines: five.map((r) => r.center),
+          lines: built.lines.map((r) => r.center),
           keySig: {},
           sharps: 0,
           flats: 0,
-          x0: Math.max(...five.map((r) => r.x0)),
-          x1: Math.min(...five.map((r) => r.x1)),
+          x0: Math.max(...built.lines.map((r) => r.x0)),
+          x1: Math.min(...built.lines.map((r) => r.x1)),
           barlines: [],
-          ls: mean,
+          ls: built.ls,
         });
       } else {
         g = g.slice(1);
@@ -437,8 +517,13 @@ export function recognizeCanvas(canvas: HTMLCanvasElement, onStage?: (stage: num
         let above = false;
         let below = false;
         for (let d = 1; d <= 2; d++) {
-          if (!above && bin[(run.y0 - d) * w + x]) above = true;
-          if (!below && bin[(run.y1 + d) * w + x]) below = true;
+          const ya = run.y0 - d;
+          const yb = run.y1 + d;
+          // Bounds-guard both probes: a line at the page edge must not index
+          // a negative row or a row past the end (which reads a neighbouring
+          // row's ink and wrongly marks the column as crossed by a glyph).
+          if (!above && ya >= 0 && bin[ya * w + x]) above = true;
+          if (!below && yb <= h - 1 && bin[yb * w + x]) below = true;
         }
         if (above && below) continue;
         for (let y = run.y0; y < run.y1; y++) bin[y * w + x] = 0;
@@ -599,7 +684,12 @@ function classifyStaff(
     }
     if (bh >= ls * 1.2) clefEnd = Math.max(clefEnd, b.x1 + ls * 0.25);
   }
+  // A bass clef's two dots are small (far under ls*1.2 tall) and sit at its
+  // right; a treble clef's lower loop can fragment the same way. Neither may
+  // reach the head stage, so the clef zone always reaches past them.
+  clefEnd = Math.max(clefEnd, staff.x0 + ls * 2.4);
   if (clefBlob) {
+    clefEnd = Math.max(clefEnd, clefBlob.x1 + ls * 0.3);
     recDebug.clefs.push([clefBlob.x0, clefBlob.y0, clefBlob.x1, clefBlob.y1, Math.round(top), Math.round(bottom), Math.round(ls)]);
     const treble =
       clefBlob.y0 <= top - ls * 0.5 ||
@@ -633,15 +723,38 @@ function classifyStaff(
   for (const b of keyGlyphs) taken.add(b.id);
   applyKeySig(staff, sharps);
 
-  // Time signature: one stacked pair of digits, taller than wide, right after.
+  // Time signature: a stacked pair of digits (or one merged tall glyph),
+  // taller than wide, right after the clef. Both digits are taken, not just
+  // the first — the second would otherwise pass the head size gate and be
+  // read as a hollow notehead on the beat.
+  let timeEnd = -1;
   for (const b of byX) {
     if (taken.has(b.id)) continue;
     const bh = b.y1 - b.y0 + 1;
     const bw = b.x1 - b.x0 + 1;
     if (b.x0 > staff.x0 + ls * 16) break;
-    if (b.x0 >= cursor && b.x0 <= cursor + ls * 1.6 && bh >= ls * 1.5 && bh <= ls * 2.6 && bw <= ls * 1.2) {
-      taken.add(b.id);
-      break;
+    if (b.x0 >= cursor && b.x0 <= cursor + ls * 1.6 && bw <= ls * 1.3) {
+      if (bh >= ls * 1.5 && bh <= ls * 2.6) {
+        taken.add(b.id);
+        for (const b2 of byX) {
+          if (taken.has(b2.id)) continue;
+          const bh2 = b2.y1 - b2.y0 + 1;
+          const bw2 = b2.x1 - b2.x0 + 1;
+          if (b2.x0 <= cursor + ls * 1.6 && bw2 <= ls * 1.3 && bh2 >= ls * 0.9 &&
+              b2.y0 >= b.y0 - ls * 0.15 && b2.y1 > b.y1 - ls * 0.6 &&
+              Math.min(b2.x1, b.x1) - Math.max(b2.x0, b.x0) >= -ls * 0.4) {
+            taken.add(b2.id);
+            break;
+          }
+        }
+        timeEnd = b.x1;
+        break;
+      }
+      if (bh > ls * 2.6) {
+        taken.add(b.id);
+        timeEnd = b.x1;
+        break;
+      }
     }
   }
 
@@ -668,7 +781,13 @@ function classifyStaff(
     }
   }
 
-  // Noteheads: small blobs; taller/wider groups get template matching.
+  // Noteheads: run-length morphology instead of blob templates. A filled
+  // head is ink about a full staff space tall; beams, slurs, ledger-line
+  // stubs and thin marks are well under two-thirds of a space, so a
+  // vertical-run filter drops them while keeping heads, stems and hollow
+  // outline walls. Components of that mask are classified by shape; only
+  // stemmed heads and chord stacks (a head plus a thin stem) need the
+  // ellipse template, run here on a mask that no longer contains beams.
   const heads: { x: number; y: number; hollow: boolean; wide: boolean }[] = [];
   const pushHead = (x: number, y: number, hollow: boolean, wide: boolean) => {
     for (const o of heads) {
@@ -678,26 +797,109 @@ function classifyStaff(
     }
     heads.push({ x, y, hollow, wide });
   };
-  for (const b of blobs) {
-    if (taken.has(b.id)) continue;
-    const bh = b.y1 - b.y0 + 1;
-    const bw = b.x1 - b.x0 + 1;
-    if ((b.x0 + b.x1) / 2 < clefEnd) continue; // clef material, by position
-    if (bh < ls * 0.34 || bw < ls * 0.3) continue;
-    const cy = (b.y0 + b.y1) / 2;
-    if (cy < top - ls * 2.9 || cy > bottom + ls * 2.9) continue;
-    const fill = b.ink / (bh * bw);
-    if (bw <= ls * 2.05 && bh <= ls * 1.55) {
-      const hollow = fill < 0.62;
-      pushHead((b.x0 + b.x1) / 2, cy, hollow, hollow && bw > ls * 1.15);
-      taken.add(b.id);
-    } else if (bw > ls * 0.9 && bh > ls * 1.1) {
-      // stemmed note, beam group or chord stack: find heads inside by template
-      for (const head of matchHeads(b, bin, w, ry0, label, ls)) {
-        pushHead(head.x, head.y, head.hollow, false);
+  const rows = label.length / w;
+  const ry1 = ry0 + rows - 1;
+  const mx0 = Math.max(0, Math.round(staff.x0));
+  const mx1 = Math.min(w - 1, Math.round(staff.x1));
+  const rw = mx1 - mx0 + 1;
+  const vTh = Math.max(4, Math.round(ls * 0.6));
+  const tall = new Uint8Array(rw * rows);
+  for (let x = mx0; x <= mx1; x++) {
+    let run = 0;
+    for (let y = ry0; y <= ry1; y++) {
+      if (bin[y * w + x]) run++;
+      else {
+        if (run >= vTh) for (let k = y - run; k < y; k++) tall[(k - ry0) * rw + (x - mx0)] = 1;
+        run = 0;
       }
-      taken.add(b.id);
     }
+    if (run >= vTh) for (let k = ry1 - run + 1; k <= ry1; k++) tall[(k - ry0) * rw + (x - mx0)] = 1;
+  }
+  const seen = new Uint8Array(rw * rows);
+  const comps: { x0: number; y0: number; x1: number; y1: number; ink: number; cx: number; cy: number }[] = [];
+  const tstack: number[] = [];
+  for (let i = 0; i < tall.length; i++) {
+    if (!tall[i] || seen[i]) continue;
+    tstack.length = 0;
+    tstack.push(i);
+    seen[i] = 1;
+    let bx0 = i % rw;
+    let bx1 = bx0;
+    let by0 = Math.floor(i / rw);
+    let by1 = by0;
+    let ink = 0;
+    let sx = 0;
+    let sy = 0;
+    while (tstack.length) {
+      const p = tstack.pop() as number;
+      const px = p % rw;
+      const py = Math.floor(p / rw);
+      ink++;
+      sx += px;
+      sy += py;
+      if (px < bx0) bx0 = px;
+      if (px > bx1) bx1 = px;
+      if (py < by0) by0 = py;
+      if (py > by1) by1 = py;
+      for (let dy = -1; dy <= 1; dy++) {
+        const ny = py + dy;
+        if (ny < 0 || ny >= rows) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = px + dx;
+          if (nx < 0 || nx >= rw) continue;
+          const q = ny * rw + nx;
+          if (tall[q] && !seen[q]) {
+            seen[q] = 1;
+            tstack.push(q);
+          }
+        }
+      }
+    }
+    comps.push({ x0: bx0 + mx0, y0: by0 + ry0, x1: bx1 + mx0, y1: by1 + ry0, ink, cx: mx0 + sx / ink, cy: ry0 + sy / ink });
+  }
+  const walls: { x: number; y: number; w: number }[] = [];
+  for (const c of comps) {
+    const bw = c.x1 - c.x0 + 1;
+    const bh = c.y1 - c.y0 + 1;
+    if (c.cx < clefEnd) continue; // clef material, by position
+    if (c.cy < top - ls * 2.9 || c.cy > bottom + ls * 2.9) continue;
+    // Accidentals, key-signature digits and time-signature digits are tall
+    // and narrow; they are classified below, never as heads.
+    if (bw <= ls * 1.1 && bh >= ls * 1.35 && bh <= ls * 3.6) continue;
+    if (bw <= ls * 0.5 && bh >= ls * 1.2) continue; // stem or barline
+    const fill = c.ink / (bw * bh);
+    if (bw <= ls * 2.2 && bh <= ls * 1.6) {
+      if (bw <= ls * 0.55) {
+        // A staff line removed through a hollow head's hole leaves the two
+        // outline walls as separate thin fragments; pair them into one head.
+        walls.push({ x: c.cx, y: c.cy, w: bw });
+        continue;
+      }
+      pushHead(c.cx, c.cy, fill < 0.62, fill < 0.62 && bw > ls * 1.15);
+    } else {
+      // Stemmed head or chord stack.
+      for (const f of scanHeads(c, tall, rw, ry0, ls)) pushHead(f.x, f.y, f.hollow, false);
+    }
+  }
+  walls.sort((p, q) => p.x - q.x);
+  for (let i = 0; i < walls.length; i++) {
+    let pair = -1;
+    let bestD = Infinity;
+    for (let j = i + 1; j < walls.length; j++) {
+      const d = Math.abs(walls[j].x - walls[i].x);
+      if (d > ls * 1.7) break;
+      if (Math.abs(walls[j].y - walls[i].y) <= ls * 0.45 && d < bestD) {
+        bestD = d;
+        pair = j;
+      }
+    }
+    if (pair < 0) continue;
+    const p = walls[i];
+    const q = walls[pair];
+    pushHead((p.x + q.x) / 2, (p.y + q.y) / 2, true, Math.abs(q.x - p.x) > ls * 1.15);
+    walls.splice(pair, 1);
+    walls.splice(i, 1);
+    i--;
   }
   for (const rest of rests) notes.push(rest);
   heads.sort((a, b) => a.x - b.x);
@@ -823,80 +1025,51 @@ function accidentalKind(b: Blob, bin: Uint8Array, w: number, ry0: number, label:
   return "sharp";
 }
 
-/** Find filled noteheads inside a tall/wide blob (beams, chord stacks) by
- * scanning ellipse templates over the glyph and keeping local maxima. */
-function matchHeads(b: Blob, bin: Uint8Array, w: number, ry0: number, label: Int32Array, ls: number): { x: number; y: number; hollow: boolean }[] {
+/** Ellipse-template scan inside one tall component (a stemmed head or a
+ * chord stack). It runs on the vertical-run mask, where beams are already
+ * gone, so a seed must cover at least half the template with real ink and
+ * cannot land on a bar. A hollow centre marks the head hollow. */
+function scanHeads(
+  c: { x0: number; y0: number; x1: number; y1: number },
+  mask: Uint8Array,
+  rw: number,
+  ry0: number,
+  ls: number,
+): { x: number; y: number; hollow: boolean }[] {
   const found: { x: number; y: number; score: number; hollow: boolean }[] = [];
-  let a = ls * 0.52;
-  let bb = ls * 0.34;
-  // a thin rendering can binarize the head narrower than the nominal ellipse;
-  // fit the template to the blob so small scales still find it
-  const maxA = (b.x1 - b.x0 + 1) / 2 - 0.5;
-  const maxBb = (b.y1 - b.y0 + 1) / 2 - 0.5;
-  if (maxA < a) a = Math.max(1.5, maxA);
-  if (maxBb < bb) bb = Math.max(1, maxBb);
+  const a = ls * 0.52;
+  const bb = ls * 0.34;
   const full = Math.PI * a * bb;
-  // integer scan positions: typed-array reads with fractional indices come
-  // back undefined, so every template centre must land on whole pixels
-  const step = Math.max(1, Math.round(ls * 0.22));
-  for (let cy = Math.round(b.y0 + bb); cy <= b.y1 - bb + 1; cy += step) {
-    for (let cx = Math.round(b.x0 + a); cx <= b.x1 - a + 1; cx += step) {
+  const step = Math.max(1, Math.round(ls * 0.18));
+  const coreA = a * 0.3;
+  const coreB = bb * 0.3;
+  for (let cy = Math.round(c.y0 + bb); cy <= c.y1 - bb + 1; cy += step) {
+    for (let cx = Math.round(c.x0 + a); cx <= c.x1 - a + 1; cx += step) {
       let ink = 0;
       let coreInk = 0;
       let coreArea = 0;
-      for (let dy = -Math.ceil(bb); dy <= Math.ceil(bb); dy++) {
+      const ry = Math.ceil(bb);
+      for (let dy = -ry; dy <= ry; dy++) {
         const wx = a * Math.sqrt(Math.max(0, 1 - (dy * dy) / (bb * bb)));
         for (let dx = -Math.ceil(wx); dx <= Math.ceil(wx); dx++) {
           if ((dx * dx) / (a * a) + (dy * dy) / (bb * bb) > 1) continue;
-          const id = label[(cy + dy - ry0) * w + cx + dx];
-          const hit = id === b.id && bin[(cy + dy) * w + cx + dx];
-          if (hit) ink++;
-          if (Math.abs(dx) < a * 0.3 && Math.abs(dy) < bb * 0.3) {
+          const mi = (cy + dy - ry0) * rw + cx + dx;
+          if (mi < 0 || mi >= mask.length) continue;
+          if (mask[mi]) ink++;
+          if (Math.abs(dx) < coreA && Math.abs(dy) < coreB) {
             coreArea++;
-            if (hit) coreInk++;
+            if (mask[mi]) coreInk++;
           }
         }
       }
       if (ink >= full * 0.5) found.push({ x: cx, y: cy, score: ink, hollow: coreInk < coreArea * 0.3 });
     }
   }
-  recDebug.mhBlobs.push([b.x0, b.y0, b.x1, b.y1, found.length, 0]);
-  for (const f of found) recDebug.mhAll.push([b.x0, b.y0, Math.round(f.x), Math.round(f.y), Math.round(f.score), f.hollow ? 1 : 0]);
   found.sort((p, q) => q.score - p.score);
   const kept: typeof found = [];
   for (const f of found) {
     if (!kept.some((k) => (k.x - f.x) ** 2 + (2 * (k.y - f.y)) ** 2 < (ls * 0.6) ** 2)) kept.push(f);
   }
-  // A staff line removed through a notehead leaves the template two
-  // half-matches (above and below the cut) that both survive the radius above.
-  // Two kept matches nearer than half a head cannot be two real heads: a
-  // chord's heads overlap, so the rows between them stay inked in the
-  // component, while a line-cut head has a removed gap there. When the
-  // between-rows are mostly gone, re-centre one head on the ink.
-  for (let i = 0; i < kept.length; i++) {
-    for (let j = i + 1; j < kept.length; j++) {
-      const p = kept[i];
-      const q = kept[j];
-      if (Math.abs(p.x - q.x) > ls * 0.5) continue;
-      const dy = Math.abs(p.y - q.y);
-      if (dy === 0 || dy > ls * 0.62) continue;
-      // Two centres in the same column closer than half a head apart cannot
-      // be two real heads: a written second on one stem is drawn side by side
-      // (its heads sit on opposite sides of the stem, so their x differs by
-      // about a head width, past the dx cut above), and a third's heads sit a
-      // full line spacing apart, past the dy cut. What remains is one head
-      // the removed staff line split; re-centre it on the ink.
-      const s = p.score + q.score;
-      kept.splice(j, 1);
-      kept.splice(i, 1, {
-        x: (p.x * p.score + q.x * q.score) / s,
-        y: (p.y * p.score + q.y * q.score) / s,
-        score: Math.max(p.score, q.score) * 1.7,
-        hollow: p.hollow || q.hollow,
-      });
-      j--;
-    }
-  }
-  for (const f of kept) recDebug.mhBlobs.push([Math.round(f.x), Math.round(f.y), 0, 0, 0, 1]);
   return kept.map((k) => ({ x: k.x, y: k.y, hollow: k.hollow }));
 }
+
