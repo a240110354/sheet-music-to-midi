@@ -805,7 +805,12 @@ function classifyStaff(
   const mx0 = Math.max(0, Math.round(staff.x0));
   const mx1 = Math.min(w - 1, Math.round(staff.x1));
   const rw = mx1 - mx0 + 1;
-  const vTh = Math.max(4, Math.round(ls * 0.6));
+  // Erosion-compensated: binarize erodes ~1px per side, so a filled head
+  // that is 0.7*ls tall measures ~0.7*ls-2 on small staffs. At ls=16 the
+  // old max(4, 0.6*ls)=10 dropped every head (measured 9-10) and the
+  // sample recognized as 0-2 notes. Beams (0.5*ls thick, eroded) still
+  // stay under this threshold at every size.
+  const vTh = Math.max(3, Math.round(ls * 0.6) - 2);
   const tall = new Uint8Array(rw * rows);
   for (let x = mx0; x <= mx1; x++) {
     let run = 0;
