@@ -6,631 +6,366 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Sheet Music to MIDI — Free Online Converter",
-    "description": "Turn a photo or PDF of sheet music into a MIDI file, free, in your browser. Play it back, fix wrong notes, download. No install, no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Converter",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "90fd864b59cd2d2d34d30cd4e0401f34561f54eede66e9859dbe3e67bdb4a53c",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:5ac25bd2f59541a9ccf9dfaa9b046908fb36f445e2a387ba121b04bc60732bbf",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing — Sheet Music to MIDI",
-    "description": "Plans for converting sheet music to MIDI: a free tier for single scores, Pro with MusicXML and batch at $7/month, Studio for full scores at $19/month. Cancel anytime.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "a31c47405f3ceda3ae6ef67453e9526abd7877fe3b26ded49e9e4cac1cdb907e",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:bbd5dca70893ba454f93805a49304337d9eee4d022cdf2d835037372b4af4942",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Sheet Music to MIDI",
-    "description": "Who runs Sheet Music to MIDI, how the converter works in your browser, and what it honestly does not do.",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "64699efafdf01ca1d7312a5970b4608161bae3fe0cfaa56760861762bd5dff7d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:a307bf14dda31683ca1b6d9eb0f0d2550f9f0948d2a96b673e2e358b6f897b4b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact — Sheet Music to MIDI",
-    "description": "Write to the owner of Sheet Music to MIDI: a result that looks wrong, a missing feature, a billing question or a privacy request.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b5f99bf1143c591688fa521b37bf2d044d12c6c32a3f0cfaa0653357d246d764",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:347d69eb6e5dff99ffbb49af3170f199b1e8a09f1f159869f2dc4cc548d510ef",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Sheet Music to MIDI",
-    "description": "What Sheet Music to MIDI does and does not collect: scores stay in your browser, accounts and payments are the only data held.",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1b7da75d102776607435419bd54aca6509e56e577ed5e43b14bf7bc9efb41516",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:5ae418b65222edec1a5f0d0f94951100f7b08693a16389d38f676f97c12d9a8b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service — Sheet Music to MIDI",
-    "description": "The terms for using Sheet Music to MIDI: acceptable use, what the tool does not promise, liability, termination and independence from named brands.",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1b7da75d102776607435419bd54aca6509e56e577ed5e43b14bf7bc9efb41516",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:7e9f7c04d6a23bff9d8ab377acc6cc42f62c1bb557b3deac781f2a709ae43c83",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — Sheet Music to MIDI",
-    "description": "Which cookies and local storage the Sheet Music to MIDI site uses, and how to control them in your browser.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1b7da75d102776607435419bd54aca6509e56e577ed5e43b14bf7bc9efb41516",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4ef4a9352e21dd36dadd07579944bba237fc2cddfd390776c4c01329e16e4f45",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund & Cancellation Policy — Sheet Music to MIDI",
-    "description": "How to cancel a Pro or Studio plan and how to request a refund for a charge from Sheet Music to MIDI.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1b7da75d102776607435419bd54aca6509e56e577ed5e43b14bf7bc9efb41516",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:952104270e6ae7bd26dcfa934e2025e10966b18f97c646f451230f59da0f4574",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/methodology/",
-    "contentKey": "methodology",
-    "title": "How Our Sheet Music to MIDI Converter Works — Methodology",
-    "description": "How the Sheet Music to MIDI browser tool recognizes printed scores, what conversion accuracy to expect, and how we verify what we claim.",
-    "index": false,
-    "canonical": "/methodology/",
-    "navLabel": "Methodology",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/methodology/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d81e5f861a468aa2c7ab1dfd106f7cfdd9efd6523e110fea6ce09cb006bb97ba",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:5f230843edce4b154120ed80205c6a882b3f2b95bf943f6d203d6c75c72ce83a",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Sheet Music to MIDI — Free Online Converter",
+      "description": "Turn a photo or PDF of sheet music into a MIDI file, free, in your browser. Play it back, fix wrong notes, download. No install, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Converter",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "90fd864b59cd2d2d34d30cd4e0401f34561f54eede66e9859dbe3e67bdb4a53c",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:5ac25bd2f59541a9ccf9dfaa9b046908fb36f445e2a387ba121b04bc60732bbf",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Sheet Music to MIDI",
+      "description": "Plans for converting sheet music to MIDI: a free tier for single scores, Pro with MusicXML and batch at $7/month, Studio for full scores at $19/month. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "a31c47405f3ceda3ae6ef67453e9526abd7877fe3b26ded49e9e4cac1cdb907e",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:bbd5dca70893ba454f93805a49304337d9eee4d022cdf2d835037372b4af4942",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Sheet Music to MIDI",
+      "description": "Who runs Sheet Music to MIDI, how the converter works in your browser, and what it honestly does not do.",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "64699efafdf01ca1d7312a5970b4608161bae3fe0cfaa56760861762bd5dff7d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a307bf14dda31683ca1b6d9eb0f0d2550f9f0948d2a96b673e2e358b6f897b4b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact — Sheet Music to MIDI",
+      "description": "Write to the owner of Sheet Music to MIDI: a result that looks wrong, a missing feature, a billing question or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b5f99bf1143c591688fa521b37bf2d044d12c6c32a3f0cfaa0653357d246d764",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:347d69eb6e5dff99ffbb49af3170f199b1e8a09f1f159869f2dc4cc548d510ef",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Sheet Music to MIDI",
+      "description": "What Sheet Music to MIDI does and does not collect: scores stay in your browser, accounts and payments are the only data held.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1b7da75d102776607435419bd54aca6509e56e577ed5e43b14bf7bc9efb41516",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5ae418b65222edec1a5f0d0f94951100f7b08693a16389d38f676f97c12d9a8b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Sheet Music to MIDI",
+      "description": "The terms for using Sheet Music to MIDI: acceptable use, what the tool does not promise, liability, termination and independence from named brands.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1b7da75d102776607435419bd54aca6509e56e577ed5e43b14bf7bc9efb41516",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7e9f7c04d6a23bff9d8ab377acc6cc42f62c1bb557b3deac781f2a709ae43c83",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Sheet Music to MIDI",
+      "description": "Which cookies and local storage the Sheet Music to MIDI site uses, and how to control them in your browser.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1b7da75d102776607435419bd54aca6509e56e577ed5e43b14bf7bc9efb41516",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4ef4a9352e21dd36dadd07579944bba237fc2cddfd390776c4c01329e16e4f45",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund & Cancellation Policy — Sheet Music to MIDI",
+      "description": "How to cancel a Pro or Studio plan and how to request a refund for a charge from Sheet Music to MIDI.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1b7da75d102776607435419bd54aca6509e56e577ed5e43b14bf7bc9efb41516",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:952104270e6ae7bd26dcfa934e2025e10966b18f97c646f451230f59da0f4574",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "title": "How Our Sheet Music to MIDI Converter Works — Methodology",
+      "description": "How the Sheet Music to MIDI browser tool recognizes printed scores, what conversion accuracy to expect, and how we verify what we claim.",
+      "index": false,
+      "canonical": "/methodology/",
+      "navLabel": "Methodology",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/methodology/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d81e5f861a468aa2c7ab1dfd106f7cfdd9efd6523e110fea6ce09cb006bb97ba",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:5f230843edce4b154120ed80205c6a882b3f2b95bf943f6d203d6c75c72ce83a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    }
+  ],
   "nav": [
-  {
-    "label": "Converter",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Converter",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#eef1f4",
-  "surface": "#ffffff",
-  "text": "#17242a",
-  "accent": "#0a6f5c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One content edge, the tool stage first, then a two-column re",
-  "navigationModel": "One-row header: staff-mark and wordmark left; Converter, Pri",
-  "heroComposition": "One compact title line reading as the tool's name, then the",
-  "radiusFamily": "10px on cards and the tool frame, 7px on controls and inner",
-  "buttonGeometry": "Filled flat rectangles 48px tall; the accent fill only on th",
-  "surfaceTreatment": "Cards and the tool frame sit as pure white fills one step up",
-  "backgroundTexture": "None: the ground is flat proof-sheet grey-blue; the only dra",
-  "dataDisplay": "Comparisons as tables with the recommended column tinted; re",
-  "iconLanguage": "Thin drawn notation marks: noteheads, stems, a playhead line",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "faq",
-    "closing-action"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the drop zone's staff lines part 6px to make room for a note",
-    "the playhead line sweeps the drawn staff during playback",
-    "recognized notes fade in on the staff as each page is read"
-  ],
-  "typeScale": 1.32,
-  "headingWeight": 500,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#eef1f4",
     "surface": "#ffffff",
     "text": "#17242a",
     "accent": "#0a6f5c",
-    "secondary": "#274b5e",
-    "gradient": {
-      "angle": 165,
-      "from": "#d3e1e2",
-      "to": "#aacac6"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One content edge, the tool stage first, then a two-column re",
+    "navigationModel": "One-row header: staff-mark and wordmark left; Converter, Pri",
+    "heroComposition": "One compact title line reading as the tool's name, then the",
+    "radiusFamily": "10px on cards and the tool frame, 7px on controls and inner",
+    "buttonGeometry": "Filled flat rectangles 48px tall; the accent fill only on th",
+    "surfaceTreatment": "Cards and the tool frame sit as pure white fills one step up",
+    "backgroundTexture": "None: the ground is flat proof-sheet grey-blue; the only dra",
+    "dataDisplay": "Comparisons as tables with the recommended column tinted; re",
+    "iconLanguage": "Thin drawn notation marks: noteheads, stems, a playhead line",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "faq",
+      "closing-action"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the drop zone's staff lines part 6px to make room for a note",
+      "the playhead line sweeps the drawn staff during playback",
+      "recognized notes fade in on the staff as each page is read"
+    ],
+    "typeScale": 1.32,
+    "headingWeight": 500,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#eef1f4",
+      "surface": "#ffffff",
+      "text": "#17242a",
+      "accent": "#0a6f5c",
+      "secondary": "#274b5e",
+      "gradient": {
+        "angle": 165,
+        "from": "#d3e1e2",
+        "to": "#aacac6"
+      },
+      "font": "'Hanken Grotesk', 'Segoe UI', Arial, sans-serif",
+      "headingFont": "'Instrument Serif', Georgia, serif"
     },
-    "font": "'Hanken Grotesk', 'Segoe UI', Arial, sans-serif",
-    "headingFont": "'Instrument Serif', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "One compact title line only — no badge row, no second paragr",
-    "primaryButton": "",
-    "secondaryButton": "",
-    "notReadyPrimary": "",
-    "uploadArea": "",
-    "textInput": "",
-    "select": "",
-    "slider": ""
-  },
-  "aestheticDirection": "engraver's proof table",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.3
+    "variantDefaults": {
+      "hero": "One compact title line only — no badge row, no second paragr",
+      "primaryButton": "",
+      "secondaryButton": "",
+      "notReadyPrimary": "",
+      "uploadArea": "",
+      "textInput": "",
+      "select": "",
+      "slider": ""
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Printed notes, playable.",
-    "lede": "Turn a photo or PDF of sheet music into a MIDI file you can play and edit — free, in your browser."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "engraver's proof table",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.3
       },
-      {
-        "type": "tool",
-        "emphasis": "lead",
-        "capability": "score-to-midi"
-      },
-      {
-        "type": "hero",
-        "variant": "hero-tool: one compact title line, then the converter frame",
-        "source": "tool",
-        "label": "tool",
-        "emphasis": "lead"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "aside",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "conversion figure in a soft panel with one-line caption",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "one closing action in the tool's own verb, linking to #tool",
-        "source": "tool",
-        "label": "Start converting free"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "pricing head: one line, billing toggle, then the plan cards",
-          "source": "plans",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "plan cards side by side, the recommended one banded in the a",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "comparison table, recommended column tinted",
-          "source": "comparison"
-        },
-        {
-          "type": "faq",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Printed notes, playable.",
+      "lede": "Turn a photo or PDF of sheet music into a MIDI file you can play and edit — free, in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "about head",
-          "source": "how-it-works",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-it-does-not-do"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "who-runs-it"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "one closing action linking to /contact/",
-          "source": "who-runs-it",
-          "label": "Write to the owner"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "aside",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-we-cannot-help-with",
-                  "emphasis": "quiet"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/methodology/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "table",
-          "source": "vendor-claims"
-        },
-        {
-          "type": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -690,401 +425,695 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "pricing head: one line, billing toggle, then the plan cards",
+            "source": "plans",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "plan cards side by side, the recommended one banded in the a",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "comparison table, recommended column tinted",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "about head",
+            "source": "how-it-works",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-it-does-not-do"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "who-runs-it"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action linking to /contact/",
+            "source": "who-runs-it",
+            "label": "Write to the owner"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help-with",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/methodology/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "table",
+            "source": "vendor-claims"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "tool",
+            "emphasis": "lead",
+            "capability": "score-to-midi"
+          },
+          {
+            "type": "hero",
+            "variant": "hero-tool: one compact title line, then the converter frame",
+            "source": "tool",
+            "label": "tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "conversion figure in a soft panel with one-line caption",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action in the tool's own verb, linking to #tool",
+            "source": "tool",
+            "label": "Start converting free"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "score-to-midi",
-    "title": "Sheet music to MIDI converter",
-    "jtbd": "Given a photo or PDF of printed sheet music, recognize the notation on the visitor's device and return a MIDI file and a MusicXML file that play back the printed score, with in-page playback and note correction before download.",
-    "inputs": [
-      {
-        "id": "score",
-        "kind": "file",
-        "label": "Sheet music page",
-        "required": true,
-        "typical": {
-          "kind": "score",
-          "profile": "a clean phone photo or PDF of printed sheet music, 1-4 pages, 0.5-8 MB",
-          "content": "printed score"
+    {
+      "id": "score-to-midi",
+      "title": "Sheet music to MIDI converter",
+      "jtbd": "Given a photo or PDF of printed sheet music, recognize the notation on the visitor's device and return a MIDI file and a MusicXML file that play back the printed score, with in-page playback and note correction before download.",
+      "inputs": [
+        {
+          "id": "score",
+          "kind": "file",
+          "label": "Sheet music page",
+          "required": true,
+          "typical": {
+            "kind": "score",
+            "profile": "a clean phone photo or PDF of printed sheet music, 1-4 pages, 0.5-8 MB",
+            "content": "printed score"
+          }
         }
-      }
-    ],
-    "output": {
-      "label": "MIDI file",
-      "description": "The recognized score is drawn on a staff in the page with a play/pause toggle; individual notes can be corrected by tapping before download; Download MIDI and Download MusicXML save the files (MusicXM"
-    },
-    "acceptance": [
-      {
-        "id": "printed-staff-converts",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "score",
-            "fixture": "score-png"
-          },
-          {
-            "do": "wait",
-            "ms": 3000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "E4"
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-tool-output]",
-            "attr": "data-state",
-            "equals": "success"
-          }
-        ]
+      ],
+      "output": {
+        "label": "MIDI file",
+        "description": "The recognized score is drawn on a staff in the page with a play/pause toggle; individual notes can be corrected by tapping before download; Download MIDI and Download MusicXML save the files (MusicXM"
       },
-      {
-        "id": "playback-toggles",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "score",
-            "fixture": "score-png"
-          },
-          {
-            "do": "wait",
-            "ms": 3000
-          },
-          {
-            "do": "click",
-            "target": "Play"
-          },
-          {
-            "do": "expect-audio"
-          },
-          {
-            "do": "assert-attr",
-            "target": "[data-play-toggle]",
-            "attr": "aria-label",
-            "equals": "Pause"
-          }
-        ]
-      },
-      {
-        "id": "midi-download-saves",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "upload",
-            "target": "score",
-            "fixture": "score-png"
-          },
-          {
-            "do": "wait",
-            "ms": 3000
-          },
-          {
-            "do": "download",
-            "target": "Download MIDI",
-            "type": "midi"
-          }
-        ]
-      },
-      {
-        "id": "no-score-points-at-input",
-        "given": {},
-        "expect": [],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "Add a score"
-          }
-        ]
-      },
-      {
-        "id": "score-test-music",
-        "given": {},
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "files": {
-          "score": {
-            "name": "shipsite-test-music.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
+      "acceptance": [
+        {
+          "id": "printed-staff-converts",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "score",
+              "fixture": "score-png"
+            },
+            {
+              "do": "wait",
+              "ms": 3000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "E4"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "equals": "success"
+            }
+          ]
         },
-        "expectedState": "success",
-        "platformNote": "Added by Shipsite: no successful case uploaded a file to score, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
-      }
+        {
+          "id": "playback-toggles",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "score",
+              "fixture": "score-png"
+            },
+            {
+              "do": "wait",
+              "ms": 3000
+            },
+            {
+              "do": "click",
+              "target": "Play"
+            },
+            {
+              "do": "expect-audio"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-play-toggle]",
+              "attr": "aria-label",
+              "equals": "Pause"
+            }
+          ]
+        },
+        {
+          "id": "midi-download-saves",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "upload",
+              "target": "score",
+              "fixture": "score-png"
+            },
+            {
+              "do": "wait",
+              "ms": 3000
+            },
+            {
+              "do": "download",
+              "target": "Download MIDI",
+              "type": "midi"
+            }
+          ]
+        },
+        {
+          "id": "no-score-points-at-input",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "Add a score"
+            }
+          ]
+        },
+        {
+          "id": "score-test-music",
+          "given": {},
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "files": {
+            "score": {
+              "name": "shipsite-test-music.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          },
+          "expectedState": "success",
+          "platformNote": "Added by Shipsite: no successful case uploaded a file to score, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Recognition runs in-page via a browser-side optical music recognition model loaded from the site's own assets; no upload endpoint exists for scores."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Given a photo or PDF of printed sheet music, recognize the notation on the visitor's device and return a MIDI file and a MusicXML file that play back the printed score, with in-page playback and note correction before download."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Recognition runs in-page via a browser-side optical music recognition model loaded from the site's own assets; no upload endpoint exists for scores."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Given a photo or PDF of printed sheet music, recognize the notation on the visitor's device and return a MIDI file and a MusicXML file that play back the printed score, with in-page playback and note correction before download."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in","live_payment_keys"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "e806782005101d25b113b471cee9d75c03e4490266ee44ab06851a4942714695",
   "assetPlan": [
-  {
-    "path": "/images/entities/pages-per-score.svg",
-    "subject": "Pages per score",
-    "purpose": "",
-    "alt": "Pages per score",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Pages per score",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/scores-per-month.svg",
-    "subject": "Scores per month",
-    "purpose": "",
-    "alt": "Scores per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Scores per month",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/batch-per-job.svg",
-    "subject": "Batch per job",
-    "purpose": "",
-    "alt": "Batch per job",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Batch per job",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/midi-download.svg",
-    "subject": "MIDI download",
-    "purpose": "",
-    "alt": "MIDI download",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "MIDI download",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/musicxml-export.svg",
-    "subject": "MusicXML export",
-    "purpose": "",
-    "alt": "MusicXML export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "MusicXML export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/higher-accuracy-channel.svg",
-    "subject": "Higher-accuracy channel",
-    "purpose": "",
-    "alt": "Higher-accuracy channel",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Higher-accuracy channel",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/commercial-license.svg",
-    "subject": "Commercial license",
-    "purpose": "",
-    "alt": "Commercial license",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Commercial license",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vendor-scanscore.svg",
-    "subject": "ScanScore",
-    "purpose": "",
-    "alt": "ScanScore",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vendor-scanscore",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vendor-sheetmusicscanner.svg",
-    "subject": "Sheet Music Scanner",
-    "purpose": "",
-    "alt": "Sheet Music Scanner",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vendor-sheetmusicscanner",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/vendor-photoscore.svg",
-    "subject": "PhotoScore & NotateMe Ultimate",
-    "purpose": "",
-    "alt": "PhotoScore & NotateMe Ultimate",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "vendor-photoscore",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/pages-per-score.svg",
+      "subject": "Pages per score",
+      "purpose": "",
+      "alt": "Pages per score",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Pages per score",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/scores-per-month.svg",
+      "subject": "Scores per month",
+      "purpose": "",
+      "alt": "Scores per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Scores per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-per-job.svg",
+      "subject": "Batch per job",
+      "purpose": "",
+      "alt": "Batch per job",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Batch per job",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/midi-download.svg",
+      "subject": "MIDI download",
+      "purpose": "",
+      "alt": "MIDI download",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "MIDI download",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/musicxml-export.svg",
+      "subject": "MusicXML export",
+      "purpose": "",
+      "alt": "MusicXML export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "MusicXML export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/higher-accuracy-channel.svg",
+      "subject": "Higher-accuracy channel",
+      "purpose": "",
+      "alt": "Higher-accuracy channel",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Higher-accuracy channel",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/commercial-license.svg",
+      "subject": "Commercial license",
+      "purpose": "",
+      "alt": "Commercial license",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Commercial license",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vendor-scanscore.svg",
+      "subject": "ScanScore",
+      "purpose": "",
+      "alt": "ScanScore",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vendor-scanscore",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vendor-sheetmusicscanner.svg",
+      "subject": "Sheet Music Scanner",
+      "purpose": "",
+      "alt": "Sheet Music Scanner",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vendor-sheetmusicscanner",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/vendor-photoscore.svg",
+      "subject": "PhotoScore & NotateMe Ultimate",
+      "purpose": "",
+      "alt": "PhotoScore & NotateMe Ultimate",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "vendor-photoscore",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{ --accent:#0a6f5c; --on-accent:#ffffff; --background:#eef1f4; --surface:#ffffff; --surface-alt:#f7f9fa; --text:#17242a; --text-quiet:#4c5b61; --secondary:#274b5e; --line:#d5dde2; --radius:10px; --radius-inner:7px; --staff-ink:#17242a; } html{ background:var(--background); color:var(--text); font-family:'Hanken Grotesk','Segoe UI',Arial,sans-serif; font-size:17px; line-height:1.6; } h1,h2,h3{ font-family:'Instrument Serif',Georgia,serif; font-weight:500; letter-spacing:-0.01em; line-height:1.15; color:var(--text); } a{ color:var(--secondary); text-decoration-thickness:1px; text-underline-offset:2px; } a:hover{ color:var(--accent); } :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; } ::selection{ background:var(--accent); color:var(--on-accent); } .ss-primary{ background:var(--accent); color:var(--on-accent); border:0; border-radius:var(--radius-inner); min-height:48px; font-weight:600; padding:0 24px; transition:background .15s ease, transform .15s ease; } .ss-primary:hover{ background:#085e4e; } .ss-primary:active{ background:#064e41; } .ss-primary[aria-disabled='true']{ background:#9fc4bb; color:#eef1f4; cursor:not-allowed; } .ss-secondary{ background:none; border:0; color:var(--secondary); text-decoration:underline; text-underline-offset:2px; min-height:44px; } .ss-secondary:hover{ color:var(--accent); } .ss-drop{ background:var(--surface-alt); border:2px dashed var(--staff-ink); border-image:none; border-radius:var(--radius); padding:28px; transition:border-color .2s ease, background .2s ease; } .ss-drop:hover, .ss-drop.is-over{ border-color:var(--accent); background:#eef6f3; } .ss-field input, .ss-field textarea, .ss-field select{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-inner); min-height:44px; color:var(--text); } .ss-field input:hover, .ss-field textarea:hover{ border-color:var(--secondary); } .ss-table{ border-collapse:collapse; width:100%; } .ss-table th, .ss-table td{ padding:10px 14px; text-align:left; border-bottom:1px solid var(--line); } .ss-recommended{ background:#eef6f3; } .ss-tool{ background:var(--surface); border-radius:var(--radius); } .ss-progress [role='progressbar']{ background:var(--surface-alt); border-radius:99px; } .ss-progress [role='progressbar'] > *{ background:var(--accent); border-radius:99px; } @media (prefers-reduced-motion: reduce){ *{ transition-duration:0.01ms !important; animation-duration:0.01ms !important; } }",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "score-to-midi"
+    "executableCapabilityIds": [
+      "score-to-midi"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Converter",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      },
-      {
-        "label": "Methodology",
-        "href": "/methodology/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Converter",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site run by its owner, with no affiliation with MuseScore, Finale, ScanScore or any other product named here. Results depend on print quality; check every conversion by ear.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in",
+      "live_payment_keys"
     ]
   },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-JGYRFWGWBP",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "sheetmusictomidi.xyz"
+    }
   },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
-    ]
-  }
-],
-  "footerNote": "An independent site run by its owner, with no affiliation with MuseScore, Finale, ScanScore or any other product named here. Results depend on print quality; check every conversion by ear."
+  "googleSiteVerification": "bKw2Ud27GNDmFulYL_Kn6tNGjrazG3cKmzga8QgMfPY"
 }
