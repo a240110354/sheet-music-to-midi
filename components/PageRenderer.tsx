@@ -11,8 +11,94 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// One recovery reload when a hashed chunk from the page's deploy is gone — only
+// before the visitor has interacted. Every tool action, input, change, paste and
+// drop is snapshotted before handlers run (capture phase), so a reload keeps
+// edits; after interaction a chunk failure shows a visible error with an
+// in-place retry instead of reloading away the visitor's work.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{
+var K_RELOAD='shipsite-chunk-reload:'+location.pathname;
+var K_STATE='shipsite-chunk-state:'+location.pathname;
+var K_FLAG='shipsite-chunk-interacted:'+location.pathname;
+var interacted=function(){try{return sessionStorage.getItem(K_FLAG)==='1';}catch(e){return false;}};
+var snap=function(){
+ try{
+  var els=document.querySelectorAll('input,textarea,select');
+  var vals=[];
+  for(var i=0;i<els.length;i++){
+   var el=els[i];
+   vals.push((el.type==='checkbox'||el.type==='radio')?String(el.checked):el.value);
+   el.setAttribute('data-shipsite-snap',String(i));
+  }
+  sessionStorage.setItem(K_STATE,JSON.stringify({u:location.pathname,vals:vals}));
+ }catch(e){}
+};
+['input','change','paste','drop'].forEach(function(t){
+ document.addEventListener(t,snap,{capture:true,passive:true});
+});
+['keydown','pointerdown','touchstart'].forEach(function(t){
+ document.addEventListener(t,function(){try{sessionStorage.setItem(K_FLAG,'1');}catch(e){}},{capture:true,passive:true});
+});
+document.addEventListener('DOMContentLoaded',function(){
+ try{
+  if(sessionStorage.getItem(K_RELOAD)!=='1')return;
+  sessionStorage.removeItem(K_RELOAD);
+  var raw=sessionStorage.getItem(K_STATE);
+  if(!raw)return;
+  var data=JSON.parse(raw);
+  if(!data||data.u!==location.pathname)return;
+  var els=document.querySelectorAll('input,textarea,select');
+  for(var i=0;i<els.length&&i<data.vals.length;i++){
+   var el=els[i],v=data.vals[i];
+   if(el.type==='checkbox'||el.type==='radio'){el.checked=v==='true';}else{el.value=v;}
+   el.dispatchEvent(new Event('input',{bubbles:true}));
+   el.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  sessionStorage.removeItem(K_STATE);
+ }catch(e){}
+});
+var reloading=false;
+var fail=function(){
+ if(reloading)return;
+ reloading=true;
+ snap();
+ if(!interacted()){
+  try{sessionStorage.setItem(K_RELOAD,'1');}catch(e){}
+  location.reload();
+  return;
+ }
+ if(document.getElementById('shipsite-chunk-error'))return;
+ var b=document.createElement('div');
+ b.id='shipsite-chunk-error';
+ b.setAttribute('role','alert');
+ b.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;background:#16213e;color:#fff;padding:12px 16px;border-radius:8px;font:14px system-ui,sans-serif;display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 4px 16px rgba(0,0,0,.3)';
+ var s=document.createElement('span');
+ s.textContent='Part of the page failed to load. Your work is kept.';
+ var btn=document.createElement('button');
+ btn.type='button';
+ btn.textContent='Retry';
+ btn.style.cssText='background:#fff;color:#16213e;border:0;border-radius:6px;padding:8px 16px;font-weight:600;cursor:pointer';
+ btn.addEventListener('click',function(){
+  snap();
+  try{sessionStorage.setItem(K_RELOAD,'1');}catch(e){}
+  location.reload();
+ });
+ b.appendChild(s);
+ b.appendChild(btn);
+ document.body.appendChild(b);
+};
+document.addEventListener('error',function(e){
+ var el=e.target;
+ if(el&&(el.tagName==='SCRIPT'||el.tagName==='LINK')){
+  var src=String(el.src||el.href||'');
+  if(src.indexOf('/_next/static/')!==-1)fail();
+ }
+},{capture:true});
+window.addEventListener('unhandledrejection',function(e){
+ var r=e.reason;
+ if(r&&(r.name==='ChunkLoadError'||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))fail();
+});
+}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");

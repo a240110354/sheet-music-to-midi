@@ -354,8 +354,8 @@ button:not(:disabled) { cursor: pointer; }
 .home-figure { margin: 22px 0 0; }
 .home-figure img { max-width: 100%; height: auto; border-radius: var(--radius-inner); }
 .home-figure figcaption { margin-top: 8px; color: var(--text-soft); font-size: 0.9rem; }
-.smtm-drop-title { margin: 0; font-weight: 600; max-width: 26ch; text-wrap: balance; }
-.smtm-drop-note { margin: 0; color: var(--text-soft); font-size: 0.9rem; max-width: 34ch; }
+.smtm-drop-title { margin: 0; font-weight: 600; max-width: 60ch; text-wrap: balance; }
+.smtm-drop-note { margin: 0; color: var(--text-soft); font-size: 0.9rem; max-width: 60ch; }
 .smtm-choose { width: 100%; max-width: 320px; }
 
 .smtm-file-line {
@@ -555,7 +555,7 @@ input[type="number"] { border: 1.5px solid var(--text-quiet); background: var(--
 /* About: prose first, the limits beside the who-runs-it aside. */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 28px;
   align-items: start;
   margin-top: 56px;
@@ -632,7 +632,7 @@ input[type="number"] { border: 1.5px solid var(--text-quiet); background: var(--
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 18px;
   margin-top: 24px;
   align-items: stretch;

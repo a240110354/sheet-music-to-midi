@@ -422,6 +422,17 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
     setQuota(readQuota());
   }, []);
 
+  // Answer on arrival: the tempo field already holds its default, so convert
+  // the built-in sample from those visible defaults on load — the first screen
+  // shows a real result instead of an empty frame awaiting a click.
+  const bootedRef = useRef(false);
+  useEffect(() => {
+    if (bootedRef.current) return;
+    bootedRef.current = true;
+    void convert(drawSampleScore(), { sample: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const stageName = stage <= 1 ? t.stage1 : stage === 2 ? t.stage2 : stage === 3 ? t.stage3 : t.stage4;
   const spb = tempoOk ? 60 / tempo : 0.5;
   const startLabel = ready ? t.startConvert : t.startNotReady;
