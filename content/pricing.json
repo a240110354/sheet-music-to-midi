@@ -1,6 +1,6 @@
 {
   "title": "Pricing — Sheet Music to MIDI",
-  "description": "Plans for converting sheet music to MIDI: a free tier for single scores, Pro with MusicXML and batch at $7/month, Studio for full scores at $19/month. Cancel anytime.",
+  "description": "Plans for converting sheet music to MIDI: a free tier for single scores, Pro with MusicXML and batch at $6/month, Studio for full scores at $19/month. Cancel anytime.",
   "h1": "Pricing",
   "heroText": "Plans for music teachers, arrangers and players who convert more than a page or two a week. Single-score conversion stays free forever within its limits; the paid plans add MusicXML export, batch conversion and much higher page limits.",
   "ctas": [],
@@ -16,11 +16,11 @@
         },
         {
           "title": "Pro",
-          "body": "$7 a month. MusicXML export as well as MIDI. Batch conversion of up to 10 scores at once. Scores up to 40 pages, 100 scores a month. Higher-accuracy recognition channel. For arrangers and teachers who convert several scores a week."
+          "body": "$6 a month. MusicXML export as well as MIDI. Batch conversion of up to 10 scores at once. Scores up to 40 pages, 100 scores a month. Higher-accuracy recognition channel. For arrangers and teachers who convert several scores a week."
         },
         {
           "title": "Pro (yearly)",
-          "body": "$5.75 a month, billed $69 yearly — save about 18% against monthly. Everything in Pro, one payment a year."
+          "body": "$5 a month, billed $60 yearly — save about 17% against monthly. Everything in Pro, one payment a year."
         },
         {
           "title": "Studio",
@@ -134,14 +134,14 @@
       {
         "@type": "Offer",
         "name": "Pro",
-        "price": "7.00",
+        "price": "6.00",
         "priceCurrency": "USD",
         "category": "monthly subscription"
       },
       {
         "@type": "Offer",
         "name": "Pro (yearly)",
-        "price": "69.00",
+        "price": "60.00",
         "priceCurrency": "USD",
         "category": "yearly subscription"
       },
