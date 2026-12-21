@@ -30,7 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
-  "/refund/": RefundPage,
+  "/refunds/": RefundPage,
   "/terms/": TermsPage,
 };
 

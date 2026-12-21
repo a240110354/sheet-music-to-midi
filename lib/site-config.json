@@ -185,17 +185,17 @@
       "lastModified": "2026-12-11"
     },
     {
-      "path": "/refund/",
+      "path": "/refunds/",
       "contentKey": "refund",
-      "title": "Refunds - Sheet Music to MIDI",
+      "title": "Refund Policy - Sheet Music to MIDI",
       "description": "The first 10 days are free for new customers, so you can try before you pay. Cancel anytime, and write to us through the contact form for a refund.",
       "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Refunds - Sheet Music to MIDI",
+      "canonical": "/refunds/",
+      "navLabel": "Refund Policy - Sheet Music to MIDI",
       "routeArchetype": "legal",
       "indexPolicy": "noindex",
       "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/refund/",
+      "compositionIdOrTemplateFamily": "route:/refunds/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
       "designIrHash": "9f8aa82d13c943e2b2a2633abc4a318552434fd88e052d9778d1c4f4a739b5bf",
@@ -956,7 +956,7 @@
         },
         {
           "label": "Refunds",
-          "href": "/refund/"
+          "href": "/refunds/"
         }
       ]
     },

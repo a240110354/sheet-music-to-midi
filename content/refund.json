@@ -1,19 +1,19 @@
 {
-  "title": "Refunds and Cancellation — Sheet Music to MIDI",
+  "title": "Refund Policy — Sheet Music to MIDI",
   "description": "How to cancel a Sheet Music to MIDI plan, what cancellation does, and how to request a refund.",
-  "h1": "Refunds and Cancellation",
+  "h1": "Refund Policy",
   "heroText": "You can cancel a paid plan at any time, and cancellation always stops the next charge. This page explains exactly what happens after you cancel and how a refund request works.",
   "ctas": [],
   "sections": [
     {
       "id": "cancelling",
       "title": "Cancelling a plan",
-      "body": "Cancel whenever you like, from your account or through the message form on the contact page. Cancellation takes effect at the end of the period you have already paid for: you keep full access until that date, and no further charge is made. Credits and access do not transfer past it."
+      "body": "Cancel whenever you like, from your account. Cancellation takes effect at the end of the period you have already paid for: you keep full access until that date, and no further charge is made. Credits and access do not transfer past it."
     },
     {
       "id": "requesting-a-refund",
       "title": "Requesting a refund",
-      "body": "Send a refund request through the message form on the contact page. Include the email address you paid with, the date of the charge and the amount, so the request can be matched to the payment. Monthly and yearly subscriptions are reviewed case by case; the $1 first-month offer is charged once and refunds of it are handled the same way. Approved refunds go back to the original payment method."
+      "body": "Plans bill through Stripe: Pro is $6 a month or $60 a year, and Studio is $15 a month or $150 a year. The first 10 days of Pro are free for new customers, and cancelling before the trial ends means no charge is made. If a charge went wrong, send a refund request through the message form on the contact page. Include the email address you paid with, the date of the charge and the amount, so the request can be matched to the payment. Approved refunds go back to the original payment method."
     },
     {
       "id": "what-refunds-do-not-cover",
