@@ -575,7 +575,10 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
           </div>
         ) : null}
         <div ref={outputRef} data-tool-output data-state={phase}>
-          {hint && phase !== "success" ? (
+          {/* The hint ("Add a score") must show even over the built-in sample
+              result: with no file of their own yet, pointing at the input is
+              the tool's whole message. */}
+          {hint ? (
             <p className="smtm-hint" role="status">
               {hint}
             </p>
