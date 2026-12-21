@@ -2,7 +2,7 @@
   "title": "Sheet Music to MIDI — Free Online Converter",
   "description": "Convert sheet music to MIDI free in your browser. Upload a PDF or photo, hear the score play back, fix notes, and download MIDI and MusicXML. No account needed.",
   "h1": "Sheet Music to MIDI",
-  "heroText": "Drop in a PDF or photo of printed sheet music and get a MIDI file that plays it back — free, with no account. The converter reads both clefs and two voices, honors the key signature, handles multi-page PDFs, and also gives you a MusicXML export for your notation software. If a note came out wrong, fix it on the page before you download.",
+  "heroText": "Drop in a PDF or photo of printed sheet music and get a MIDI file that plays it back — free, with no account.",
   "ctas": [
     {
       "label": "Convert my sheet music",
@@ -84,7 +84,7 @@
       "steps": [
         {
           "title": "Add your score",
-          "body": "Upload a PDF or take a photo of the page. Printed scores convert best; straight-on, evenly lit photos beat angled, shadowed ones."
+          "body": "To convert PDF sheet music to MIDI, start with one page of a printed score. You can also take a straight-on photo in even light."
         },
         {
           "title": "Recognition runs on your device",
@@ -92,7 +92,7 @@
         },
         {
           "title": "Hear it play back",
-          "body": "Press play and listen to the recognized score before you commit to anything. Wrong pitches and rhythms are obvious the moment you hear them."
+          "body": "Press play and follow the right hand on your score. In Beethoven’s Für Elise, the opening notes are E–D♯–E–D♯–E. Check that the second and fourth notes are D-sharps and that you hear all three Es. This example comes from the original score, not a test conversion on this site."
         },
         {
           "title": "Fix the wrong notes",
