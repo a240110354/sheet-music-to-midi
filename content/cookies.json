@@ -1,34 +1,36 @@
 {
   "title": "Cookie Policy — Sheet Music to MIDI",
-  "description": "What Sheet Music to MIDI stores on your device: the cookies and local data the converter uses, and what it does not use.",
-  "h1": "Cookie Policy",
-  "heroText": "Sheet Music to MIDI keeps data storage to a minimum. This page lists everything the site can place on your device and everything it deliberately does not do.",
+  "description": "Which cookies and local storage the Sheet Music to MIDI site uses, and how to control them in your browser.",
+  "h1": "Cookie policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What the site stores",
-      "body": "The converter itself needs no cookies to work. Two things may be stored on your device:",
-      "items": [
-        {
-          "title": "Your preference choices",
-          "body": "If you change a setting such as playback volume, it may be saved in your browser's local storage so the tool remembers it next visit. This never leaves your device."
-        },
-        {
-          "title": "Sign-in session",
-          "body": "If you sign in to a paid plan, the site sets a session cookie so you stay signed in. It holds no personal data beyond your sign-in status."
-        }
-      ]
+      "id": "what-we-use",
+      "title": "What this site stores on your device",
+      "body": "This site keeps data storage to a minimum. The converter itself does its work in your browser and holds your score in the page only; closing the tab clears it. If you sign in or buy a plan, the site stores a session cookie so the service knows you are logged in. For how sign-in data is handled, see the [privacy policy](/privacy/)."
     },
     {
-      "id": "what-we-do-not-use",
-      "title": "What we do not use",
-      "body": "No advertising cookies, no cross-site tracking, no analytics profile built from your visits. Your scores and converted files stay on your device; the server never receives them."
+      "id": "no-tracking",
+      "title": "No advertising trackers",
+      "body": "We do not run advertising cookies or cross-site tracking. No data from your scores leaves your device at any point, in the free tier or a paid one."
     },
     {
-      "id": "managing-cookies",
-      "title": "Managing cookies",
-      "body": "You can clear cookies and local storage for this site at any time in your browser settings. Clearing them resets preferences and signs you out. Questions about this policy go through the message form on the contact page."
+      "id": "your-controls",
+      "title": "Your controls",
+      "body": "You can clear or block cookies in your browser settings at any time; blocking the session cookie means sign-in and checkout will not work, but the free converter still runs. Questions about this policy go through the [contact form](/contact/)."
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "Do you store my sheet music?",
+      "answer": "No. A score you convert is read and processed on your own device and exists only in the open page. Nothing is kept on our servers after you leave."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie policy",
+    "url": "https://sheetmusictomidi.xyz/cookies/"
+  }
 }

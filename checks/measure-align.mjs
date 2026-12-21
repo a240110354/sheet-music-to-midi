@@ -14,7 +14,9 @@ const probe = async (page, selector) => {
     const el = document.querySelector(sel);
     if (!el) return null;
     const r = el.getBoundingClientRect();
-    return { left: Math.round(r.left * 10) / 10, width: Math.round(r.width * 10) / 10 };
+    // a full-width container pads its children; measure its content edge
+    const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    return { left: Math.round((r.left + pad) * 10) / 10, width: Math.round(r.width * 10) / 10 };
   }, selector);
 };
 

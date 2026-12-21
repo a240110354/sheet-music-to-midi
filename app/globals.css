@@ -418,6 +418,7 @@ button:not(:disabled) { cursor: pointer; }
 }
 .smtm-tempo-box p { margin: 0; }
 .smtm-tempo-title { font-weight: 700; color: var(--text); }
+.smtm-hint { font-size: 0.95rem; color: var(--text); font-weight: 600; margin: 0; }
 
 .smtm-strip-scroll {
   max-height: 430px;
@@ -551,6 +552,21 @@ input[type="number"] { border-color: var(--text-muted); }
   align-items: start;
 }
 .contact-card { background: var(--surface); border-radius: var(--radius); padding: 24px; }
+/* About: prose first, the limits beside the who-runs-it aside. */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 56px;
+}
+.about-aside { background: var(--surface); border-radius: var(--radius); padding: 24px; }
+.about-aside h2 { margin: 0 0 12px; font-size: 1.5rem; text-wrap: balance; }
+.about-aside p { margin: 0 0 12px; }
+.about-aside p:last-child { margin-bottom: 0; }
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
 .contact-form { display: grid; gap: 16px; }
 .contact-form .field { display: grid; gap: 6px; }
 .contact-form label { font-weight: 600; }

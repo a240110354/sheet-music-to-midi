@@ -1,38 +1,43 @@
 {
   "title": "Privacy Policy — Sheet Music to MIDI",
-  "description": "How Sheet Music to MIDI handles your data: scores stay on your device, accounts hold an email address only, and there are no advertising or tracking cookies.",
-  "h1": "Privacy policy",
-  "heroText": "Short version: your scores never leave your device. This page says exactly what the site does hold.",
+  "description": "What Sheet Music to MIDI does and does not collect: scores stay in your browser, accounts and payments are the only data held.",
+  "h1": "Privacy Policy",
+  "heroText": "This site keeps data to the minimum the job needs: your scores never leave your browser, and the only records held are your account email and the payment provider's checkout records.",
   "ctas": [],
   "sections": [
     {
-      "id": "scores",
-      "title": "Your scores",
-      "body": "Recognition runs in your browser. The score you upload or photograph is processed on your own device and is not sent to this site's server, not stored by the site, and not seen by anyone here. What you download is yours; what you do not download, the site never had."
-    },
-    {
-      "id": "account-data",
-      "title": "Account data",
-      "body": "If you buy a plan, the site holds the email address you sign in with, your plan and its limits, and the saved library of scores the plan gives you. You can request deletion of any of it through the form on the contact page, and the site deletes it."
-    },
-    {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Payments run through Stripe. Stripe processes your payment details under its own privacy policy; this site receives only the payment records it needs to keep your plan active and to handle refunds and disputes."
+      "id": "data",
+      "title": "What is collected",
+      "body": "Three kinds of data, nothing else.",
+      "items": [
+        {
+          "title": "Your scores",
+          "body": "Photos and PDFs you give the converter are processed on your own device and are not uploaded, stored or kept after your visit."
+        },
+        {
+          "title": "Account email",
+          "body": "If you sign in, we hold your email address for sign-in, purchases and receipts. It is kept while your account is open and deleted on request."
+        },
+        {
+          "title": "Payment details",
+          "body": "Card details are held by our hosted payment provider, never by this site. The provider passes us only the record needed to confirm your plan."
+        }
+      ]
     },
     {
       "id": "cookies",
-      "title": "Cookies and tracking",
-      "body": "This site sets no advertising or tracking cookies. The cookies it does use are described on the cookie policy page."
+      "title": "Cookies",
+      "body": "Only the cookies sign-in and checkout need. No advertising or tracking cookies are used. Details and how to clear them are on the cookie policy page."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "your-rights",
+      "title": "Your rights and contact",
+      "body": "You can ask what data is held about you, have it corrected or deleted, or withdraw consent, by writing through the contact page. Requests are handled within a reasonable time and deletion is permanent."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Privacy Policy"
   }
 }

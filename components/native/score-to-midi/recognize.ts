@@ -592,14 +592,23 @@ function classifyStaff(
     const bw = b.x1 - b.x0 + 1;
     if (b.x0 > staff.x0 + ls * 4.2) break;
     if (bh >= ls * 2.6 && bw <= ls * 3.2 && b.y1 >= top + ls * 1.2) {
-      clefBlob = b;
-      taken.add(b.id);
+      // The clef is the zone's biggest glyph, but a first note whose stem
+      // keeps it tall and narrow matches the shape test too. Never let a
+      // later candidate steal the slot from the real clef: keep the most
+      // inked candidate (the engraved clef outweighs any single notehead),
+      // leftmost on a tie.
+      if (!clefBlob || b.ink > clefBlob.ink) clefBlob = b;
     } else if (bh >= ls * 1.2 && bw <= ls * 1.2) {
       clefPiece = clefPiece ?? b;
     }
-    if (bh >= ls * 1.2) clefEnd = Math.max(clefEnd, b.x1 + ls * 0.25);
+    // Never extend the clef zone from a mere candidate: a first note's
+    // stem+head matches the candidate shape test, and pushing clefEnd past
+    // it made the notehead loop skip that note as "clef material". Only the
+    // chosen clef (or a clef fragment) may close the zone.
   }
   if (clefBlob) {
+    clefEnd = Math.max(clefEnd, clefBlob.x1 + ls * 0.25);
+    taken.add(clefBlob.id);
     recDebug.clefs.push([clefBlob.x0, clefBlob.y0, clefBlob.x1, clefBlob.y1, Math.round(top), Math.round(bottom), Math.round(ls)]);
     const treble =
       clefBlob.y0 <= top - ls * 0.5 ||
@@ -857,7 +866,13 @@ function matchHeads(b: Blob, bin: Uint8Array, w: number, ry0: number, label: Int
           }
         }
       }
-      if (ink >= full * 0.5) found.push({ x: cx, y: cy, score: ink, hollow: coreInk < coreArea * 0.3 });
+      // A hollow notehead is a ring: its ink inside the ellipse is far under
+      // half the ellipse area, so a solid-only threshold drops half notes.
+      // Accept a thinner ring when the core is empty (a true hollow head);
+      // a stem or beam crossing here leaves the core solid and is rejected.
+      const hollowCore = coreInk < coreArea * 0.3;
+      if (ink >= full * 0.5 || (ink >= full * 0.26 && hollowCore))
+        found.push({ x: cx, y: cy, score: ink, hollow: hollowCore });
     }
   }
   recDebug.mhBlobs.push([b.x0, b.y0, b.x1, b.y1, found.length, 0]);

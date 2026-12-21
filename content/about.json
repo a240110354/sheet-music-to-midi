@@ -1,0 +1,39 @@
+{
+  "title": "About Sheet Music to MIDI",
+  "description": "Who runs Sheet Music to MIDI, how the converter works in your browser, and what it honestly does not do.",
+  "h1": "About Sheet Music to MIDI",
+  "heroText": "Sheet Music to MIDI is an independent site run by its owner. It converts printed sheet music — photos and PDFs — into MIDI files, for musicians, arrangers and teachers who would otherwise re-enter scores by hand.",
+  "ctas": [
+    {
+      "label": "Write to the owner",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the tool works",
+      "body": "Recognition runs on your own device, inside your browser. Your score is never uploaded; the MIDI file is built where you are and handed straight back to you. That is also the method's limit: very old scans, heavy handwriting and dense handwritten jazz charts come out poorly, and results depend on the quality of your photo."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "It does not turn MIDI back into notation, does not edit scores, does not sell sheet music, and is not a scanning device. One job: printed score in, playable MIDI (and MusicXML on the paid plans) out."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site, run by its owner, with no company behind it and no affiliation with MuseScore, Finale, ScanScore or any other product named on this site. Questions, corrections and bug reports go through the message form on the contact page — the owner reads every message."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About Sheet Music to MIDI",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Sheet Music to MIDI"
+    }
+  }
+}
