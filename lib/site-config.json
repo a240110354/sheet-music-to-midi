@@ -2,7 +2,7 @@
   "title": "Sheet Music to MIDI — Free Online Converter",
   "description": "Convert sheet music to MIDI free in your browser. Upload a PDF or a photo, hear the recognized score play back, fix any notes, and download MIDI and MusicXML.",
   "brandName": "Sheet Music to MIDI",
-  "domain": "sheet-music-to-midi.shipsite-preview.dev",
+  "domain": "sheetmusictomidi.xyz",
   "language": "en",
   "locales": [],
   "routes": [
@@ -989,7 +989,11 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-JGYRFWGWBP"
+    "ga4": "G-JGYRFWGWBP",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "sheetmusictomidi.xyz"
+    }
   },
   "googleSiteVerification": "bKw2Ud27GNDmFulYL_Kn6tNGjrazG3cKmzga8QgMfPY"
 }
