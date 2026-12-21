@@ -246,7 +246,7 @@
       "contentKey": "methodology",
       "title": "How Our Sheet Music to MIDI Converter Works — Methodology",
       "description": "How the Sheet Music to MIDI browser tool recognizes printed scores, what conversion accuracy to expect, and how we verify what we claim.",
-      "index": false,
+      "index": true,
       "canonical": "/methodology/",
       "navLabel": "Methodology",
       "role": "legal",
