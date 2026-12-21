@@ -41,6 +41,7 @@ export default function ScoreView({
   playheadRef,
 }: ScoreViewProps) {
   const [drag, setDrag] = useState<DragState | null>(null);
+  const [adjusting, setAdjusting] = useState(false);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const dragRef = useRef<{ id: number; pitch0: number; y0: number; halfStep: number; el: SVGGElement | null; moved: boolean } | null>(null);
   const movedRef = useRef(false);
@@ -133,6 +134,16 @@ export default function ScoreView({
 
   return (
     <div className="smtm-view">
+      <div className="smtm-viewbar">
+        <button
+          type="button"
+          className={`smtm-pagebtn${adjusting ? " is-active" : ""}`}
+          aria-pressed={adjusting}
+          onClick={() => setAdjusting((v) => !v)}
+        >
+          {t.adjustNotes}
+        </button>
+      </div>
       {totalPages > 1 ? (
         <div className="smtm-pages">
           {Array.from({ length: totalPages }, (_, i) => (
@@ -178,19 +189,23 @@ export default function ScoreView({
                   data-id={n.id}
                   data-pitch={n.pitch}
                   data-beats={n.beats}
-                  role="button"
-                  tabIndex={0}
-                  className={cls}
-                  aria-label={formatMessage(t.noteAria, { pitch: n.name, beats: n.beats, beat: Math.round(n.t * 100) / 100 })}
-                  onPointerDown={(e) => onDotPointerDown(n, ls / 2, e)}
-                  onKeyDown={(e) => onDotKeyDown(n, e)}
-                  onClick={() => {
-                    if (movedRef.current) {
-                      movedRef.current = false;
-                      return;
-                    }
-                    onSeekFrom(n.t);
-                  }}
+                  {...(adjusting
+                    ? {
+                        role: "button" as const,
+                        tabIndex: 0,
+                        className: cls,
+                        "aria-label": formatMessage(t.noteAria, { pitch: n.name, beats: n.beats, beat: Math.round(n.t * 100) / 100 }),
+                        onPointerDown: (e: ReactPointerEvent<SVGGElement>) => onDotPointerDown(n, ls / 2, e),
+                        onKeyDown: (e: ReactKeyboardEvent<SVGGElement>) => onDotKeyDown(n, e),
+                        onClick: () => {
+                          if (movedRef.current) {
+                            movedRef.current = false;
+                            return;
+                          }
+                          onSeekFrom(n.t);
+                        },
+                      }
+                    : { className: cls })}
                 >
                   <title>{`${n.name} — ${n.beats} beats`}</title>
                   <circle cx={n.px} cy={n.py} r={r} />
@@ -202,7 +217,7 @@ export default function ScoreView({
           </svg>
         </div>
       </div>
-      <p className="smtm-privacy">{t.correctionsHint}</p>
+      {adjusting ? <p className="smtm-privacy">{t.correctionsHint}</p> : null}
     </div>
   );
 }

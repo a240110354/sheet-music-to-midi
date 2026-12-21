@@ -60,6 +60,7 @@ const primary = {
   downloadMidi: "Download MIDI",
   downloadMusicXml: "Download MusicXML",
   correctionsTitle: "Check the notes",
+  adjustNotes: "Adjust notes",
   correctionsHint: "Wrong pitch? Drag the note up or down the staff to fix it — playback and both downloads follow.",
   pitchLabel: "Pitch",
   beatsLabel: "Beats",
