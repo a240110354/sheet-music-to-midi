@@ -181,7 +181,7 @@ export default function ScoreView({
                   role="button"
                   tabIndex={0}
                   className={cls}
-                  aria-label={formatMessage(t.noteAria, { pitch: n.name, beats: n.beats })}
+                  aria-label={formatMessage(t.noteAria, { pitch: n.name, beats: n.beats, beat: Math.round(n.t * 100) / 100 })}
                   onPointerDown={(e) => onDotPointerDown(n, ls / 2, e)}
                   onKeyDown={(e) => onDotKeyDown(n, e)}
                   onClick={() => {

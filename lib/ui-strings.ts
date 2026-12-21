@@ -56,7 +56,7 @@ const primary = {
   pause: "Pause",
   playAria: "Play the recognized notes",
   pauseAria: "Pause playback",
-  noteAria: "{pitch}, {beats} beats — play from here",
+  noteAria: "{pitch}, {beats} beats at beat {beat} — play from here",
   downloadMidi: "Download MIDI",
   downloadMusicXml: "Download MusicXML",
   correctionsTitle: "Check the notes",
