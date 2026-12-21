@@ -35,7 +35,7 @@ const primary = {
   tempoFixTitle: "Fix the tempo",
   tempoFixLine: "Set a tempo between 40 and 240 BPM, then convert again.",
   startConvert: "Convert to MIDI",
-  startNotReady: "Choose a score file first",
+  startNotReady: "Add a score",
   trySample: "Try the sample score",
   seekAria: "Playback position",
   pageLabel: "Page {n} of {total}",
@@ -126,6 +126,7 @@ const primary = {
   salesPausedNote: "Checkout is not open yet, so the paid plans above are a preview. The converter is free and needs no account, and it stays free.",
   salesPausedBadge: "Sales open soon",
   pricingAsk: "Questions about a plan? Write to us",
+  writeToOwner: "Write to the owner",
 
   // Document pages
   docBackToTool: "Back to the converter",

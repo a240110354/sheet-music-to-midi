@@ -117,6 +117,7 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
   const [limitHit, setLimitHit] = useState(false);
   const [downloads, setDownloads] = useState({ midi: "", xml: "" });
   const [dragOver, setDragOver] = useState(false);
+  const [hint, setHint] = useState<string | null>(null);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
   const tempoRef = useRef<HTMLInputElement | null>(null);
@@ -319,6 +320,7 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
     if (!f) return;
     clearResult();
     setInputError(null);
+    setHint(null);
     setErrorText("");
     setErrorCode(undefined);
     setLimitHit(false);
@@ -376,6 +378,9 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
   const onStart = () => {
     if (phase === "working") return;
     if (!file) {
+      setHint(t.startNotReady);
+      setErrorText("");
+      setErrorCode(undefined);
       inputRef.current?.focus();
       return;
     }
@@ -405,6 +410,7 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
     setFile(null);
     setFileMeta(null);
     setPhase("waiting");
+    setHint(null);
     setErrorText("");
     setErrorCode(undefined);
     setLimitHit(false);
@@ -450,7 +456,7 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
               ref={inputRef}
               type="file"
               accept=".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf"
-              data-tool-input="score-file"
+              data-tool-input="score"
               className="smtm-file-input"
               aria-label={t.chooseFile}
               onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
@@ -522,7 +528,6 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
         <button
           type="button"
           className={`${ready ? "ss-primary" : "ss-secondary"} smtm-start${ready ? "" : " is-idle"}`}
-          aria-disabled={ready ? undefined : "true"}
           aria-busy={phase === "working" || undefined}
           data-jtbd-action="convert"
           onClick={onStart}
@@ -559,6 +564,11 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
           </div>
         ) : null}
         <div ref={outputRef} data-tool-output data-state={phase}>
+          {hint && phase !== "success" ? (
+            <p className="smtm-hint" role="status">
+              {hint}
+            </p>
+          ) : null}
           {phase === "error" && !errorText && tempoError ? (
             <div className="smtm-tempo-box" role="status" data-error="tempo_range">
               <p className="smtm-tempo-title">{t.tempoFixTitle}</p>
