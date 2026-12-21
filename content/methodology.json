@@ -1,157 +1,103 @@
 {
-  "title": "Optical Music Recognition: How Sheet Music Becomes MIDI",
-  "description": "How optical music recognition reads staff lines, notes and rhythm from a printed score or PDF and turns it into MIDI you can play, correct and edit — explained plainly.",
-  "h1": "Optical Music Recognition: How Sheet Music Becomes MIDI",
-  "heroText": "This guide is about the method itself: what the engine reads, where it struggles, and how you check and fix its output before anything is exported.",
-  "ctas": [
-    {
-      "label": "Convert a score",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "How Our Sheet Music to MIDI Converter Works — Methodology",
+  "description": "How the Sheet Music to MIDI browser tool recognizes printed scores, what conversion accuracy to expect, and how we verify what we claim.",
+  "h1": "Methodology: how sheet music becomes MIDI here",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-omr",
-      "title": "What optical music recognition is",
-      "body": "Optical music recognition, usually shortened to OMR and sometimes called music OCR, is software that looks at an image of a score and works out which notes it shows. Where document OCR reads a line of letters left to right, OMR reads a two-dimensional layout of staves, noteheads, stems and markings, and turns it into note data a computer can play and edit. Here it runs entirely in your browser, on your own device: nothing is installed, nothing is uploaded, and the recognized score appears on the page before you download anything. The technique is the same family of staff detection and symbol recognition the published OMR literature describes ([Calvo-Zaragoza & Rizo, 2018](https://www.mdpi.com/2076-3417/8/4/606)).",
-      "items": [
-        {
-          "title": "What goes in",
-          "body": "A photo, a scan or a PDF of printed sheet music, one page at a time."
-        },
-        {
-          "title": "What comes out",
-          "body": "A playable, editable score in the page, and from it MIDI and MusicXML files."
-        }
-      ]
+      "id": "what-the-tool-does",
+      "title": "What the tool does",
+      "body": "Sheet Music to MIDI is a free midi converter that turns a photo or PDF sheet music page into files you can play and edit. The whole job runs as a browser tool: your score is read on your own device, and nothing is uploaded to a server. You get a MIDI file download for playback plus a MusicXML export for notation software. Try it on the [free converter](/)."
     },
     {
-      "id": "what-the-engine-reads",
-      "aliases": [
-        "plain-words",
-        "steps",
-        "principle"
-      ],
-      "title": "The engine reads a score in five layers",
-      "body": "Recognition is layered: each stage depends on the one before it, and if an early stage fails, everything after it inherits the error. The five layers run in this order. See it on your own page afterwards: [upload a score image, listen on the page, fix wrong notes, download MIDI and MusicXML](/).",
-      "items": [
-        {
-          "title": "1. Staff lines",
-          "body": "First the engine finds the five-line staves. They anchor everything: pitch is measured against them, so a broken or skewed staff line distorts every note on it."
-        },
-        {
-          "title": "2. Noteheads",
-          "body": "Next come the noteheads themselves — filled, hollow, whole. These carry the pitch positions."
-        },
-        {
-          "title": "3. Stems",
-          "body": "Then the stems attached to those heads and the beams joining them. Beams are note values in visual form: a single beam means eighth notes, a double beam sixteenths, and so on."
-        },
-        {
-          "title": "4. Pitch",
-          "body": "The engine combines the layers into pitches: vertical position against the staff gives each note its pitch, and the clef and key signature resolve the pitch names."
-        },
-        {
-          "title": "5. Rhythm",
-          "body": "Stems, beams, dots and flags give each note its duration, framed by the time signature."
-        }
-      ]
+      "id": "how-recognition-works",
+      "title": "How the recognition works",
+      "body": "The page reads the printed notation the same way you do: staff lines, note heads, stems, beams, rests, key and time signatures. This process is called optical music recognition. The recognized notes are laid out for you to check, you can correct any wrong note in the page, play the result back, and download the corrected file."
     },
     {
-      "id": "image-quality",
-      "title": "Why printed scores recognize cleaner than photos",
-      "image": {
-        "src": "/images/methodology-practice-desk.png",
-        "alt": "A printed score lying flat on a practice desk, photographed from directly above",
-        "caption": "Flat, evenly lit, filling the frame: the habits the photo tips below ask for are what make a photo read like a scan."
-      },
-      "body": "The engine is reading shapes against the staff lines, so it does best when those shapes are sharp, straight and evenly dark. A PDF of engraved music is exactly that: the staff lines are mathematically straight, the contrast is uniform, and there is nothing between the symbols. A photograph adds skew, shadows, page curl and uneven ink, and each of those lands hardest on the earliest stage — the staff detection — so the damage spreads."
+      "id": "conversion-accuracy",
+      "title": "Conversion accuracy, honestly",
+      "body": "Conversion accuracy depends on the print, not the promise. Clean, modern engravings convert far better than photocopies, dense scores or handwriting. Handwritten music is not supported. Check every result by ear with the built-in playback before you use the midi file download; a wrong accidental is faster to fix on the page than in your project."
     },
     {
-      "id": "photo-tips",
-      "title": "Four tips for photographing scores",
-      "body": "When all you have is a phone camera, four habits remove most of the damage a photograph adds.",
-      "items": [
-        {
-          "title": "Photograph the page flat",
-          "body": "Lay the page on a flat surface and shoot from directly above, not at an angle. A warped or tilted staff line is the most common cause of a page full of wrong pitches."
-        },
-        {
-          "title": "Light it evenly",
-          "body": "Avoid shadows from your hand, phone or a side lamp. Even, diffused light keeps the ink one shade of dark instead of several."
-        },
-        {
-          "title": "Fill the frame with the page",
-          "body": "Get close enough that the staff lines are thick and crisp on the image, and crop out the desk, hands and background."
-        },
-        {
-          "title": "Prefer a scan or a PDF when you have one",
-          "body": "If the score exists as a PDF or you have access to a scanner, use it. It skips every problem a camera introduces."
-        }
-      ]
+      "id": "how-we-verify",
+      "title": "How we verify claims",
+      "body": "Every fact about another product on this site comes from that product's own page, read on the date given beside the claim. We do not test desktop scanners head to head here; the table lists what each vendor states about its own tool."
     },
     {
-      "id": "accuracy",
-      "title": "Honest accuracy limits and common misreads",
-      "body": "Clean, engraved printed music converts well. Handwritten copies, dense piano reductions, facsimiles of old engravings and heavily marked-up scores convert noticeably worse, because every irregularity lands on the early stages of the pipeline. No optical music recognition — desktop suites, open-source engines like [Audiveris](https://github.com/Audiveris/audiveris) or browser-based tools — reads those pages perfectly, and this one does not claim to.",
-      "items": [
-        {
-          "title": "Typical misreads",
-          "body": "When the engine errs, it errs most often on duration: beamed groups read as the wrong note value, ties get dropped, and dotted rhythms come out straight. Occasional octave errors and a missing or extra note in dense chords also happen. Pitch on clear printed staves is its strongest layer."
-        }
-      ]
+      "id": "vendor-claims",
+      "title": "Vendor claims we checked",
+      "body": "Prices and limits of our own plans are not part of this page; see the [pricing page](/pricing/).",
+      "table": {
+        "caption": "What each vendor states on its own site",
+        "columns": [
+          "Product",
+          "Stated on its own page",
+          "Read"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "ScanScore",
+              "Desktop app for Windows and Mac that turns printed scores, PDFs and photos into editable, playable scores; lifetime licence from $49",
+              "2026-12-21"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vendor-scanscore",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://scan-score.com/en/"
+          },
+          {
+            "cells": [
+              "Sheet Music Scanner",
+              "iOS app that scans printed sheet music with a phone or tablet camera and plays it back; also opens PDF and image files",
+              "2026-12-21"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vendor-sheetmusicscanner",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://sheetmusicscanner.com/"
+          },
+          {
+            "cells": [
+              "PhotoScore & NotateMe Ultimate",
+              "Desktop scanning software by Neuratron, stated by the vendor as over 99.5% accurate on most PDFs and originals; saves MusicXML for Finale, Dorico and other editors",
+              "2026-12-21"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vendor-photoscore",
+            "observedAt": "2026-12-21",
+            "sourceUrl": "https://neuratron.com/photoscore.htm"
+          }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
     },
     {
-      "id": "midi-vs-musicxml",
-      "aliases": [
-        "version"
-      ],
-      "title": "When you still need MusicXML",
-      "body": "MIDI is note and timing data: it plays, it transposes, it drops into a band file or a DAW as a starting track. If your goal is hearing the piece, practicing along, transposing it to another key or handing a part to a band, MIDI alone is the right export.",
-      "items": [
-        {
-          "title": "What MusicXML adds",
-          "body": "MusicXML carries the same notes plus the notation — key signatures, markings, layout intent — so notation software can open it as a score you can re-engrave and print."
-        },
-        {
-          "title": "Take both when you head to notation software",
-          "body": "MIDI to check by ear, MusicXML to edit on the page. Both download from the same result."
-        }
-      ]
-    },
-    {
-      "id": "sources",
-      "aliases": [
-        "ending"
-      ],
-      "title": "Sources and verification",
-      "body": "The recognition here belongs to the same family of staff detection and symbol recognition techniques the published, open optical music recognition literature describes — and the claims on this page are deliberately narrow.",
-      "items": [
-        {
-          "title": "The published work",
-          "body": "End-to-end neural models trained on engraved corpora such as PrIMuS ([Calvo-Zaragoza & Rizo, 2018](https://www.mdpi.com/2076-3417/8/4/606))."
-        },
-        {
-          "title": "The open-source engines",
-          "body": "[Audiveris](https://github.com/Audiveris/audiveris), which musicians have run on the desktop for years — packaged here as a browser application instead of an install."
-        },
-        {
-          "title": "What this page claims",
-          "body": "What the engine reads, in what order, and the limits — worse results on handwriting and old engravings, durations as the most common misread — are facts about this method, stated as limits rather than averaged into a blanket accuracy number, because no verified figure exists to state. Where there is no measurement, the page says so instead of inventing one."
-        }
-      ]
+      "id": "limits",
+      "title": "What this site does not do",
+      "body": "No account is needed to convert, and no score library is stored here: once you close the page, your files are gone unless you saved them. The free plan has limits on pages per score and monthly scores; the [paid plans](/pricing/) lift them. Questions about a specific result go through the [contact form](/contact/)."
     }
   ],
   "faq": [
     {
-      "question": "Does converting a score cost anything?",
-      "answer": "No. Recognition, playback, correction and both downloads run free in your browser, with no account. If paid plans are ever added, what they change will be described on the [pricing page](/pricing/)."
+      "question": "Is this a free midi converter or a paid one?",
+      "answer": "Both. The converter runs free in your browser with limits on pages per score and scores per month. The Pro and Studio plans raise those limits when you convert more often. No account is needed to try it."
     },
     {
-      "question": "Looking to convert an audio recording?",
-      "answer": "That is a different job from reading sheet music. Head to the converter on the [home page](/) and upload a score image or PDF instead."
+      "question": "Can it read handwriting?",
+      "answer": "No. The recognition is built for printed sheet music: clean engraving, a good photo or a PDF. Handwritten scores convert poorly or not at all, and we would rather say so than take your file."
+    },
+    {
+      "question": "What files do I get?",
+      "answer": "Two, for every conversion: a MIDI file download that plays the score, and a MusicXML export that opens in MuseScore, Finale, Dorico, Sibelius and other notation software."
     }
   ],
-  "dateModified": "2026-12-18"
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Methodology: how sheet music becomes MIDI here",
+    "url": "https://sheetmusictomidi.xyz/methodology/"
+  }
 }

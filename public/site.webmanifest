@@ -1,11 +1,11 @@
 {
   "name": "Sheet Music to MIDI",
   "short_name": "Sheet Music to MIDI",
-  "description": "Convert sheet music to MIDI free in your browser. Upload a PDF or a photo, hear the recognized score play back, fix any notes, and download MIDI and MusicXML.",
+  "description": "Convert sheet music photos and PDFs to MIDI free in your browser. Recognize the notation, play it back, fix notes, download MIDI. No sign-up needed.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f2f3ef",
-  "theme_color": "#f2f3ef",
+  "background_color": "#eef1f4",
+  "theme_color": "#eef1f4",
   "icons": [
     {
       "src": "/favicon.svg",

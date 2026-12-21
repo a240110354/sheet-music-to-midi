@@ -1,46 +1,43 @@
 {
-  "title": "Sheet Music to MIDI Converter Pricing - Free, Pro & Studio",
-  "description": "Free conversion of five score pages a month. Pro at $6/month adds 100 pages, a score library and batch conversion. Studio at $15/month adds 400 pages. Cancel anytime.",
+  "title": "Pricing — Sheet Music to MIDI",
+  "description": "Plans for converting sheet music to MIDI: a free tier for single scores, Pro with MusicXML and batch at $7/month, Studio for full scores at $19/month. Cancel anytime.",
   "h1": "Pricing",
-  "heroText": "Plans for everyone from a musician with one score to a teacher running a class through stacks of them. Every plan uses the same recognition, playback and correction; what changes is how much you can convert each month and what the site saves for you between visits.",
-  "ctas": [
-    {
-      "label": "Start free",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": true
-    }
-  ],
+  "heroText": "Plans for music teachers, arrangers and players who convert more than a page or two a week. Single-score conversion stays free forever within its limits; the paid plans add MusicXML export, batch conversion and much higher page limits.",
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Three plans.",
+      "body": "Every plan converts photos and PDFs in your browser. Switch between monthly and yearly billing below the cards.",
       "items": [
         {
-          "title": "Free - for trying the converter on one or two scores",
-          "body": "$0. Playback and note correction on the page, MIDI and MusicXML downloads, five pages a month. No account needed for your first conversion."
+          "title": "Free",
+          "body": "Convert sheet music to MIDI in your browser, no sign-up. Play back, fix notes, download the full MIDI file. Up to 30 scores a month, 4 pages per score."
         },
         {
-          "title": "Pro - for a student or player converting scores most weeks",
-          "body": "$6 a month, or $5 a month billed $60 yearly. First 10 days free for new customers, then the regular price starts. Cancel anytime. Keeps every conversion in your score library and batch-converts several scores in one go."
+          "title": "Pro",
+          "body": "$7 a month. MusicXML export as well as MIDI. Batch conversion of up to 10 scores at once. Scores up to 40 pages, 100 scores a month. Higher-accuracy recognition channel. For arrangers and teachers who convert several scores a week."
         },
         {
-          "title": "Studio - for a teacher or arranger converting whole sets of scores",
-          "body": "$15 a month, or $12.50 a month billed $150 yearly. Everything in Pro, including the library and batch conversion, with priority email support."
+          "title": "Pro (yearly)",
+          "body": "$5.75 a month, billed $69 yearly — save about 18% against monthly. Everything in Pro, one payment a year."
+        },
+        {
+          "title": "Studio",
+          "body": "$19 a month. Full scores and orchestral parts up to 400 pages per score. Batch conversion of up to 50 scores. All export formats including MusicXML. Higher-accuracy channel. License for commercial use of your exports."
+        },
+        {
+          "title": "Studio (yearly)",
+          "body": "$15.75 a month, billed $189 yearly — save about 17% against monthly. Everything in Studio, one payment a year."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One row per difference.",
+      "body": "One row per difference, so you can match a plan to the work you actually do.",
       "table": {
-        "caption": "Plan comparison",
+        "caption": "Plan limits and features",
         "columns": [
           "Free",
           "Pro",
@@ -49,143 +46,118 @@
         "rows": [
           {
             "cells": [
-              "Pages per month",
-              "5",
-              "100",
-              "400"
-            ],
-            "status": "working",
-            "recordKey": "plan-pages"
+              "Pages per score",
+              "4",
+              "40"
+            ]
           },
           {
             "cells": [
-              "Score library",
-              "No",
+              "Scores per month",
+              "30",
+              "100"
+            ]
+          },
+          {
+            "cells": [
+              "Batch per job",
+              "1 score",
+              "10 scores"
+            ]
+          },
+          {
+            "cells": [
+              "MIDI download",
               "Yes",
               "Yes"
-            ],
-            "status": "working",
-            "recordKey": "plan-library"
+            ]
           },
           {
             "cells": [
-              "Batch conversion",
-              "No",
-              "Yes",
+              "MusicXML export",
+              "—",
               "Yes"
-            ],
-            "status": "working",
-            "recordKey": "plan-batch"
+            ]
           },
           {
             "cells": [
-              "Priority email support",
-              "No",
-              "No",
+              "Higher-accuracy channel",
+              "—",
               "Yes"
-            ],
-            "status": "working",
-            "recordKey": "plan-support"
+            ]
+          },
+          {
+            "cells": [
+              "Commercial license",
+              "—",
+              "—"
+            ]
           }
         ],
-        "lastCheckedAt": "2026-12-11"
+        "lastCheckedAt": "2026-12-21"
       }
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Short answers to what people ask before they pay."
-    },
-    {
-      "id": "cta",
-    "title": "Start with a free conversion",
-    "body": "Hear your own score before you pay anything. Not sure what recognition can and cannot read? [How recognition works](/methodology/) explains the method and its limits."
+      "body": "How payment, cancellation and refunds work."
     }
   ],
   "faq": [
     {
-      "question": "What is charged today on the Pro trial?",
-      "answer": "The trial runs free. The card is kept on file and the plan's regular price starts on the day the trial ends; you can cancel before that and never pay. The trial terms are shown at checkout before any payment."
-    },
-    {
-      "question": "Can I cancel my plan?",
-      "answer": "Yes, anytime, from your account. You keep your plan's pages and library until the end of the period you already paid for, and nothing renews after that."
+      "question": "Can I cancel my subscription?",
+      "answer": "Yes, anytime, from your account. You keep everything your plan covers until the end of the period you have already paid for; after that it reverts to the free limits and nothing of yours is deleted."
     },
     {
       "question": "How do refunds work?",
-      "answer": "Billing and refund terms are written out in the [refund policy](/refund/). In short: cancel anytime so nothing renews, and if a charge went wrong, [contact us](/contact/) with the email on the account and the date of the charge."
+      "answer": "If a plan is not right for you, write to us through the contact page within 30 days of a payment and we will refund it. The full terms are on the refund and cancellation policy page."
     },
     {
-      "question": "What counts as a page?",
-      "answer": "Each page of a score you convert counts as one page against the monthly allowance, and the count resets at the start of each billing month."
+      "question": "What does a paid plan charge and when?",
+      "answer": "Monthly plans charge on the day you subscribe and renew each month on that date. Yearly plans charge once and renew once a year. The checkout shows the exact amount before you confirm."
     },
     {
-      "question": "Do I need an account to try it?",
-      "answer": "No. Your first conversion runs without any sign-up, with full playback, correction and downloads. An account starts mattering when you want a library of saved conversions or a bigger monthly allowance."
+      "question": "Do I need an account to convert?",
+      "answer": "No. The free tier works with no sign-up at all. An account only enters the picture when you subscribe, so your paid limits are there on every device you use."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "Product",
+    "name": "Sheet Music to MIDI — Pro and Studio plans",
+    "description": "Paid plans for the Sheet Music to MIDI converter: MusicXML export, batch conversion and higher page limits on top of the free browser-based tool.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Sheet Music to MIDI"
+    },
+    "offers": [
       {
-        "@type": "SoftwareApplication",
-        "name": "Sheet Music to MIDI",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "description": "Convert photos and PDFs of printed sheet music to MIDI and MusicXML, free for five pages a month.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "6",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "60",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio",
-            "price": "15",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "price": "150",
-            "priceCurrency": "USD"
-          }
-        ]
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "7.00",
+        "priceCurrency": "USD",
+        "category": "monthly subscription"
       },
       {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is charged today on the Pro trial?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The trial runs free. The card is kept on file and the plan's regular price starts on the day the trial ends; you can cancel before that and never pay."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I cancel my plan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, anytime, from your account. You keep your plan's pages and library until the end of the period you already paid for, and nothing renews after that."
-            }
-          }
-        ]
+        "@type": "Offer",
+        "name": "Pro (yearly)",
+        "price": "69.00",
+        "priceCurrency": "USD",
+        "category": "yearly subscription"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "19.00",
+        "priceCurrency": "USD",
+        "category": "monthly subscription"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio (yearly)",
+        "price": "189.00",
+        "priceCurrency": "USD",
+        "category": "yearly subscription"
       }
     ]
   }
