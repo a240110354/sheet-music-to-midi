@@ -632,6 +632,13 @@ input[type="number"] { border: 1.5px solid var(--text-quiet); background: var(--
 }
 .billing-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .billing-btn:not([aria-pressed="true"]):hover { color: var(--text); background: var(--surface); }
+
+/* Tool page buttons: page-number buttons and the aria-pressed toggles in the
+   score-to-midi tool need a visible pressed paint. */
+.smtm-pagebtn { border: 1px solid var(--border, #d4d4d8); background: transparent; color: var(--text, #18181b); }
+.smtm-pagebtn:hover { background: var(--surface, #f4f4f5); }
+.smtm-pagebtn.is-active,
+.smtm-pagebtn[aria-pressed="true"] { background: var(--accent, #2563eb); border-color: var(--accent, #2563eb); color: var(--on-accent, #ffffff); }
 .billing-save {
   font-size: 0.85rem;
   font-weight: 600;
