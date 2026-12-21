@@ -50,5 +50,31 @@
         "format": "webp"
       }
     ]
+  },
+  "/images/slots/home-tool.png": {
+    "width": 1040,
+    "height": 1323,
+    "variants": [
+      {
+        "src": "/images/derived/slots/home-tool.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/home-tool.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/home-tool.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/slots/home-tool.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
   }
 }

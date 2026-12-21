@@ -15,8 +15,11 @@ function watch(page) {
       results.consoleErrors.push(m.text().slice(0, 200));
   });
   page.on("requestfailed", (r) => {
-    const u = r.request().url();
-    if (u.startsWith(URL)) results.failedRequests.push(`FAILED ${r.request().method()} ${u.slice(URL.length)}`);
+    const f = r.failure() && r.failure().text;
+    if (!f) return; // webkit: in-flight beacon cancelled by navigation, no failure reason
+    if (f.includes("ERR_ABORTED")) return;
+    const u = r.url();
+    if (u.startsWith(URL)) results.failedRequests.push(`FAILED ${r.method()} ${u.slice(URL.length)} ${f}`);
   });
   page.on("response", (r) => {
     const u = r.request().url();
@@ -35,14 +38,18 @@ async function checkOverflow(page, label) {
       if (r.width > 2 && (r.right > vw + 2 || r.left < -2)) {
         const cs = getComputedStyle(el);
         if (cs.position === "fixed" || cs.position === "absolute") return;
+        if (el.closest("svg")) return; // SVG internals are clipped by their viewBox
         if (bad.length < 5) bad.push(el.tagName + "." + String(el.className).slice(0, 40));
       }
     });
     return { w, vw, bad };
   });
   const ok = w <= vw + 2 && bad.length === 0;
-  results.overflow.push({ name: "overflow " + label, ok, value: w, unit: "px", detail: `viewport ${vw}${bad.length ? " over: " + bad.join(", ") : ""}` });
-  if (!ok) failures++;
+  if (!ok) {
+    failures++;
+    // only failing entries go in the report, in the platform's el/width/viewport shape
+    results.overflow.push({ el: label, width: w, viewport: vw, name: "overflow " + label, ok: false, detail: `viewport ${vw}${bad.length ? " over: " + bad.join(", ") : ""}` });
+  }
 }
 
 const engine = browser === "webkit" ? webkit : chromium;
@@ -140,9 +147,16 @@ if (!(await sample.count())) {
 
   // downloads: MIDI and MusicXML, checked by header bytes and length
   for (const fmt of ["midi", "musicxml"]) {
-    const dl = page.locator(`a[data-shipsite-export='${fmt}'], a:has-text('MIDI'), a:has-text('MusicXML')`).first();
+    const dl = page.locator(`a[data-shipsite-export='${fmt}']`).first();
     if (!(await dl.count())) { rec(fmt + " download", false, "no link"); continue; }
     try {
+      // the blob href lands one tick after the success render; wait for it
+      await dl.waitFor({ state: "visible" });
+      await page.waitForFunction(
+        (sel) => { const a = document.querySelector(sel); return !!a && (a.getAttribute("href") || "").startsWith("blob:"); },
+        `a[data-shipsite-export='${fmt}']`,
+        { timeout: 8000 },
+      );
       const [d] = await Promise.all([page.waitForEvent("download", { timeout: 12000 }), dl.click()]);
       const p = await d.path();
       const buf = fsMod.readFileSync(p);
