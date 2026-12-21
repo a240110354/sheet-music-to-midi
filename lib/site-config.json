@@ -1100,6 +1100,7 @@
     }
   ],
   "footerNote": "An independent site run by its owner, with no affiliation with MuseScore, Finale, ScanScore or any other product named here. Results depend on print quality; check every conversion by ear.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
@@ -1107,7 +1108,6 @@
       "live_payment_keys"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-JGYRFWGWBP",
     "plausible": {
