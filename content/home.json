@@ -28,7 +28,7 @@
       "steps": [
         {
           "title": "1. Add your score",
-          "body": "Drop in a photo or PDF of printed sheet music. Scanned sheet music and clean phone photos both work; handwritten charts are not supported yet."
+          "body": "Scanned sheet music and clean phone photos both work; handwritten charts are not supported yet."
         },
         {
           "title": "2. The notation is recognized on your device",
@@ -54,12 +54,17 @@
       "id": "faq",
       "title": "Questions before you convert",
       "body": "The short answers to what people ask before their first conversion."
+    },
+    {
+      "id": "closing",
+      "title": "Ready to hear your score?",
+      "body": "Add a score above and the converter takes it from there — recognition, playback and the MIDI download, all in this page."
     }
   ],
   "faq": [
     {
       "question": "What is sheet music to MIDI conversion good for?",
-      "answer": "It saves you re-entering a printed score by hand. The MIDI file that comes out plays in your computer and imports into MuseScore, Finale or a DAW, so you can transpose, slow it down, edit the arrangement, or use it as a starting track instead of typing every note in. Many use it for quick MIDI playback to hear how a piece sounds, or for music notation software import when the goal is a clean score."
+      "answer": "It saves you re-entering a printed score by hand. The MIDI file that comes out plays in your computer and imports into [MuseScore](https://musescore.org/), Finale or a DAW, so you can transpose, slow it down, edit the arrangement, or use it as a starting track instead of typing every note in. Many use it for quick MIDI playback to hear how a piece sounds, or for music notation software import when the goal is a clean score."
     },
     {
       "question": "Can I convert a PDF, and how many pages?",
@@ -101,7 +106,7 @@
             "name": "What is sheet music to MIDI conversion good for?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It saves you re-entering a printed score by hand. The MIDI file that comes out plays in your computer and imports into MuseScore, Finale or a DAW, so you can transpose, slow it down, edit the arrangement, or use it as a starting track instead of typing every note in. Many use it for quick MIDI playback to hear how a piece sounds, or for music notation software import when the goal is a clean score."
+              "text": "It saves you re-entering a printed score by hand. The MIDI file that comes out plays in your computer and imports into MuseScore (musescore.org), Finale or a DAW, so you can transpose, slow it down, edit the arrangement, or use it as a starting track instead of typing every note in. Many use it for quick MIDI playback to hear how a piece sounds, or for music notation software import when the goal is a clean score."
             }
           },
           {

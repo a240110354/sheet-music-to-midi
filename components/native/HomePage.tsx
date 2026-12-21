@@ -70,7 +70,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </div>
 
         {content.sections
-          .filter((section) => section.id !== "closing")
+          .filter((section) => section.id !== "closing" && section.id !== "faq")
           .map((section) => {
             if (section.id === "how-it-works") return <StepsSection key={section.id} section={section} />;
             if (section.id === "limitations") return <CardsSection key={section.id} section={section} />;

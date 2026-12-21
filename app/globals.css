@@ -256,7 +256,7 @@ button:not(:disabled) { cursor: pointer; }
   text-wrap: balance;
 }
 .home-section > p { max-width: 74ch; text-wrap: pretty; }
-.section-body { max-width: 74ch; text-wrap: pretty; }
+.section-body { max-width: 74ch; margin-inline: auto; text-wrap: pretty; }
 
 .explain-grid {
   display: grid;
@@ -531,7 +531,7 @@ main h2, main h3 { max-width: 60ch; }
 .page-figure { margin: 18px 0; }
 .page-figure img { max-width: 100%; height: auto; border-radius: 8px; }
 .page-figure figcaption { margin-top: 6px; font-size: 0.9rem; color: var(--text-muted); }
-input[type="number"] { border-color: var(--text-muted); }
+input[type="number"] { border: 1.5px solid var(--text-quiet); background: var(--surface); }
 .doc-items { display: grid; gap: 14px; margin-top: 16px; }
 .doc-item { background: var(--surface); border-radius: var(--radius); padding: 14px 18px; }
 .doc-item h3 { margin: 0 0 4px; font-size: 1.06rem; }
