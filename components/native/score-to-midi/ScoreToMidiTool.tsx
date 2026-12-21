@@ -520,7 +520,7 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
         </div>
         <button
           type="button"
-          className={`ss-primary smtm-start${ready ? "" : " is-idle"}`}
+          className={`${ready ? "ss-primary" : "ss-secondary"} smtm-start${ready ? "" : " is-idle"}`}
           aria-disabled={ready ? undefined : "true"}
           aria-busy={phase === "working" || undefined}
           data-jtbd-action="convert"
