@@ -63,8 +63,13 @@ export function buildMidi(notes: TimedNote[], tempo: number): Uint8Array<ArrayBu
     }
   }
 
+  // Only hands that actually carry notes get a track: an MTrk with nothing
+  // but a program change is an empty track and strict MIDI validators call
+  // the file incomplete.
+  const trackItems: Item[][] = [meta, ...hands.filter((items) => items.some((i) => (i.bytes[0] & 0xf0) === 0x90))];
+
   const trackBytes: number[][] = [];
-  for (const items of [meta, ...hands]) {
+  for (const items of trackItems) {
     items.sort((a, b) => a.tick - b.tick || a.order - b.order);
     const bytes: number[] = [];
     let prev = 0;
@@ -72,11 +77,11 @@ export function buildMidi(notes: TimedNote[], tempo: number): Uint8Array<ArrayBu
       bytes.push(...varint(item.tick - prev), ...item.bytes);
       prev = item.tick;
     }
-    bytes.push(0xff, 0x2f, 0x00);
+    bytes.push(0x00, 0xff, 0x2f, 0x00);
     trackBytes.push(bytes);
   }
 
-  const header = [0, 1, 0, 3, (TPB >> 8) & 255, TPB & 255];
+  const header = [0, 1, 0, trackBytes.length, (TPB >> 8) & 255, TPB & 255];
   const all = [...chunk("MThd", header), ...trackBytes.flatMap((b) => chunk("MTrk", b))];
   return new Uint8Array(all);
 }
