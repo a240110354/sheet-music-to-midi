@@ -92,7 +92,7 @@ const primary = {
 
   // Page sections' own words
   faqTitle: "Questions before you convert",
-  closingLink: "Choose a score file",
+  closingLink: "Choose a score file first",
 
   // Pricing page
   ctaStartFree: "Start free",

@@ -96,7 +96,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             id={closing.id}
             title={closing.title}
             line={closing.body}
-            action={<a className="ss-primary" href="#tool">Choose a score file</a>}
+            action={<a className="ss-primary" href="#converter">{t.closingLink}</a>}
           />
         ) : null}
 
