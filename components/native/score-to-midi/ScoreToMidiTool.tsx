@@ -12,6 +12,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { LimitCard, OfferCard, offerIsShowable, type PaywallOffer } from "@/components/Paywall";
 import ScoreView from "./ScoreView";
 import { buildMidi, buildMusicXml } from "./writers";
+import { track } from "@/lib/shipsite-events";
 import {
   MAX_FILE_BYTES,
   ConvertFailure,
@@ -636,6 +637,7 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
                   href={downloads.midi || undefined}
                   download={`${score.fileName}.mid`}
                   data-shipsite-export="midi"
+                  onClick={() => track("export", { format: "midi" })}
                 >
                   {t.downloadMidi}
                 </a>
@@ -644,6 +646,7 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
                   href={downloads.xml || undefined}
                   download={`${score.fileName}.musicxml`}
                   data-shipsite-export="musicxml"
+                  onClick={() => track("export", { format: "musicxml" })}
                 >
                   {t.downloadMusicXml}
                 </a>
