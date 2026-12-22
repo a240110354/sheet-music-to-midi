@@ -422,17 +422,6 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
     setQuota(readQuota());
   }, []);
 
-  // Answer on arrival: the tempo field already holds its default, so convert
-  // the built-in sample from those visible defaults on load — the first screen
-  // shows a real result instead of an empty frame awaiting a click.
-  const bootedRef = useRef(false);
-  useEffect(() => {
-    if (bootedRef.current) return;
-    bootedRef.current = true;
-    void convert(drawSampleScore(), { sample: true });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   const stageName = stage <= 1 ? t.stage1 : stage === 2 ? t.stage2 : stage === 3 ? t.stage3 : t.stage4;
   const spb = tempoOk ? 60 / tempo : 0.5;
   const startLabel = ready ? t.startConvert : t.startNotReady;
@@ -450,130 +439,132 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
       aria-busy={phase === "working" || undefined}
     >
       <p className="smtm-intro">{t.toolIntro}</p>
-      <div className="smtm-panel">
-        <div className="smtm-inputrow">
-          <div
-            className={`ss-drop smtm-drop${inputError ? " has-error" : ""}${dragOver ? " is-dragover" : ""}`}
-            data-over={dragOver ? "" : undefined}
-            onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-            onDragLeave={() => setDragOver(false)}
-            onDrop={(e) => {
-              e.preventDefault();
-              setDragOver(false);
-              handleFile(e.dataTransfer.files?.[0] ?? null);
-            }}
-          >
-            <input
-              ref={inputRef}
-              type="file"
-              accept=".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf"
-              data-tool-input="score"
-              className="smtm-file-input"
-              aria-label={t.chooseFile}
-              onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
-            />
-            {fileMeta ? (
-              <div className="smtm-file-line">
-                {preview ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={preview} alt={t.previewAlt} className="smtm-preview" />
-                ) : null}
-                <span className="smtm-file-meta">
-                  <span className="smtm-file-name">{fileMeta.name}</span>
-                  <span className="smtm-file-size">{fileMeta.kb} KB</span>
-                </span>
-              </div>
-            ) : (
-              <p className="smtm-drop-title">{t.dropHint}</p>
-            )}
-            <button
-              type="button"
-              className={fileMeta ? "ss-secondary smtm-choose" : "ss-primary smtm-choose"}
-              onClick={() => inputRef.current?.click()}
+      <div className={phase === "success" ? "smtm-panel ss-sidebar" : "smtm-panel"}>
+        <div className="ss-flow">
+          <div className={phase === "success" ? "smtm-inputrow ss-flow" : "smtm-inputrow ss-switcher"}>
+            <div
+              className={`ss-drop smtm-drop${inputError ? " has-error" : ""}${dragOver ? " is-dragover" : ""}`}
+              data-over={dragOver ? "" : undefined}
+              onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
+              onDragLeave={() => setDragOver(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setDragOver(false);
+                handleFile(e.dataTransfer.files?.[0] ?? null);
+              }}
             >
-              {fileMeta ? t.changeFile : t.chooseFile}
-            </button>
-            {inputError ? (
-              <p className="smtm-field-error" role="alert">
-                {inputError}
-              </p>
-            ) : (
-              <p className="smtm-drop-note">{t.fileTypes}</p>
-            )}
-          </div>
-          <div className="smtm-side">
-            <label className="smtm-tempo">
-              <span>{t.tempoLabel}</span>
               <input
-                ref={tempoRef}
-                type="number"
-                inputMode="numeric"
-                min={40}
-                max={240}
-                step={1}
-                placeholder={t.tempoPlaceholder}
-                value={tempoText}
-                data-tool-input="tempo"
-                aria-label={t.tempoLabel}
-                aria-invalid={tempoError ? true : undefined}
-                aria-describedby={tempoError ? "smtm-tempo-error" : undefined}
-                onChange={(e) => {
-                  setTempoText(e.target.value);
-                  const v = Number(e.target.value);
-                  const ok = Number.isFinite(v) && v >= 40 && v <= 240;
-                  setTempoError(ok ? null : t.tempoInvalid);
-                  if (ok && phase === "error" && !errorText) setPhase("waiting");
-                }}
+                ref={inputRef}
+                type="file"
+                accept=".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf"
+                data-tool-input="score"
+                className="smtm-file-input"
+                aria-label={t.chooseFile}
+                onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
               />
-            </label>
-            {tempoError ? (
-              <p id="smtm-tempo-error" className="smtm-field-error" role="alert">
-                {tempoError}
-              </p>
-            ) : null}
-            <button type="button" className="ss-quiet smtm-sample" onClick={runSample}>
-              {t.trySample}
-            </button>
-          </div>
-        </div>
-        <button
-          type="button"
-          className={`${ready ? "ss-primary" : "ss-secondary"} smtm-start${ready ? "" : " is-idle"}`}
-          aria-busy={phase === "working" || undefined}
-          data-jtbd-action="convert"
-          onClick={onStart}
-        >
-          {startLabel}
-        </button>
-        {phase === "error" && errorText ? (
-          <div className="smtm-error-box" role="alert" data-error={errorCode ?? "error"}>
-            <p>{errorText}</p>
-            {file ? (
-              <button type="button" className="ss-quiet" onClick={() => void convert(file)}>
-                {t.startConvert}
+              {fileMeta ? (
+                <div className="smtm-file-line">
+                  {preview ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={preview} alt={t.previewAlt} className="smtm-preview" />
+                  ) : null}
+                  <span className="smtm-file-meta">
+                    <span className="smtm-file-name">{fileMeta.name}</span>
+                    <span className="smtm-file-size">{fileMeta.kb} KB</span>
+                  </span>
+                </div>
+              ) : (
+                <p className="smtm-drop-title">{t.dropHint}</p>
+              )}
+              <button
+                type="button"
+                className={fileMeta ? "ss-secondary smtm-choose" : "ss-primary smtm-choose"}
+                onClick={() => inputRef.current?.click()}
+              >
+                {fileMeta ? t.changeFile : t.chooseFile}
               </button>
-            ) : null}
+              {inputError ? (
+                <p className="smtm-field-error" role="alert">
+                  {inputError}
+                </p>
+              ) : (
+                <p className="smtm-drop-note">{t.fileTypes}</p>
+              )}
+            </div>
+            <div className="smtm-side ss-flow">
+              <label className="smtm-tempo">
+                <span>{t.tempoLabel}</span>
+                <input
+                  ref={tempoRef}
+                  type="number"
+                  inputMode="numeric"
+                  min={40}
+                  max={240}
+                  step={1}
+                  placeholder={t.tempoPlaceholder}
+                  value={tempoText}
+                  data-tool-input="tempo"
+                  aria-label={t.tempoLabel}
+                  aria-invalid={tempoError ? true : undefined}
+                  aria-describedby={tempoError ? "smtm-tempo-error" : undefined}
+                  onChange={(e) => {
+                    setTempoText(e.target.value);
+                    const v = Number(e.target.value);
+                    const ok = Number.isFinite(v) && v >= 40 && v <= 240;
+                    setTempoError(ok ? null : t.tempoInvalid);
+                    if (ok && phase === "error" && !errorText) setPhase("waiting");
+                  }}
+                />
+              </label>
+              {tempoError ? (
+                <p id="smtm-tempo-error" className="smtm-field-error" role="alert">
+                  {tempoError}
+                </p>
+              ) : null}
+              <button type="button" className="ss-quiet smtm-sample" onClick={runSample}>
+                {t.trySample}
+              </button>
+            </div>
           </div>
-        ) : null}
-        {limitHit ? (
-          <div className="smtm-limit" role="status" data-shipsite-paywall data-shipsite-moment="limit">
-            {offerShowable ? (
-              <LimitCard
-                offer={offer}
-                title={t.limitTitle}
-                limit={{ free: 5, paid: 100, unit: "page" }}
-                freeLabel={t.limitFree}
-                paidLabel={t.limitPaid}
-                workaround={formatMessage(t.limitBody, { date: resetDateText() })}
-              />
-            ) : (
-              <>
-                <p className="smtm-limit-title">{t.limitTitle}</p>
-                <p className="smtm-limit-body">{formatMessage(t.limitBody, { date: resetDateText() })}</p>
-              </>
-            )}
-          </div>
-        ) : null}
+          <button
+            type="button"
+            className={`${ready ? "ss-primary" : "ss-secondary"} smtm-start${ready ? "" : " is-idle"}`}
+            aria-busy={phase === "working" || undefined}
+            data-jtbd-action="convert"
+            onClick={onStart}
+          >
+            {startLabel}
+          </button>
+          {phase === "error" && errorText ? (
+            <div className="smtm-error-box" role="alert" data-error={errorCode ?? "error"}>
+              <p>{errorText}</p>
+              {file ? (
+                <button type="button" className="ss-quiet" onClick={() => void convert(file)}>
+                  {t.startConvert}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+          {limitHit ? (
+            <div className="smtm-limit" role="status" data-shipsite-paywall data-shipsite-moment="limit">
+              {offerShowable ? (
+                <LimitCard
+                  offer={offer}
+                  title={t.limitTitle}
+                  limit={{ free: 5, paid: 100, unit: "page" }}
+                  freeLabel={t.limitFree}
+                  paidLabel={t.limitPaid}
+                  workaround={formatMessage(t.limitBody, { date: resetDateText() })}
+                />
+              ) : (
+                <>
+                  <p className="smtm-limit-title">{t.limitTitle}</p>
+                  <p className="smtm-limit-body">{formatMessage(t.limitBody, { date: resetDateText() })}</p>
+                </>
+              )}
+            </div>
+          ) : null}
+        </div>
         <div ref={outputRef} data-tool-output data-state={phase}>
           {/* The hint ("Add a score") must show even over the built-in sample
               result: with no file of their own yet, pointing at the input is
@@ -683,15 +674,17 @@ export default function ScoreToMidiTool({ strings: t, offer }: { strings: UiStri
                   bullets={[t.offerBullet1, t.offerBullet2, t.offerBullet3]}
                 />
               ) : null}
-              {quota ? (
-                <p className="smtm-quota">
-                  {formatMessage(t.quotaLeft, { left: Math.max(0, quota.limit - quota.used), limit: quota.limit })}
-                </p>
-              ) : null}
-              <div className="smtm-reset">
-                <button type="button" className="ss-quiet" onClick={reset}>
-                  {t.startOver}
-                </button>
+              <div className="ss-repel">
+                {quota ? (
+                  <p className="smtm-quota">
+                    {formatMessage(t.quotaLeft, { left: Math.max(0, quota.limit - quota.used), limit: quota.limit })}
+                  </p>
+                ) : null}
+                <div className="smtm-reset">
+                  <button type="button" className="ss-quiet" onClick={reset}>
+                    {t.startOver}
+                  </button>
+                </div>
               </div>
             </div>
           ) : null}
