@@ -298,14 +298,20 @@ async function handleGoogleStart(request, env) {
   }
   const returnTo = new URL(request.url).searchParams.get("returnTo") ?? "/";
   const state = crypto.randomUUID();
+  const proof = crypto.randomUUID();
+  const target = new URL(request.url);
+  const localPath = /^\/(?![\/\\])/.test(returnTo) && !/[\x00-\x1f]/.test(returnTo) ? returnTo : "/";
+  await env.DB.prepare("DELETE FROM oauth_attempts WHERE expires_at <= ?").bind(Date.now()).run();
+  await env.DB.prepare("INSERT INTO oauth_attempts (state, proof_hash, return_to, expires_at) VALUES (?, ?, ?, ?)")
+    .bind(state, await sha256Hex(proof), new URL(localPath, target).href, Date.now() + 600000).run();
   const redirect = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   redirect.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
   redirect.searchParams.set("redirect_uri", googleRedirectUri(request.url));
   redirect.searchParams.set("response_type", "code");
   redirect.searchParams.set("scope", "openid email profile");
-  redirect.searchParams.set("state", `${state}|${returnTo}`);
+  redirect.searchParams.set("state", state);
   const headers = new Headers({ location: redirect.toString() });
-  headers.append("set-cookie", `smtm_oauth_state=${state}; Path=/; Max-Age=600; HttpOnly; SameSite=Lax; Secure`);
+  headers.append("set-cookie", `smtm_oauth_${state}=${proof}; Path=/; Max-Age=600; HttpOnly; SameSite=Lax; Secure`);
   return new Response(null, { status: 302, headers });
 }
 
@@ -313,9 +319,12 @@ async function handleGoogleCallback(request, env) {
   if (!googleReady(env)) return new Response(null, { status: 303, headers: { location: "/" } });
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
-  const [state, returnToRaw] = (url.searchParams.get("state") ?? "").split("|");
-  const returnTo = returnToRaw && returnToRaw.startsWith("/") ? returnToRaw : "/";
-  if (!code || !state || state !== cookieValue(request, "smtm_oauth_state")) {
+  const state = url.searchParams.get("state") ?? "";
+  const proof = /^[a-f0-9-]{36}$/.test(state) && cookieValue(request, `smtm_oauth_${state}`);
+  const attempt = code && proof && await env.DB.prepare(
+    "DELETE FROM oauth_attempts WHERE state = ? AND proof_hash = ? AND expires_at > ? RETURNING return_to"
+  ).bind(state, await sha256Hex(proof), Date.now()).first();
+  if (!attempt) {
     return new Response(null, { status: 303, headers: { location: "/" } });
   }
   const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
@@ -349,9 +358,9 @@ async function handleGoogleCallback(request, env) {
   await env.DB.prepare("INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)")
     .bind(randomId("s"), tokenHash, sub, email, new Date(now.getTime() + SESSION_DAYS * 86400_000).toISOString())
     .run();
-  const headers = new Headers({ location: returnTo });
+  const headers = new Headers({ location: attempt.return_to });
   headers.append("set-cookie", `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; SameSite=Lax; Secure`);
-  headers.append("set-cookie", "smtm_oauth_state=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax; Secure");
+  headers.append("set-cookie", `smtm_oauth_${state}=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax; Secure`);
   return new Response(null, { status: 303, headers });
 }
 
