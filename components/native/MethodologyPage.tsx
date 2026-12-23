@@ -55,7 +55,28 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
                 <CopyText text={section.body} />
               </p>
             ) : null}
-            {section.items?.length ? (
+            {section.id === "how-recognition-works" && section.items?.length ? (
+              <>
+                <h3>{section.items[0].title}</h3>
+                <p><CopyText text={section.items[0].body} /></p>
+                <div className="ss-scroll">
+                  <table>
+                    <caption>Filled noteheads in treble clef (4/4, no sharps or flats)</caption>
+                    <thead>
+                      <tr><th scope="col">Position</th><th scope="col">Stem</th><th scope="col">Note</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Bottom line</th><td>Plain</td><td>E, quarter note</td></tr>
+                      <tr><th scope="row">First space</th><td>Plain</td><td>F, quarter note</td></tr>
+                      <tr><th scope="row">First space</th><td>One flag</td><td>F, eighth note</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                {section.items[1] ? (
+                  <p><strong>{section.items[1].title}.</strong>{" "}<CopyText text={section.items[1].body} /></p>
+                ) : null}
+              </>
+            ) : section.items?.length ? (
               <div className="explain-grid">
                 {section.items.map((item) => (
                   <div key={item.title} className="explain-item">
