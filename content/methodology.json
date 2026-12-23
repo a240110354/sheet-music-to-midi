@@ -8,12 +8,22 @@
     {
       "id": "what-the-tool-does",
       "title": "What the tool does",
-      "body": "Sheet Music to MIDI is a free midi converter that turns a photo or PDF sheet music page into files you can play and edit. The whole job runs as a browser tool: your score is read on your own device, and nothing is uploaded to a server. You get a MIDI file download for playback plus a MusicXML export for notation software. Try it on the [free converter](/)."
+      "body": "Sheet Music to MIDI is a free midi converter that turns a photo or PDF sheet music page into files you can play and edit. The whole job runs as a browser tool: your score is read on your own device, and nothing is uploaded to a server. You get a MIDI file download for playback plus a MusicXML export for notation software."
     },
     {
       "id": "how-recognition-works",
       "title": "How the recognition works",
-      "body": "The page reads the printed notation the same way you do: staff lines, note heads, stems, beams, rests, key and time signatures. This process is called optical music recognition. The recognized notes are laid out for you to check, you can correct any wrong note in the page, play the result back, and download the corrected file."
+      "body": "The page reads the printed notation the same way you do: staff lines, note heads, stems, beams, rests, key and time signatures. This process is called optical music recognition. The recognized notes are laid out for you to check, you can correct any wrong note in the page, play the result back, and download the corrected file.",
+      "items": [
+        {
+          "title": "Music sheet OCR vs. text OCR",
+          "body": "Ordinary text OCR reads the letters in a lyric. Music sheet OCR also has to read position. In treble clef, moving a filled notehead from the bottom line to the first space changes E to F. Keep the stem and add one flag: the pitch stays F, but the note lasts half as long."
+        },
+        {
+          "title": "Check a printed bar",
+          "body": "Try one printed page on the [free converter](/). Follow one bar of melody as it plays. Compare each pitch with the printed line or space, then tap the beat. In 4/4, two eighth notes should fit in the same beat as one quarter note."
+        }
+      ]
     },
     {
       "id": "conversion-accuracy",
