@@ -31,6 +31,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     : null;
 
   const faq = content.faq ?? [];
+  const faqSection = (content.sections ?? []).find((section) => section.id === "faq");
   const closing = (content.sections ?? []).find((section) => section.id === "closing");
   // The newest "(read YYYY-MM-DD)" fact-check date in the copy, shown as a
   // visible last-updated line (it also feeds the page's JSON-LD dateModified).
@@ -42,7 +43,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     ])
     .filter((d): d is string => d !== null)
     .sort()
-    .at(-1) ?? null;
+    .at(-1) ?? content.dateModified ?? null;
   const updatedLabel = updated ? t.lastUpdated.replace("{date}", updated) : null;
 
   return (
@@ -78,8 +79,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           })}
 
         {faq.length > 0 ? (
-          <section className="home-section faq-section">
+          <section id="faq" className="home-section faq-section">
             <h2>{t.faqTitle}</h2>
+            {faqSection?.body ? <p className="section-body"><CopyText text={faqSection.body} /></p> : null}
             <div className="faq-list">
               {faq.map((item) => (
                 <div key={item.question}>

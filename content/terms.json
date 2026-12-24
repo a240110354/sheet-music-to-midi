@@ -11,9 +11,14 @@
       "body": "Sheet Music to MIDI is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to ScanScore, Soundslice, MuseScore, or any other company, product or publisher named on the site. Product and company names belong to their owners."
     },
     {
-      "id": "results",
-      "title": "Results and accuracy",
-      "body": "Optical music recognition is imperfect: a converted score can contain wrong pitches, rhythms or voicing, especially from photos, dense layouts or handwritten music. The site states its measured accuracy on the [methodology page](/methodology/) and promises no guaranteed result. Check playback and correct notes before relying on a converted file."
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool for scores you have the right to convert. Do not use the site to break the law, to redistribute converted sheet music you do not have rights to, or to attack the service."
+    },
+    {
+      "id": "warranty",
+      "title": "No guarantee of results",
+      "body": "Optical music recognition is good but not perfect: we do not promise a specific accuracy on any score, and you are responsible for checking a result before you rely on it. The service is provided as it is, without warranties to the extent the law allows."
     },
     {
       "id": "plans",
@@ -21,14 +26,19 @@
       "body": "Paid plans bill through Stripe at the prices shown on the pricing page: Pro at $7 a month or $69 a year, Studio at $19 a month or $189 a year. Plans renew until cancelled, and you can cancel anytime; your plan then runs to the end of the paid period. The prices and limits on the pricing page are the terms of each plan."
     },
     {
-      "id": "use",
-      "title": "Acceptable use",
-      "body": "Convert only scores you have the right to use. The converter gives you a file from your own input; what you may legally do with a copyrighted score is your responsibility, unchanged by this tool. Do not use the service to break access controls or the law."
-    },
-    {
       "id": "liability",
       "title": "Liability",
-      "body": "The site provides the converter as it is, without warranty. To the extent the law allows, the site is not liable for losses that follow from a converted file's errors or from reliance on one."
+      "body": "To the extent the law allows, the site's owner is not liable for indirect or consequential loss arising from use of the service, and total liability is limited to what you paid in the twelve months before a claim."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site and cancel a subscription anytime. We can suspend accounts that break these terms; paid periods already running are handled per the refund policy."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Sheet Music to MIDI is independent and not affiliated with, endorsed by or sponsored by any brand named on this site, including MuseScore, Finale, ScanScore, Sheet Music Scanner and Neuratron. Product names belong to their owners and are used to describe what files the results work with."
     }
   ],
   "schema": {

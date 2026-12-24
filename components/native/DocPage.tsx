@@ -33,6 +33,19 @@ export function DocPage({ content, config }: { content: PageContent; config: Sit
             ) : null}
           </section>
         ))}
+        {content.faq?.length ? (
+          <section id="faq" className="doc-section">
+            <h2>{t.faqTitle}</h2>
+            <div className="faq-list">
+              {content.faq.map((item) => (
+                <div key={item.question}>
+                  <h3>{item.question}</h3>
+                  <p><CopyText text={item.answer} /></p>
+                </div>
+              ))}
+            </div>
+          </section>
+        ) : null}
         <div className="doc-back">
           <a className="ss-quiet" href="/">{t.docBackToTool}</a>
         </div>
