@@ -105,6 +105,7 @@ export default function MethodologyPage({ content, config }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
+
       </main>
       <SiteFooter config={config} />
     </>

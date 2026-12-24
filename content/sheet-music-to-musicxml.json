@@ -1,0 +1,144 @@
+{
+  "title": "Sheet Music to MusicXML: Format, Conversion and Checking",
+  "description": "What MusicXML is, how optical recognition turns a printed score into it in the browser, and how to check and correct the result before opening it in notation software.",
+  "h1": "Sheet Music to MusicXML: How the Conversion Works",
+  "heroText": "MusicXML is the file format that moves a written score between music programs without you re-entering the notes. This page explains what the format carries, what happens when a printed or PDF score is converted in your browser, where recognition gets things wrong, and how to check the result before it reaches your notation software.",
+  "ctas": [
+    {
+      "label": "Convert a score now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-musicxml",
+      "title": "What MusicXML is",
+      "body": "MusicXML is a notation interchange format: a structured file that describes a score the way notation software sees it, not the way a speaker plays it. A MusicXML file carries the pitches, the rhythm, rests, key and time signatures, dynamics, articulations and the page layout — measure by measure, part by part. Because it describes the notation itself, a program that reads it can open the file as an editable score: you can move notes, transpose a part, re-engrave the layout, add markings.",
+      "items": [
+        {
+          "title": "Why musicians use it",
+          "body": "The alternative to MusicXML is re-entering the notes by hand — hours of clicking in pitches for a score that already exists on paper. A MusicXML file lets the notation program do the re-entry: the score arrives already built, and your work starts at editing instead of data entry. It is the standard route for moving a score between MuseScore, Finale, Sibelius, Dorico and other notation programs, which is exactly why converting a paper score to MusicXML is worth understanding."
+        },
+        {
+          "title": "What it is not",
+          "body": "MusicXML is not audio and not a performance. It has no sound of its own; it is the written instructions. Programs that open it render their own playback from the notation. If what you want is a file that plays in a DAW, that is a different format, and there is a section on that choice further down this page."
+        }
+      ]
+    },
+    {
+      "id": "how-conversion-works",
+      "title": "How a printed score becomes MusicXML in the browser",
+      "body": "Converting a score page to MusicXML is a recognition task, and it runs in your browser in three stages. Nothing is uploaded to a server: the image or PDF you drop in is read on your own device.",
+      "items": [
+        {
+          "title": "1. Optical music recognition reads the page",
+          "body": "Optical music recognition (OMR) scans the page image for the grammar of printed notation: staves, clefs, key and time signatures, noteheads, stems, flags, beams, dots, ties, rests, barlines. It is a cousin of the text recognition that reads a scanned document, but with a far stricter vocabulary — music notation is more position-sensitive than any alphabet, since a notehead a step higher means a different pitch."
+        },
+        {
+          "title": "2. The notation is reconstructed",
+          "body": "The recognized symbols are assembled into musical meaning: which pitch each notehead sits at, how beams group notes into beats, where each measure starts and ends, where voices divide on a staff. This is where errors get made or avoided — a smudged beam or a faint staff line has to be interpreted, and interpretation is where a wrong note can enter."
+        },
+        {
+          "title": "3. The result is written out as structured MusicXML",
+          "body": "Finally the reconstructed score is written as MusicXML: measures, parts, notes and markings in the structured form notation software reads. On this site the same recognition step drives the converter on the homepage; its primary output is a MIDI file, and MusicXML is available as an export for scores you want to open as editable notation."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, from paper to checked file",
+      "body": "Say you have four pages of a printed piano arrangement and no digital version. Here is the path a page takes through the converter, with the kind of thinking that happens at each step.",
+      "items": [
+        {
+          "title": "Input: a clean page photo",
+          "body": "You photograph or scan the page so the staves run straight and the noteheads are dark against a light background, then drop it into the converter. Recognition runs in the browser and returns a reconstructed score you can play back immediately."
+        },
+        {
+          "title": "Playback: listening against the paper",
+          "body": "On playback you hear that the melody and the left-hand chords came through, but one chord in the third measure sounds with a wrong bottom note. This is normal and is why playback exists: the ear catches in seconds what the eye would hunt for across a page."
+        },
+        {
+          "title": "Correction and export",
+          "body": "You correct that note, re-check the measure, and export. If your destination is a DAW, the MIDI file is the export you want. If you are opening the score in MuseScore or another notation program to edit and engrave it, MusicXML is the export that keeps the notation — measures, dynamics, voicing — intact on arrival."
+        }
+      ]
+    },
+    {
+      "id": "what-converts-well",
+      "title": "What recognition reads well — and what it does not",
+      "body": "Optical music recognition is only as good as the page it reads, so it helps to know the boundary before you convert.",
+      "items": [
+        {
+          "title": "Reads well: clean printed scores",
+          "body": "Engraved, printed music converts best — published scores, cleanly printed PDFs, sharp scans where the staff lines are unbroken and the symbols are crisp. Digital PDF scores, where the notation was never a photograph at all, are the ideal case."
+        },
+        {
+          "title": "Does not convert: handwriting",
+          "body": "Handwritten charts are not supported. Hand-drawn noteheads, beams and accidentals vary too much from the printed shapes the recognition was built on, so results would be unreliable rather than merely imperfect."
+        },
+        {
+          "title": "Converts badly: poor scans",
+          "body": "A skewed photo, faint print, heavy shadows or a low-resolution scan produce wrong notes — not an error message, but notes that look plausible and are not. If a result sounds odd, suspect the input first: a straighter, brighter, sharper capture of the same page is the cheapest fix there is. Our [methodology page](/methodology/) records how the engine is tested and what its known failure cases look like."
+        }
+      ]
+    },
+    {
+      "id": "checking-the-result",
+      "title": "How to check the result before it leaves the page",
+      "body": "No recognition is perfect, so the check is part of the job, not an optional polish. Three passes catch nearly everything.",
+      "items": [
+        {
+          "title": "Play it back",
+          "body": "Listen to the recognized score end to end. Wrong pitches, dropped rests and broken rhythms all announce themselves to the ear long before you would find them on the page. Playback is built into the converter precisely so this pass costs you nothing."
+        },
+        {
+          "title": "Compare against the paper",
+          "body": "Where playback raised a doubt, look at that measure on the original page. Work measure by measure on passages that were photographed at an angle or printed lightly — those are where errors cluster."
+        },
+        {
+          "title": "Correct before exporting",
+          "body": "Fix the wrong notes in the converter, then export. Importing an unchecked file into notation software and hunting errors there is slower than correcting them here, where the original page is still open beside you."
+        }
+      ]
+    },
+    {
+      "id": "musicxml-vs-midi",
+      "title": "MusicXML or MIDI: which format fits your work",
+      "body": "The two formats answer different questions about the same score, and picking the right one up front saves a conversion later.",
+      "items": [
+        {
+          "title": "MIDI: which notes sound when",
+          "body": "A MIDI file carries performance data — which notes sound, when, how hard, on which channel. It is the format a DAW, a virtual instrument or a practice app consumes, and the one to choose when your goal is playback, arranging over the recording, or producing audio. What it does not carry is the notation itself: no key signatures as written, no dynamics as engraved, no layout."
+        },
+        {
+          "title": "MusicXML: the notation itself",
+          "body": "MusicXML carries the written score — measures, parts, pitches and rhythms as notation, with dynamics, articulations and layout. It is the format for notation software, when your goal is an editable, engravable score: transposing a part, extracting an instrument, re-formatting the page."
+        },
+        {
+          "title": "Choosing between them",
+          "body": "Playing, producing, practising in a DAW: MIDI. Editing, engraving, printing parts from notation software: MusicXML. Both start from the same recognition step, so converting once and exporting the format your destination needs is the normal workflow."
+        }
+      ]
+    },
+    {
+      "id": "start-converting",
+      "title": "Convert a score now",
+      "body": "The converter lives on the homepage of this site: drop in an image or PDF, and recognition runs entirely in your browser — no upload, no sign-up. You get playback for checking and a MIDI file as the download, with MusicXML available as an export for scores headed into notation software. If you want to see how the recognition is evaluated before you trust it with a score, the [methodology page](/methodology/) has the details."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I convert a handwritten chart?",
+      "answer": "No. Handwritten notation is not supported; the recognition is built for printed engraved scores and clean PDFs."
+    },
+    {
+      "question": "Does the score leave my device during conversion?",
+      "answer": "No. The image or PDF is read by the recognition engine running in your own browser; it is never uploaded to a server."
+    },
+    {
+      "question": "Which export should I use for MuseScore or another notation program?",
+      "answer": "MusicXML. It preserves the notation — measures, parts, dynamics and layout — so the score arrives editable rather than as playback data."
+    }
+  ]
+}

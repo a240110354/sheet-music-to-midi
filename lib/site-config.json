@@ -268,6 +268,17 @@
       "copyContractRef": "copy:5f230843edce4b154120ed80205c6a882b3f2b95bf943f6d203d6c75c72ce83a",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/sheet-music-to-musicxml/",
+      "contentKey": "sheet-music-to-musicxml",
+      "role": "guide",
+      "title": "Sheet Music to MusicXML: Format, Conversion and Checking",
+      "description": "What MusicXML is, how optical recognition turns a printed score into it in the browser, and how to check and correct the result before opening it in notation software.",
+      "index": true,
+      "navLabel": "MusicXML guide",
+      "lastModified": "2026-12-24",
+      "canonical": "/sheet-music-to-musicxml/"
     }
   ],
   "nav": [
@@ -278,6 +289,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Guides",
+      "href": "/sheet-music-to-musicxml/"
     }
   ],
   "navGroups": [],
@@ -1061,6 +1076,10 @@
         {
           "label": "Methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "MusicXML guide",
+          "href": "/sheet-music-to-musicxml/"
         }
       ]
     },

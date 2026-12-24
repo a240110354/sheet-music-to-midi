@@ -101,7 +101,7 @@
     },
     {
       "question": "What files do I get?",
-      "answer": "Two, for every conversion: a MIDI file download that plays the score, and a MusicXML export that opens in MuseScore, Finale, Dorico, Sibelius and other notation software."
+      "answer": "Two, for every conversion: a MIDI file download that plays the score, and a MusicXML export that opens in MuseScore, Finale, Dorico, Sibelius and other notation software. If you want the score as editable notation rather than playback data, the [Sheet Music to MusicXML guide](/sheet-music-to-musicxml/) explains how that conversion works and how to check the result."
     }
   ],
   "schema": {
