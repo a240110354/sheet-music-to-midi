@@ -1110,6 +1110,7 @@
   },
   "analyticsTags": {
     "ga4": "G-JGYRFWGWBP",
+    "clarity": "zxvsqfsw76",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "sheetmusictomidi.xyz"
