@@ -64,7 +64,37 @@
           "title": "Output",
           "body": "You download the MIDI and drop it into your DAW, where the arrangement plays on your own instruments. The whole loop — photo, playback, one correction, download — takes a few minutes instead of the hours re-entering the page by hand would take."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The worked page at a glance",
+        "columns": [
+          "Stage",
+          "What happened on this page",
+          "What to watch for"
+        ],
+        "rows": [
+          [
+            "Input",
+            "Photo taken flat under even light, dropped into the converter; nothing uploads",
+            "Shadows and skew across the staves"
+          ],
+          [
+            "First playback",
+            "Melody and left-hand chords play in the browser",
+            "A chord in the third measure sounds a wrong bottom note"
+          ],
+          [
+            "Cleanup",
+            "The printed chord is confirmed against the paper and the note corrected, then re-played",
+            "Re-play only the fixed passage"
+          ],
+          [
+            "Output",
+            "MIDI downloaded into a DAW and played on your own instruments",
+            "Whole loop takes a few minutes, not hours"
+          ]
+        ]
+      }
     },
     {
       "id": "what-affects-accuracy",
