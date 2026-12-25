@@ -14,11 +14,11 @@
     {
       "id": "what-is-musicxml",
       "title": "What MusicXML is",
-      "body": "MusicXML is a notation interchange format: a structured file that describes a score the way notation software sees it, not the way a speaker plays it. Because it describes the notation itself, a program that reads it can open the file as an editable score: you can move notes, transpose a part, re-engrave the layout, add markings.",
+      "body": "MusicXML is a notation interchange format: a structured file that describes a score the way notation software sees it, not the way a speaker plays it. Because it describes the notation itself, a program that reads it can open the file as an editable score: you can move notes, transpose a part, re-engrave the layout, add markings. That editability is exactly why sheet music to MusicXML conversion exists as a task worth doing well — the file has to arrive as clean notation, or nothing downstream of it can be edited.",
       "items": [
         {
           "title": "What it carries",
-          "body": "A MusicXML file carries the pitches, the rhythm, rests, key and time signatures, dynamics, articulations and the page layout — measure by measure, part by part."
+          "body": "Concretely, the file records the score in two physical forms: a plain .musicxml text file, or a compressed .mx that bundles the same data — both open in the same programs. It also carries details a playback format never sees: rehearsal marks, fingerings, lyrics under the notes, repeat and volta structures."
         },
         {
           "title": "Who maintains it",
@@ -37,7 +37,7 @@
     {
       "id": "how-conversion-works",
       "title": "How a printed score becomes MusicXML in the browser",
-      "body": "Converting a score page to MusicXML is a recognition task, and it runs in your browser in three stages. Nothing is uploaded to a server: the image or PDF you drop in is read on your own device.",
+      "body": "Converting a score page to MusicXML is a recognition task, and it runs in your browser in three stages. Nothing is uploaded to a server: the image or PDF you drop in is read on your own device. That is the whole of sheet music to MusicXML conversion in one sentence — the page you photograph becomes the file your notation software edits.",
       "items": [
         {
           "title": "1. Optical music recognition reads the page",
@@ -76,6 +76,15 @@
       "id": "what-converts-well",
       "title": "What recognition reads well — and what it does not",
       "body": "Optical music recognition is only as good as the page it reads, so it helps to know the boundary before you convert.",
+      "table": {
+        "caption": "How the capture you give the converter shapes the result",
+        "columns": ["Capture", "What to expect", "Cheapest fix"],
+        "rows": [
+          ["Digital PDF score", "Ideal case — the notation was never a photograph at all", "Convert as is"],
+          ["Sharp, straight scan", "Reads well — unbroken staff lines, crisp symbols", "Convert as is"],
+          ["Skewed photo, faint print, shadows, low resolution", "Wrong notes that look plausible, not an error message", "Reshoot straighter, brighter and sharper"]
+        ]
+      },
       "items": [
         {
           "title": "Reads well: clean printed scores",
@@ -87,7 +96,7 @@
         },
         {
           "title": "Converts badly: poor scans",
-          "body": "A skewed photo, faint print, heavy shadows or a low-resolution scan produce wrong notes — not an error message, but notes that look plausible and are not. If a result sounds odd, suspect the input first: a straighter, brighter, sharper capture of the same page is the cheapest fix there is. Our [methodology page](/methodology/) records how the engine is tested and what its known failure cases look like."
+          "body": "A skewed photo, faint print, heavy shadows or a low-resolution scan produce wrong notes — not an error message, but notes that look plausible and are not. If a result sounds odd, suspect the input first:\n\n- Skewed: the staves run at an angle, so pitches get read a step off — reshoot with the page edge parallel to the frame.\n- Faint or shadowed: noteheads lose contrast against the page — reshoot under even, brighter light.\n- Low resolution: beams and accidentals blur together — move closer or scan at a higher setting.\n\nA straighter, brighter, sharper capture of the same page is the cheapest fix there is. Our [methodology page](/methodology/) records how the engine is tested and what its known failure cases look like."
         }
       ]
     },
@@ -106,7 +115,7 @@
         },
         {
           "title": "Correct before exporting",
-          "body": "Fix the wrong notes in the converter, then export. Importing an unchecked file into notation software and hunting errors there is slower than correcting them here, where the original page is still open beside you."
+          "body": "Fix the wrong notes in the converter, then export. If the score is headed into notation software, take the sheet music to MusicXML export rather than the MIDI — MIDI will not re-open there as editable notation. Importing an unchecked file into notation software and hunting errors there is slower than correcting them here, where the original page is still open beside you."
         }
       ]
     },
@@ -114,6 +123,14 @@
       "id": "musicxml-vs-midi",
       "title": "MusicXML or MIDI: which format fits your work",
       "body": "The two formats answer different questions about the same score, and picking the right one up front saves a conversion later.",
+      "table": {
+        "caption": "Choosing the export by where the file goes",
+        "columns": ["Destination", "Export", "Why it fits"],
+        "rows": [
+          ["DAW, virtual instrument, practice app", "MIDI", "Carries performance data: which notes sound, when, how hard, on which channel"],
+          ["MuseScore, Finale, Sibelius, Dorico", "MusicXML", "Keeps measures, parts, dynamics, articulations and layout as editable notation"]
+        ]
+      },
       "items": [
         {
           "title": "MIDI: which notes sound when",
@@ -132,9 +149,10 @@
     {
       "id": "start-converting",
       "title": "Convert a score now",
-      "body": "The converter lives on the homepage of this site — no upload, no sign-up.\n\n1. Drop in an image or PDF of the score.\n2. Recognition runs entirely in your browser.\n3. Play it back to check, then download the MIDI file — with MusicXML available as an export for scores headed into notation software.\n\nIf you want to see how the recognition is evaluated before you trust it with a score, the [methodology page](/methodology/) has the details.\n\nRelated: the same recognition pipeline drives [sheet music to MIDI conversion](/how-it-works/) — the guide explains how it works end to end."
+      "body": "The converter lives on the homepage of this site — no upload, no sign-up.\n\n1. Drop in an image or PDF of the score.\n2. Recognition runs entirely in your browser.\n3. Play it back to check, then download the MIDI file — with MusicXML available as an export for scores headed into notation software.\n\nIf sheet music to MusicXML conversion is specifically what you are here for, step 3's export is the part to watch.\n\nIf you want to see how the recognition is evaluated before you trust it with a score, the [methodology page](/methodology/) has the details.\n\nRelated: the same recognition pipeline drives [sheet music to MIDI conversion](/how-it-works/) — the guide explains how it works end to end."
     }
   ],
+  "dateModified": "2026-12-26",
   "faq": [
     {
       "question": "Can I convert a handwritten chart?",

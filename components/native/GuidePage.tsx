@@ -14,12 +14,25 @@ import type { NativeRouteProps } from "./registry";
 // Splits a section body on blank lines into short paragraphs; a block whose
 // lines begin "1. ", "2. "… renders as an ordered list, so a long body reads
 // as steps instead of a wall of text.
+type SectionTable = { caption?: string; columns: string[]; rows: string[][] };
+
 function SectionBody({ text }: { text: string }) {
   const blocks = text.split(/\n\s*\n/);
   return (
     <>
       {blocks.map((block, i) => {
         const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+        if (lines.length > 0 && lines.every((l) => /^-\s/.test(l))) {
+          return (
+            <ul key={i}>
+              {lines.map((line, j) => (
+                <li key={j}>
+                  <CopyText text={line.replace(/^-\s+/, "")} />
+                </li>
+              ))}
+            </ul>
+          );
+        }
         if (lines.length > 0 && lines.every((l) => /^\d+\.\s/.test(l))) {
           return (
             <ol key={i}>
@@ -76,14 +89,46 @@ export default function GuidePage({ content, config, route }: NativeRouteProps) 
             {section.body ? (
               <SectionBody text={section.body} />
             ) : null}
+            {section.table ? (
+              (() => {
+                const table = (section as unknown as { table?: SectionTable }).table;
+                return (
+                  <figure>
+                    <div className="ss-scroll">
+                      <table>
+                        {table?.caption ? <caption>{table.caption}</caption> : null}
+                        <thead>
+                          <tr>
+                            {(table?.columns ?? []).map((c) => (
+                              <th key={c} scope="col">{c}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {(table?.rows ?? []).map((row, r) => (
+                            <tr key={r}>
+                              {row.map((cell, cIdx) =>
+                                cIdx === 0 ? (
+                                  <th key={cIdx} scope="row">{cell}</th>
+                                ) : (
+                                  <td key={cIdx}>{cell}</td>
+                                ),
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </figure>
+                );
+              })()
+            ) : null}
             {section.items?.length ? (
               <div className="explain-grid">
                 {section.items.map((item) => (
                   <div key={item.title} className="explain-item">
                     <h3>{item.title}</h3>
-                    <p>
-                      <CopyText text={item.body} />
-                    </p>
+                    <SectionBody text={item.body} />
                   </div>
                 ))}
               </div>
