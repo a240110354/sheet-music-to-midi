@@ -132,7 +132,7 @@
     {
       "id": "start-converting",
       "title": "Convert a score now",
-      "body": "The converter lives on the homepage of this site: drop in an image or PDF, and recognition runs entirely in your browser — no upload, no sign-up. You get playback for checking and a MIDI file as the download, with MusicXML available as an export for scores headed into notation software. If you want to see how the recognition is evaluated before you trust it with a score, the [methodology page](/methodology/) has the details.\n\nRelated: the same recognition pipeline drives [sheet music to MIDI conversion](/how-it-works/) — the guide explains how it works end to end."
+      "body": "The converter lives on the homepage of this site — no upload, no sign-up.\n\n1. Drop in an image or PDF of the score.\n2. Recognition runs entirely in your browser.\n3. Play it back to check, then download the MIDI file — with MusicXML available as an export for scores headed into notation software.\n\nIf you want to see how the recognition is evaluated before you trust it with a score, the [methodology page](/methodology/) has the details.\n\nRelated: the same recognition pipeline drives [sheet music to MIDI conversion](/how-it-works/) — the guide explains how it works end to end."
     }
   ],
   "faq": [

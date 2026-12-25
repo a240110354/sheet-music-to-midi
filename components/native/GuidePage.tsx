@@ -11,6 +11,32 @@ import type { NativeRouteProps } from "./registry";
 // the methodology and pricing pages use — and hands the reader to the
 // converter and back to the methodology page through the copy's own links.
 // Content only: it adds no control and no new look.
+// Splits a section body on blank lines into short paragraphs; a block whose
+// lines begin "1. ", "2. "… renders as an ordered list, so a long body reads
+// as steps instead of a wall of text.
+function SectionBody({ text }: { text: string }) {
+  const blocks = text.split(/\n\s*\n/);
+  return (
+    <>
+      {blocks.map((block, i) => {
+        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+        if (lines.length > 0 && lines.every((l) => /^\d+\.\s/.test(l))) {
+          return (
+            <ol key={i}>
+              {lines.map((line, j) => (
+                <li key={j}>
+                  <CopyText text={line.replace(/^\d+\.\s+/, "")} />
+                </li>
+              ))}
+            </ol>
+          );
+        }
+        return <p key={i}><CopyText text={block} /></p>;
+      })}
+    </>
+  );
+}
+
 export default function GuidePage({ content, config, route }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const faqHeading = content.faqHeading ?? "Questions about MusicXML";
@@ -48,9 +74,7 @@ export default function GuidePage({ content, config, route }: NativeRouteProps) 
             ))}
             <h2>{section.title}</h2>
             {section.body ? (
-              <p>
-                <CopyText text={section.body} />
-              </p>
+              <SectionBody text={section.body} />
             ) : null}
             {section.items?.length ? (
               <div className="explain-grid">
