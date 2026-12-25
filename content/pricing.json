@@ -133,6 +133,8 @@
     "@type": "Product",
     "name": "Sheet Music to MIDI — Pro and Studio plans",
     "description": "Paid plans for the Sheet Music to MIDI converter: MusicXML export, batch conversion and higher page limits on top of the free browser-based tool.",
+    "image": "https://sheetmusictomidi.xyz/images/derived/share/brand/logo.82c313c5.1200x630.png",
+    "url": "https://sheetmusictomidi.xyz/pricing/",
     "brand": {
       "@type": "Brand",
       "name": "Sheet Music to MIDI"
@@ -143,28 +145,36 @@
         "name": "Pro",
         "price": "7.00",
         "priceCurrency": "USD",
-        "category": "monthly subscription"
+        "category": "monthly subscription",
+        "availability": "https://schema.org/InStock",
+        "url": "https://sheetmusictomidi.xyz/pricing/"
       },
       {
         "@type": "Offer",
         "name": "Pro (yearly)",
         "price": "69.00",
         "priceCurrency": "USD",
-        "category": "yearly subscription"
+        "category": "yearly subscription",
+        "availability": "https://schema.org/InStock",
+        "url": "https://sheetmusictomidi.xyz/pricing/"
       },
       {
         "@type": "Offer",
         "name": "Studio",
         "price": "19.00",
         "priceCurrency": "USD",
-        "category": "monthly subscription"
+        "category": "monthly subscription",
+        "availability": "https://schema.org/InStock",
+        "url": "https://sheetmusictomidi.xyz/pricing/"
       },
       {
         "@type": "Offer",
         "name": "Studio (yearly)",
         "price": "189.00",
         "priceCurrency": "USD",
-        "category": "yearly subscription"
+        "category": "yearly subscription",
+        "availability": "https://schema.org/InStock",
+        "url": "https://sheetmusictomidi.xyz/pricing/"
       }
     ]
   }
