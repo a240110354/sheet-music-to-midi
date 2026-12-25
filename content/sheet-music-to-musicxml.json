@@ -14,8 +14,16 @@
     {
       "id": "what-is-musicxml",
       "title": "What MusicXML is",
-      "body": "MusicXML is a notation interchange format: a structured file that describes a score the way notation software sees it, not the way a speaker plays it. A MusicXML file carries the pitches, the rhythm, rests, key and time signatures, dynamics, articulations and the page layout — measure by measure, part by part. Because it describes the notation itself, a program that reads it can open the file as an editable score: you can move notes, transpose a part, re-engrave the layout, add markings. The format is maintained as an open standard, documented in full at [MusicXML's official site](https://www.musicxml.com/), and it has been the interchange language of the notation world since MakeMusic opened it up in 2004.",
+      "body": "MusicXML is a notation interchange format: a structured file that describes a score the way notation software sees it, not the way a speaker plays it. Because it describes the notation itself, a program that reads it can open the file as an editable score: you can move notes, transpose a part, re-engrave the layout, add markings.",
       "items": [
+        {
+          "title": "What it carries",
+          "body": "A MusicXML file carries the pitches, the rhythm, rests, key and time signatures, dynamics, articulations and the page layout — measure by measure, part by part."
+        },
+        {
+          "title": "Who maintains it",
+          "body": "The format is maintained as an open standard, documented in full at [MusicXML's official site](https://www.musicxml.com/), and it has been the interchange language of the notation world since MakeMusic opened it up in 2004."
+        },
         {
           "title": "Why musicians use it",
           "body": "The alternative to MusicXML is re-entering the notes by hand — hours of clicking in pitches for a score that already exists on paper. A MusicXML file lets the notation program do the re-entry: the score arrives already built, and your work starts at editing instead of data entry. It is the standard route for moving a score between [MuseScore](https://musescore.org), Finale, Sibelius, Dorico and other notation programs — each one ships a MusicXML import, which is exactly why converting a paper score to MusicXML is worth understanding."
