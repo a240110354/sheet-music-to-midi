@@ -38,6 +38,15 @@
       "id": "how-conversion-works",
       "title": "How a printed score becomes MusicXML in the browser",
       "body": "Converting a score page to MusicXML is a recognition task, and it runs in your browser in three stages. Nothing is uploaded to a server: the image or PDF you drop in is read on your own device. That is the whole of sheet music to MusicXML conversion in one sentence — the page you photograph becomes the file your notation software edits.",
+      "table": {
+        "caption": "The three stages every page passes through",
+        "columns": ["Stage", "What the engine does", "Where errors can enter"],
+        "rows": [
+          ["1. Recognition", "Finds staves, clefs, signatures, noteheads, beams, ties, rests and barlines in the page image", "A faint staff line or smudged symbol is misread"],
+          ["2. Reconstruction", "Assembles the symbols into musical meaning: pitch, beats, measures, voices", "Interpretation calls — a dot, a tie, a beam grouping"],
+          ["3. MusicXML export", "Writes the score out in the structured form notation software reads", "Rare — errors to fix come from stages 1 and 2"]
+        ]
+      },
       "items": [
         {
           "title": "1. Optical music recognition reads the page",
@@ -128,7 +137,7 @@
         "columns": ["Destination", "Export", "Why it fits"],
         "rows": [
           ["DAW, virtual instrument, practice app", "MIDI", "Carries performance data: which notes sound, when, how hard, on which channel"],
-          ["MuseScore, Finale, Sibelius, Dorico", "MusicXML", "Keeps measures, parts, dynamics, articulations and layout as editable notation"]
+          ["MuseScore, Finale, Sibelius, Dorico", "MusicXML", "Keeps the score editable in the notation program — open it and the score is as written"]
         ]
       },
       "items": [

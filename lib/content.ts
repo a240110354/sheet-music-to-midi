@@ -163,13 +163,30 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
-  if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-    .map((sentence) => sentence.trim())
+  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page");
+  if (!normalized.trim()) return "";
+  // Keep the authored structure: a blank line separates paragraphs, a line
+  // break separates list items (GuidePage renders "- " lines as <ul> and
+  // "1. " lines as <ol>). Sentence cleanup runs per line so the structure
+  // survives; plain single-paragraph prose is joined exactly as before.
+  return normalized
+    .split(/\n\s*\n/)
+    .map((block) =>
+      block
+        .split("\n")
+        .map((line) =>
+          (line.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+            .map((sentence) => sentence.trim())
+            .filter(Boolean)
+            .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+            .join(" ")
+            .trim(),
+        )
+        .filter(Boolean)
+        .join("\n"),
+    )
     .filter(Boolean)
-    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-    .join(" ")
+    .join("\n\n")
     .trim();
 }
 
