@@ -279,6 +279,17 @@
       "navLabel": "MusicXML guide",
       "lastModified": "2026-12-24",
       "canonical": "/sheet-music-to-musicxml/"
+    },
+    {
+      "path": "/how-it-works/",
+      "contentKey": "how-it-works",
+      "role": "guide",
+      "title": "How Sheet Music to MIDI Conversion Works",
+      "description": "A step-by-step guide to how sheet music becomes MIDI: scanning, optical music recognition, note cleanup and export — explained through this site's own converter.",
+      "index": true,
+      "navLabel": "How It Works",
+      "lastModified": "2026-12-25",
+      "canonical": "/how-it-works/"
     }
   ],
   "nav": [
@@ -293,6 +304,10 @@
     {
       "label": "Guides",
       "href": "/sheet-music-to-musicxml/"
+    },
+    {
+      "label": "How It Works",
+      "href": "/how-it-works/"
     }
   ],
   "navGroups": [],

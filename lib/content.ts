@@ -76,6 +76,9 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** Optional heading for the FAQ block, when the page's subject differs. */
+  faqHeading?: string;
+  faqAriaLabel?: string;
   /** The page's own last-updated date, rendered as a visible line (contact). */
   dateModified?: string;
   schema?: Record<string, unknown>;

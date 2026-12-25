@@ -2,6 +2,7 @@ import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import type { PageSection } from "../../lib/content";
 
 import { Faq } from "../Layout";
+import { normalizeRoutePath } from "../../lib/site-config";
 
 import { CopyText } from "./CopyText";
 import type { NativeRouteProps } from "./registry";
@@ -11,7 +12,7 @@ import type { NativeRouteProps } from "./registry";
 // converter. Paid checkouts stay off the page while the owner's free-first
 // launch keeps sales paused (publicSalesAllowed is false): the page shows
 // what each plan costs and includes, and its one action starts free.
-export default function PricingPage({ content, config }: NativeRouteProps) {
+export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const freeCta = (content.ctas ?? []).find((cta) => cta.action !== "checkout");
   return (
@@ -54,6 +55,13 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           }
           return null;
         })}
+        {normalizeRoutePath(route.path) === "/pricing/" ? (
+          <p className="ss-hint">
+            Not sure what the converter actually does before you pick a plan?{" "}
+            <a href="/how-it-works/">How sheet music to MIDI conversion works</a> walks through
+            the whole pipeline, step by step.
+          </p>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

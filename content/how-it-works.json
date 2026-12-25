@@ -1,0 +1,120 @@
+{
+  "title": "How Sheet Music to MIDI Conversion Works",
+  "description": "A step-by-step guide to how sheet music becomes MIDI: scanning, optical music recognition, note cleanup and export — explained through this site's own converter.",
+  "h1": "How Sheet Music to MIDI Conversion Works",
+  "heroText": "A sheet music to MIDI conversion takes a photo or PDF of a printed score, reads the notation on your own device with optical music recognition, plays the result back so you can compare it against the paper, and hands you a MIDI file to download — all in the browser, with no account and no upload. This page walks through those four steps exactly as the converter performs them, shows a worked example from input to checked output, and explains what makes some pages convert cleanly while others need a second photo.",
+  "ctas": [
+    {
+      "label": "Convert a score now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the methodology",
+      "href": "/methodology/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "four-steps",
+      "title": "The four steps, in order",
+      "body": "The whole conversion happens on one page — the [homepage converter](/) — and it runs in the same order every time. Here is what happens at each step and what it means for the score in your hands.",
+      "items": [
+        {
+          "title": "1. Add a photo or PDF of the score",
+          "body": "You start by dropping a photo, scan or PDF of printed sheet music into the converter on the homepage. The file never leaves your browser: recognition runs on your own device, so there is no upload step, no account to create and no copy of your score sitting on a server. A straight, well-lit capture where the staff lines run horizontally and the noteheads are dark against a light page gives the recognition the best possible start."
+        },
+        {
+          "title": "2. Optical music recognition reads the page",
+          "body": "The engine scans the page image for the vocabulary of printed notation: staves, clefs, key and time signatures, noteheads, stems, beams, flags, dots, ties, accidentals, rests and barlines. It then assembles those symbols into musical meaning — which pitch each notehead sits at, how beams group notes into beats, where each measure begins and ends, how voices divide on a staff. This is the stage where a faint beam or a skewed staff can be misread, which is why the quality of your input matters so much."
+        },
+        {
+          "title": "3. Playback and note cleanup",
+          "body": "Once the score is reconstructed, the converter plays it back immediately. This is not a nicety — it is the fastest check you have. Wrong pitches, dropped rests and broken rhythms announce themselves to the ear in seconds, while hunting them by eye across a page takes minutes. Where playback raises a doubt, compare that measure against the paper and correct the note before you export. Our [methodology page](/methodology/) documents how the engine is tested and what its known failure cases look like, which helps you know where to listen hardest."
+        },
+        {
+          "title": "4. Download the MIDI file",
+          "body": "When the playback matches the paper, you download the MIDI file. MIDI carries performance data — which notes sound, when, how hard, on which channel — so it is the format a DAW, a virtual instrument or a practice app consumes. If your destination is notation software instead, the same recognition drives the [MusicXML export](/sheet-music-to-musicxml/), which keeps measures, dynamics and voicing intact on arrival."
+        }
+      ]
+    },
+    {
+      "id": "what-omr-does",
+      "title": "What optical music recognition actually does",
+      "body": "Optical music recognition (OMR) is a cousin of the text recognition that reads a scanned document, but with a far stricter vocabulary. In text, a letter can drift a few pixels without changing meaning; in music, a notehead one step higher is a different pitch, so position itself is information. The engine works through the page in stages: it finds the staves and removes the staff lines so the symbols stand clear, classifies each symbol it finds, then interprets the classified symbols as music — resolving whether a dot is a staccato mark or a duration dot, whether a curved line is a tie or a slur, how beamed groups subdivide the beat. Because interpretation is involved, the engine can be wrong in ways that look plausible. That is the nature of recognition on real-world scans, and it is why the playback-and-check step exists as a built-in part of the workflow rather than an afterthought."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: one page, photo to checked MIDI",
+      "body": "Say you have a two-page printed piano arrangement with no digital version. Here is the path the first page takes through the converter.",
+      "items": [
+        {
+          "title": "Input",
+          "body": "You photograph the page flat on a table under even light, so the staves run straight and there are no shadows across the notation. You drop the photo into the converter. Nothing uploads; recognition begins in your browser."
+        },
+        {
+          "title": "First playback",
+          "body": "The reconstruction comes back and plays. The melody and the left-hand chords came through, but one chord in the third measure sounds with a wrong bottom note — the ear catches it immediately. This is a normal result on a photographed page and exactly what the playback step is for."
+        },
+        {
+          "title": "Cleanup",
+          "body": "You look at the third measure on the paper, confirm the printed chord, correct the note in the converter and re-play the passage. It matches now."
+        },
+        {
+          "title": "Output",
+          "body": "You download the MIDI and drop it into your DAW, where the arrangement plays on your own instruments. The whole loop — photo, playback, one correction, download — takes a few minutes instead of the hours re-entering the page by hand would take."
+        }
+      ]
+    },
+    {
+      "id": "what-affects-accuracy",
+      "title": "What affects conversion accuracy",
+      "body": "Recognition is only as good as the page it reads, so it helps to know the boundary before you convert.",
+      "items": [
+        {
+          "title": "Print quality of the scan",
+          "body": "Engraved, printed music converts best: published scores, cleanly printed PDFs, sharp scans with unbroken staff lines and crisp symbols. Digital PDF scores — where the notation was never a photograph at all — are the ideal case. A skewed photo, faint print, heavy shadows or a low-resolution scan produce wrong notes rather than an error message: notes that look plausible and are not. If a result sounds odd, suspect the input first; a straighter, brighter, sharper capture of the same page is the cheapest fix there is."
+        },
+        {
+          "title": "Single vs multi-staff layouts",
+          "body": "A single-staff line converts more reliably than a dense multi-staff layout. Grand-staff piano music, choral scores and ensemble parts give the engine more staves, more voices and more simultaneous symbols to interpret per page, so passages with heavy cross-staff writing deserve a closer listen during playback before you export."
+        },
+        {
+          "title": "Handwriting is not supported",
+          "body": "Handwritten charts are not supported yet. Hand-drawn noteheads, beams and accidentals vary too much from the printed shapes the recognition was built on, so results would be unreliable rather than merely imperfect. Printed and engraved music is what the converter is built for."
+        }
+      ]
+    },
+    {
+      "id": "playback-as-check",
+      "title": "Playback: comparing the result with the paper",
+      "body": "The playback step is where a conversion becomes trustworthy. Play the recognized score end to end once, with the paper open beside you. Where something sounds wrong, find that measure on the page and check it — errors cluster in passages that were photographed at an angle or printed lightly. Correct in the converter while the original is still in front of you; hunting errors in a DAW or notation program afterwards is slower, because the reference score is no longer next to the notes. When the playback matches the paper, the MIDI file you download is a file you have already verified by ear. That is the whole point of putting playback before download in the workflow: you never leave the page with a result you have not heard."
+    },
+    {
+      "id": "midi-vs-musicxml",
+      "title": "MIDI or MusicXML: choosing the export that fits",
+      "body": "The converter's primary output is MIDI, and that is the right file when your destination plays sound: a DAW, a virtual instrument, a practice or backing-track app. MIDI answers the question \"which notes sound when,\" so it arrives as playable performance data. If your destination is MuseScore, Finale, Sibelius or Dorico and you want the score as editable notation — measures, dynamics, voicing intact — that is the MusicXML export, and [our MusicXML page](/sheet-music-to-musicxml/) explains that format and how to check a MusicXML result before opening it in notation software. Both exports come from the same recognition pass, so if your playback check passed for the MIDI, the same corrected result is what the MusicXML export carries. For what each plan includes beyond the free conversion, the details live on the [pricing page](/pricing/) rather than here."
+    }
+  ],
+  "faqHeading": "Questions about converting",
+  "faqAriaLabel": "Questions about converting sheet music to MIDI",
+  "dateModified": "2026-12-25",
+  "faq": [
+    {
+      "question": "Do I need to install anything or create an account?",
+      "answer": "No. The converter runs entirely in your browser, so there is nothing to install, no account to create and no upload — your score is read on your own device. Open the homepage and start converting."
+    },
+    {
+      "question": "How long does a conversion take?",
+      "answer": "It depends on the page and your device, since recognition runs on your own hardware rather than a server. Most single pages are ready to play back within a short, friendly wait, and the converter shows progress while it works."
+    },
+    {
+      "question": "Can I convert the same page to both MIDI and MusicXML?",
+      "answer": "Yes. Both exports come from the same recognition pass, so one conversion serves both destinations: MIDI for a DAW or virtual instrument, MusicXML for notation software."
+    },
+    {
+      "question": "What should I do if a note comes through wrong?",
+      "answer": "Trust the playback: listen end to end, find the measure where something sounds off, check it against the paper, and correct the note in the converter before downloading. If many notes are wrong at once, the input is usually at fault — a straighter, sharper photo or a cleaner scan of the same page is the fix."
+    }
+  ]
+}

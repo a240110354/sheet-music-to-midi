@@ -1,5 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 
+import { normalizeRoutePath } from "@/lib/site-config";
+
 import { CopyText } from "./CopyText";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -9,8 +11,10 @@ import type { NativeRouteProps } from "./registry";
 // the methodology and pricing pages use — and hands the reader to the
 // converter and back to the methodology page through the copy's own links.
 // Content only: it adds no control and no new look.
-export default function GuidePage({ content, config }: NativeRouteProps) {
+export default function GuidePage({ content, config, route }: NativeRouteProps) {
   const sections = content.sections ?? [];
+  const faqHeading = content.faqHeading ?? "Questions about MusicXML";
+  const faqAriaLabel = content.faqAriaLabel ?? "Questions about MusicXML";
   return (
     <>
       <SiteHeader config={config} />
@@ -62,9 +66,16 @@ export default function GuidePage({ content, config }: NativeRouteProps) {
             ) : null}
           </section>
         ))}
+        {normalizeRoutePath(route.path) === "/sheet-music-to-musicxml/" ? (
+          <p className="ss-hint">
+            Reading about MIDI playback instead? The{" "}
+            <a href="/how-it-works/">how sheet music to MIDI conversion works</a> guide explains
+            what the recognition does, step by step.
+          </p>
+        ) : null}
         {content.faq?.length ? (
-          <section id="faq" className="page-section" aria-label="Questions about MusicXML">
-            <h2>Questions about MusicXML</h2>
+          <section id="faq" className="page-section" aria-label={faqAriaLabel}>
+            <h2>{faqHeading}</h2>
             <div className="faq-list">
               {content.faq.map((item) => (
                 <div key={item.question}>
