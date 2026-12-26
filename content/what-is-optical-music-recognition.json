@@ -1,0 +1,124 @@
+{
+  "title": "What Is Optical Music Recognition (OMR)?",
+  "description": "Optical music recognition explained in plain language: how OMR reads sheet music and turns it into editable MIDI, where it struggles, and how to get better conversions.",
+  "h1": "What Is Optical Music Recognition?",
+  "heroText": "Optical music recognition (OMR) is the software that reads a picture of sheet music and reconstructs the notes, rhythms and layout underneath it — the technology this site uses to turn a scanned or PDF score into MIDI you can play and edit. This page explains how it works, where it struggles, and how to get a better conversion. When you're ready to try, the converter on the homepage takes one page of sheet music, free, with no sign-up, and runs entirely in your browser.",
+  "ctas": [
+    {
+      "label": "Try it on a page of sheet music",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "omr-vs-ocr",
+      "title": "Optical music recognition, in plain language",
+      "body": "Optical music recognition is software that looks at an image of printed sheet music — a scan, a photograph or a page of a PDF — and reconstructs the music written on it: which pitches the noteheads sit at, how long each note lasts, where the measures begin and end. The output is editable music data, not a picture. That editability is the point: a score that exists only on paper can't be played back, transposed or imported anywhere until something reads it, and OMR is that something.",
+      "items": [
+        {
+          "title": "How OMR differs from ordinary OCR",
+          "body": "You may know OCR — the text recognition that turns a scanned document into selectable text. OMR is its musical cousin, but it is a much harder problem. Text recognition deals with a small alphabet arranged in predictable lines. Music notation is position-sensitive in a way no alphabet is: a notehead sitting one step higher on the staff means a different pitch, a dot after a notehead changes its length, and a curved line means a tie or a slur depending on context. OMR has to read shape, position and musical grammar at once, which is why a blurry letter usually still gets read correctly while a blurry beam may not."
+        },
+        {
+          "title": "Why the distinction matters to you",
+          "body": "The practical consequence is that OMR quality depends heavily on the page you give it. Text OCR forgives a crooked phone photo; OMR is more sensitive to skewed staves, faint print and smudged symbols, because each of those distorts the positions the software depends on. That sensitivity is what the rest of this page helps you work around — and the fixes are simple."
+        }
+      ]
+    },
+    {
+      "id": "the-pipeline",
+      "title": "How an OMR pipeline reads a page",
+      "body": "Every OMR tool, including the one on this site's homepage, runs the same broad pipeline from page image to editable data. Knowing the stages helps you understand both what can go wrong and where a fix belongs.",
+      "items": [
+        {
+          "title": "1. Scan or upload the score",
+          "body": "It starts with the page in image form: a scan, a photo of printed music, or a PDF. This is the stage you control most, and the single biggest lever on recognition quality. A clean, straight, high-contrast capture of printed music gives the rest of the pipeline the best possible input."
+        },
+        {
+          "title": "2. Detect the staff and the symbols",
+          "body": "The engine then locates the staff lines and picks out every symbol on them: clefs, key and time signatures, noteheads, stems, beams, dots, rests, ties, barlines. A faint staff line or a symbol bleeding into its neighbour gets missed or misshapen here — which is why contrast and sharpness matter before any musical thinking happens."
+        },
+        {
+          "title": "3. Recognise pitches and rhythm",
+          "body": "Next the symbols are turned into musical meaning: the vertical position of each notehead becomes a pitch, beams and flags become durations, dots and ties modify them, and measures are assembled into a coherent rhythm. This interpretation stage is where wrong-but-plausible notes enter, and where playback checking — hearing the result against the paper — earns its keep."
+        },
+        {
+          "title": "4. Output editable music data",
+          "body": "Finally the reconstructed score is written out in a format software can use. On this site the primary output is MIDI, which you can audition immediately and download into a DAW. If your destination is notation software rather than a DAW, MusicXML is the export that keeps measures, voicing and markings intact — that route is covered on the sheet music to MusicXML page."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: one page, input to checked output",
+      "body": "Suppose you have a printed piano arrangement, two pages, and no digital version. Here is what converting the first page looks like in practice.",
+      "items": [
+        {
+          "title": "Input: a straight, bright capture",
+          "body": "You lay the page flat and photograph it so the staff lines run level, the noteheads are dark against a white background and no shadow crosses the staves. You drop that image into the converter on the homepage. Recognition runs in your browser — the file never leaves your device."
+        },
+        {
+          "title": "Playback: check with your ears first",
+          "body": "The result plays back immediately. You hear the melody and left-hand accompaniment came through, but one note in the third measure sounds a step too high — a classic misread of a notehead position on a slightly skewed photo. Listening catches in seconds what your eye would hunt for across the page."
+        },
+        {
+          "title": "Fix and export",
+          "body": "If the skew seems to be the cause, you reshoot the page straighter and convert again rather than chasing the error downstream — often that produces a cleaner result than correcting many small slips. If the rest reads perfectly, you take the MIDI into your DAW and fix the one note there. Then you repeat for page two."
+        }
+      ]
+    },
+    {
+      "id": "common-errors",
+      "title": "Where OMR goes wrong — and how to help it",
+      "body": "Recognition errors are not random: they cluster around specific features and specific kinds of input. Knowing the usual suspects tells you what to double-check on playback and what to fix before converting again.",
+      "items": [
+        {
+          "title": "Ties and slurs are the usual suspects",
+          "body": "Curved lines are the hardest symbols for OMR. A tie joins two noteheads of the same pitch into one held note; a slur groups different pitches into one phrase. To a recognition engine they look nearly identical, and distinguishing them requires musical interpretation. Expect to review ties and slurs first when checking a conversion."
+        },
+        {
+          "title": "Low-contrast and skewed scans",
+          "body": "Faint print, grey backgrounds, shadows across the page and tilted staff lines all distort what the detection stage sees. The cheapest fixes are the most effective: rescan or reshoot with the page flat and evenly lit, straighten the image so staves run level, and boost contrast until noteheads are crisp and dark. Clean, straight, high-contrast scans of printed music convert best."
+        },
+        {
+          "title": "Handwriting is not supported",
+          "body": "Handwritten charts are not supported yet. Hand-drawn noteheads, beams and accidentals vary too much from the printed shapes the recognition was built on, so results would be unreliable rather than merely imperfect — and an unreliable conversion can be worse than none. Printed and engraved music is what the tool is built for."
+        },
+        {
+          "title": "A wrong note looks plausible",
+          "body": "The errors OMR makes are rarely obvious garbage; they are wrong notes and wrong durations that look reasonable on paper. That is why the conversion ends at playback, not at download: give the result a listen against the original page before you take it into your software, and check the measures where you saw the trickiest notation."
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "From understanding to converting",
+      "body": "You now know what OMR does, the four stages it passes through, and where its weaknesses live. The next step is thirty seconds long: go to the converter on the homepage, upload one page of sheet music, and hear the converted result immediately. It is free, there is no sign-up, and everything runs in your browser — your file is never uploaded to a server.",
+      "items": [
+        {
+          "title": "Want the site's own pipeline in detail?",
+          "body": "For a closer look at how this site's converter works and what its accuracy depends on, see the [how it works guide](/how-it-works/) — it walks through the same recognition steps applied to your score."
+        },
+        {
+          "title": "Heading into notation software instead?",
+          "body": "If your destination is MuseScore, Finale or another notation program rather than a DAW, the sheet music to MusicXML page explains that export route and how to check the file before opening it."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does OMR work on PDF scores?",
+      "answer": "Yes. A PDF page of sheet music is converted just like an image — and a digital PDF score, where the notation was never a photograph at all, is the ideal input for recognition."
+    },
+    {
+      "question": "Is there a cost or account needed to try it?",
+      "answer": "No. The homepage converter is free, requires no sign-up, and runs in your browser, so you can convert one page and hear the result right away."
+    },
+    {
+      "question": "Can I convert a handwritten chart?",
+      "answer": "Not yet — handwritten charts are not supported. The recognition is built for printed and engraved music, which is also what it reads best."
+    }
+  ]
+}

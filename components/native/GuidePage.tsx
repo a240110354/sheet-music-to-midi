@@ -135,11 +135,24 @@ export default function GuidePage({ content, config, route }: NativeRouteProps) 
             ) : null}
           </section>
         ))}
-        {normalizeRoutePath(route.path) === "/sheet-music-to-musicxml/" ? (
+        {normalizeRoutePath(route.path) === "/sheet-music-to-musicxml" ? (
           <p className="ss-hint">
             Reading about MIDI playback instead? The{" "}
             <a href="/how-it-works/">how sheet music to MIDI conversion works</a> guide explains
             what the recognition does, step by step.
+          </p>
+        ) : null}
+        {normalizeRoutePath(route.path) === "/how-it-works" ? (
+          <p className="ss-hint">
+            Want the technology behind those steps? The{" "}
+            <a href="/what-is-optical-music-recognition/">what is optical music recognition</a>{" "}
+            guide explains how OMR reads a score and where it struggles.
+          </p>
+        ) : null}
+        {normalizeRoutePath(route.path) === "/what-is-optical-music-recognition" ? (
+          <p className="ss-hint">
+            For the same stages walked through on this site's converter, read the{" "}
+            <a href="/how-it-works/">how sheet music to MIDI conversion works</a> guide.
           </p>
         ) : null}
         {content.faq?.length ? (

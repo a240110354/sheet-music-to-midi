@@ -33,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/methodology/": MethodologyPage,
   "/how-it-works/": GuidePage,
   "/sheet-music-to-musicxml/": GuidePage,
+  "/what-is-optical-music-recognition/": GuidePage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,

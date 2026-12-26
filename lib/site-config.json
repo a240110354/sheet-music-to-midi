@@ -290,6 +290,17 @@
       "navLabel": "How It Works",
       "lastModified": "2026-12-25",
       "canonical": "/how-it-works/"
+    },
+    {
+      "path": "/what-is-optical-music-recognition/",
+      "contentKey": "what-is-optical-music-recognition",
+      "role": "guide",
+      "title": "What Is Optical Music Recognition (OMR)?",
+      "description": "Optical music recognition explained in plain language: how OMR reads sheet music and turns it into editable MIDI, where it struggles, and how to get better conversions.",
+      "index": true,
+      "navLabel": "OMR explained",
+      "lastModified": "2026-12-26",
+      "canonical": "/what-is-optical-music-recognition/"
     }
   ],
   "nav": [
@@ -308,6 +319,10 @@
     {
       "label": "How It Works",
       "href": "/how-it-works/"
+    },
+    {
+      "label": "OMR explained",
+      "href": "/what-is-optical-music-recognition/"
     }
   ],
   "navGroups": [],
