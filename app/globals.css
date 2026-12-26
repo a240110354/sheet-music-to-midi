@@ -720,8 +720,24 @@ input[type="number"] { border: 1.5px solid var(--text-quiet); background: var(--
 .page-section > :first-child,
 .doc-section > :first-child { margin-top: 0; }
 .ss-scroll > table tbody th[scope="row"] { white-space: nowrap; }
+/* A long table keeps its columns readable: on a narrow screen it scrolls, not squeezes. */
+.page-section .ss-scroll > table { min-inline-size: max(100%, 34rem); }
+@media (max-width: 860px) {
+  .page-section .ss-scroll > table tbody th[scope="row"] { white-space: normal; }
+}
 .page-section h2 { margin: 0 0 12px; font-size: 1.5rem; text-wrap: balance; }
 .page-section > p { max-width: 68ch; text-wrap: pretty; }
+/* Reading rhythm: paragraphs and list items read as separate points, not one block. */
+.page-section p + p { margin-top: 0.6em; }
+.page-section ul,
+.page-section ol { margin-block: 0.6em; padding-inline-start: 1.4rem; }
+.page-section ul { list-style: disc; }
+.page-section ol { list-style: decimal; }
+.page-section li + li { margin-top: 0.4em; }
+.page-section li { text-wrap: pretty; }
+/* A body-only section composes with its aside on the kit's own split layout. */
+.page-section .ss-body { margin-top: 4px; }
+.page-section .ss-body[data-aside] { gap: 32px; }
 
 @media (max-width: 860px) {
   .contact-grid { grid-template-columns: 1fr; gap: 32px; }

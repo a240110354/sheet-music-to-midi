@@ -143,7 +143,7 @@
       "items": [
         {
           "title": "MIDI: which notes sound when",
-          "body": "A MIDI file carries performance data — which notes sound, when, how hard, on which channel. It is the format a DAW, a virtual instrument or a practice app consumes, and the one to choose when your goal is playback, arranging over the recording, or producing audio. What it does not carry is the notation itself: no key signatures as written, no dynamics as engraved, no layout."
+          "body": "A MIDI file carries performance data — which notes sound, when, how hard, on which channel. It is the format a DAW, a virtual instrument or a practice app consumes.\n\nChoose MIDI when your goal is:\n- Playback of the score as sound.\n- Arranging over the recording.\n- Producing audio from the page.\n\nWhat it does not carry is the notation itself: no key signatures as written, no dynamics as engraved, no layout."
         },
         {
           "title": "MusicXML: the notation itself",

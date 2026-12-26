@@ -86,6 +86,8 @@ export default function GuidePage({ content, config, route }: NativeRouteProps) 
               <span key={alias} id={alias} aria-hidden="true" />
             ))}
             <h2>{section.title}</h2>
+            <div className="ss-body" data-aside={(section as unknown as { aside?: string }).aside ? "" : undefined}>
+              <div className="ss-flow">
             {section.body ? (
               <SectionBody text={section.body} />
             ) : null}
@@ -133,6 +135,13 @@ export default function GuidePage({ content, config, route }: NativeRouteProps) 
                 ))}
               </div>
             ) : null}
+              </div>
+              {(section as unknown as { aside?: string }).aside ? (
+                <aside className="ss-flow">
+                  <SectionBody text={(section as unknown as { aside: string }).aside} />
+                </aside>
+              ) : null}
+            </div>
           </section>
         ))}
         {normalizeRoutePath(route.path) === "/sheet-music-to-musicxml" ? (
