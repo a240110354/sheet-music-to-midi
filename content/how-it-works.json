@@ -47,7 +47,7 @@
     {
       "id": "worked-example",
       "title": "A worked example: one page, photo to checked MIDI",
-      "body": "Say you have a two-page printed piano arrangement with no digital version. Here is the path the first page takes through the converter — a concrete case of how sheet music to MIDI conversion works on a real page rather than an ideal one.",
+      "body": "Say you have a two-page printed piano arrangement. Before photographing a longer piece, check the [page limit per score](/pricing/). Start with the page that has the densest chords so you can judge how much correction the arrangement will need. Here’s how to check that page.",
       "items": [
         {
           "title": "Input",
