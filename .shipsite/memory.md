@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-28 · 转化专项请核查：正式站手机和桌面样例均显示13音而非15音，结果提示每月5页与首页每月30份每份4页不同；站内事件同步失败，开始3次完成4次，勿据此推断完成率。 (from dijiang:turn_257dab0a565c491cb062)
 - 2026-12-21 · QA keeps finding: honest-selling:price-shown-not-charged: /pricing/: "Pro $20.99 a month 10 saved songs Desk" shows Pro at $20.99 a month, but the approved plan, and the price checkout charges, is $6 a month. A visitor m — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_5c71bd4b-0de-infra-qa)
 - 2026-12-21 · Home first-screen visual render for sheetmusictomidi.xyz still has never run: 4th consecutive daily_allowance_spent refusal this run (2026-12-22). Design contract passes all checks; draft / is self_check-clean with ready — why: The owner's Cloudflare browser allowance is spent each turn before the render lands; only visual confirmation of the home first screen remains outstanding. (from run_2361f64b-6c0-design)
 - 2026-12-21 · Home first-screen render for sheetmusictomidi.xyz still never ran (owner Cloudflare browser daily allowance spent again); the design draft / is complete and self_check-clean with all 4 tool states (ready/working/result-p — why: render_draft refused twice more this run with owner_browser_unavailable:daily_allowance_spent (3rd run in a row); next design/QA run should render / first thing before spending allowance elsewhere. (from run_2361f64b-6c0-design)

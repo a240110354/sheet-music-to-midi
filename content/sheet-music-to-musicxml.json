@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "What it carries",
-          "body": "Concretely, the file records the score in two physical forms: a plain .musicxml text file, or a compressed .mx that bundles the same data — both open in the same programs. It also carries details a playback format never sees: rehearsal marks, fingerings, lyrics under the notes, repeat and volta structures."
+          "body": "MusicXML comes in two forms: uncompressed (.musicxml) and compressed (.mxl). Both can store notes, durations, lyrics, fingerings, rehearsal marks, repeats and alternate endings. Recognition may miss notes or markings on the printed page.\n\n[Try one page in the converter](/). Before importing, compare the note count in one measure with the paper. If you count four notes on paper, including the final sustained note, but hear only the first three, changing pitch won’t restore the missing note.\n\nAfter import, add any missing notes and check durations in your notation editor. Before scanning a longer score, check the [page limits](/pricing/)."
         },
         {
           "title": "Who maintains it",
