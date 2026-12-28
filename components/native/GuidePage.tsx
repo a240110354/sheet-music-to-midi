@@ -144,13 +144,6 @@ export default function GuidePage({ content, config, route }: NativeRouteProps) 
             </div>
           </section>
         ))}
-        {normalizeRoutePath(route.path) === "/sheet-music-to-musicxml" ? (
-          <p className="ss-hint">
-            Reading about MIDI playback instead? The{" "}
-            <a href="/how-it-works/">how sheet music to MIDI conversion works</a> guide explains
-            what the recognition does, step by step.
-          </p>
-        ) : null}
         {normalizeRoutePath(route.path) === "/how-it-works" ? (
           <p className="ss-hint">
             Want the technology behind those steps? The{" "}
