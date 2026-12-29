@@ -70,6 +70,19 @@
       ]
     },
     {
+      "id": "piano-sheet-to-midi",
+      "title": "Piano sheet to MIDI: check both staves",
+      "body": "[Try a clear piano page](/) and follow one printed measure as it plays. Suppose the right hand plays a chord on each beat while the left holds one bass note. Listening to either staff alone hides how the chord changes line up with the sustained bass.",
+      "table": {
+        "caption": "What to listen for on beat two",
+        "columns": ["Printed measure", "MIDI playback"],
+        "rows": [
+          ["Treble: vertically aligned notes, no roll mark", "The chord should sound all at once. Staggered notes suggest a timing error."],
+          ["Bass: one note held through beat two", "The bass should continue under the new chord. A second attack suggests an extra MIDI note."]
+        ]
+      }
+    },
+    {
       "id": "common-errors",
       "title": "Where OMR goes wrong — and how to help it",
       "body": "Recognition errors are not random: they cluster around specific features and specific kinds of input. Knowing the usual suspects tells you what to double-check on playback and what to fix before converting again.",
