@@ -700,10 +700,13 @@ function classifyStaff(
     const cy = (b.y0 + b.y1) / 2;
     const nearLine2 = Math.abs(cy - (staff.lines[1] + ls * 0.3)) < ls * 0.35;
     const nearLine3 = Math.abs(cy - (staff.lines[2] - ls * 0.3)) < ls * 0.35;
-    if (bw >= ls * 0.6 && bw <= ls * 1.6 && bh >= ls * 0.38 && bh <= ls * 0.72 && fill >= 0.8 && (nearLine2 || nearLine3)) {
+    const quarterRest = bw >= ls * 0.91 && bw <= ls * 1.34 &&
+      bh >= ls * 2.65 && bh <= ls * 3.18 && Math.abs(cy - staff.lines[2]) <= ls * 0.23 &&
+      fill >= 0.24 && fill <= 0.50;
+    if (quarterRest || (bw >= ls * 0.6 && bw <= ls * 1.6 && bh >= ls * 0.38 && bh <= ls * 0.72 && fill >= 0.8 && (nearLine2 || nearLine3))) {
       rests.push({
         pitch: 0,
-        beats: nearLine2 ? 4 : 2,
+        beats: quarterRest ? 1 : nearLine2 ? 4 : 2,
         x: (b.x0 + b.x1) / 2,
         y: cy,
         staff: staffIndex,
@@ -714,14 +717,14 @@ function classifyStaff(
   }
 
   // Noteheads: small blobs; taller/wider groups get template matching.
-  const heads: { x: number; y: number; hollow: boolean; wide: boolean }[] = [];
-  const pushHead = (x: number, y: number, hollow: boolean, wide: boolean) => {
+  const heads: { x: number; y: number; hollow: boolean; wide: boolean; beats?: number }[] = [];
+  const pushHead = (x: number, y: number, hollow: boolean, wide: boolean, beats?: number) => {
     for (const o of heads) {
       const dx = o.x - x;
       const dy = o.y - y;
       if (dx * dx + dy * dy * 4 < (ls * 0.55) * (ls * 0.55)) return;
     }
-    heads.push({ x, y, hollow, wide });
+    heads.push({ x, y, hollow, wide, beats });
   };
   for (const b of blobs) {
     if (taken.has(b.id)) continue;
@@ -739,7 +742,7 @@ function classifyStaff(
     } else if (bw > ls * 0.9 && bh > ls * 1.1) {
       // stemmed note, beam group or chord stack: find heads inside by template
       for (const head of matchHeads(b, bin, w, ry0, label, ls)) {
-        pushHead(head.x, head.y, head.hollow, false);
+        pushHead(head.x, head.y, head.hollow, false, head.beats);
       }
       taken.add(b.id);
     }
@@ -765,7 +768,7 @@ function classifyStaff(
     for (const head of heads) {
       const d = head.x - (acc.x1 + 1);
       const dy = Math.abs(head.y - (acc.y0 + acc.y1) / 2);
-      if (d >= -ls * 0.15 && d <= ls * 0.95 && dy <= ls * 0.75) {
+      if (d >= -ls * 0.15 && d <= ls * 1.25 && dy <= ls * 0.75) {
         if (!best || d + dy < best.d) best = { x: head.x, y: head.y, d: d + dy };
       }
     }
@@ -789,7 +792,7 @@ function classifyStaff(
     const midi = 12 * (oct + 1) + SEMI[((d % 7) + 7) % 7] + alter;
     notes.push({
       pitch: Math.min(108, Math.max(21, midi)),
-      beats: 1,
+      beats: head.beats ?? 1,
       x: head.x,
       y: head.y,
       staff: staffIndex,
@@ -870,7 +873,7 @@ function accidentalKind(b: Blob, bin: Uint8Array, w: number, ry0: number, label:
 
 /** Find filled noteheads inside a tall/wide blob (beams, chord stacks) by
  * scanning ellipse templates over the glyph and keeping local maxima. */
-function matchHeads(b: Blob, bin: Uint8Array, w: number, ry0: number, label: Int32Array, ls: number): { x: number; y: number; hollow: boolean }[] {
+function matchHeads(b: Blob, bin: Uint8Array, w: number, ry0: number, label: Int32Array, ls: number): { x: number; y: number; hollow: boolean; beats?: number }[] {
   const found: { x: number; y: number; score: number; hollow: boolean }[] = [];
   let a = ls * 0.52;
   let bb = ls * 0.34;
@@ -947,7 +950,7 @@ function matchHeads(b: Blob, bin: Uint8Array, w: number, ry0: number, label: Int
   // component has a solid outline with a clear enclosed gap.
   const bw = b.x1 - b.x0 + 1;
   const bh = b.y1 - b.y0 + 1;
-  if (!kept.length && bw >= ls * 0.95 && bw <= ls * (Math.abs(recDebug.deskewAngle) >= 0.1 ? 1.7 : 1.45) &&
+  if (kept.length <= 1 && bw >= ls * 0.95 && bw <= ls * (Math.abs(recDebug.deskewAngle) >= 0.1 ? 1.7 : 1.45) &&
       bh >= ls * 2.6 && bh <= ls * 4.6) {
     const rows: { x: number; y: number; score: number }[] = [];
     for (let y = b.y0; y <= b.y1; y++) {
@@ -968,7 +971,7 @@ function matchHeads(b: Blob, bin: Uint8Array, w: number, ry0: number, label: Int
     const other = group === topRows ? bottomRows : topRows;
     if (group.length >= Math.max(2, ls * 0.14) && other.length === 0) {
       const sum = group.reduce((acc, r) => acc + r.score, 0);
-      kept.push({
+      kept.splice(0, kept.length, {
         x: group.reduce((acc, r) => acc + r.x * r.score, 0) / sum,
         y: group.reduce((acc, r) => acc + r.y * r.score, 0) / sum,
         score: sum,
@@ -976,6 +979,49 @@ function matchHeads(b: Blob, bin: Uint8Array, w: number, ry0: number, label: Int
       });
     }
   }
-  for (const f of kept) recDebug.mhBlobs.push([Math.round(f.x), Math.round(f.y), 0, 0, 0, 1]);
-  return kept.map((k) => ({ x: k.x, y: k.y, hollow: k.hollow }));
+  const beam = detectBeam(b, w, ry0, label, ls);
+  // Thick sloped beams look like a row of filled ellipses to the
+  // notehead matcher. Suppress the band only when it connects stems.
+  const heads = beam ? kept.filter((f) => Math.abs(f.y - beam.y - beam.slope * (f.x - b.x0)) > ls * 0.95) : kept;
+  for (const f of heads) recDebug.mhBlobs.push([Math.round(f.x), Math.round(f.y), 0, 0, 0, 1]);
+  return heads.map((k) => ({ x: k.x, y: k.y, hollow: k.hollow, beats: beam?.beats }));
+}
+
+
+/** Find a long, thick connected beam near a component's top or bottom.
+ *  The short footprint test rules out ordinary staff fragments and chords. */
+function detectBeam(b: Blob, w: number, ry0: number, label: Int32Array, ls: number) {
+  const width = b.x1 - b.x0 + 1, height = b.y1 - b.y0 + 1;
+  if (width < ls * 2.7 || height < ls * 2.4) return null;
+  const needed = width * 0.58;
+  const stride = Math.max(1, Math.floor(ls * 0.12));
+  const ink = (x: number, y: number) => y >= b.y0 && y <= b.y1 && label[(y - ry0) * w + x] === b.id;
+  const coverage = (y: number, slope: number) => {
+    let score = 0;
+    for (let dx = 0; dx < width; dx += stride) {
+      const yy = Math.round(y + slope * dx), x = b.x0 + dx;
+      if (ink(x, yy - stride) && ink(x, yy) && ink(x, yy + stride)) score += stride;
+    }
+    return score;
+  };
+  let best: { y: number; slope: number; score: number } | null = null;
+  for (let iy = -8; iy <= 8; iy++) {
+    const slope = iy * 0.04;
+    for (let y = Math.floor(b.y0 - ls); y <= Math.ceil(b.y1 + ls); y += stride) {
+      const mid = y + slope * width / 2;
+      if (Math.min(Math.abs(mid - b.y0), Math.abs(mid - b.y1)) > ls * 1.2) continue;
+      const score = coverage(y, slope);
+      if (score >= needed && (!best || score > best.score)) best = { y, slope, score };
+    }
+  }
+  if (!best) return null;
+  let double = false;
+  for (let delta = Math.round(ls * 0.50); delta <= Math.round(ls * 0.95); delta++) {
+    for (const direction of [-1, 1]) {
+      const y = best.y + delta * direction;
+      if (coverage(y, best.slope) >= needed &&
+          coverage(Math.round((best.y + y) / 2), best.slope) < width * 0.38) double = true;
+    }
+  }
+  return { ...best, beats: double ? 0.25 : 0.5 };
 }
