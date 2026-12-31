@@ -182,6 +182,31 @@ function deskew(bin: Uint8Array, w: number, h: number): Uint8Array {
     const den = l - 2 * c + r;
     if (den < 0) bestAngle += Math.max(-step, Math.min(step, (0.5 * (l - r)) / den));
   }
+  // Confirm the coarse angle against actual ink pixels: max pooling
+  // smears thin staff lines when they're only a few pixels thick.
+  const ink: number[] = [];
+  for (let p = 0; p < bin.length; p++) if (bin[p]) ink.push(p);
+  const baseAngle = bestAngle;
+  let bestFineScore = -1;
+  const rows = new Int32Array(h + Math.ceil(w * 0.075) * 2 + 4);
+  const margin = Math.ceil(w * 0.075) + 1;
+  for (let i = -12; i <= 12; i++) {
+    const fine = baseAngle + i * 0.045;
+    const slope = Math.tan(fine * Math.PI / 180);
+    rows.fill(0);
+    let sum = 0;
+    for (const at of ink) {
+      const x = at % w;
+      const y = (at - x) / w;
+      const row = Math.round(y + slope * (x - w / 2)) + margin;
+      sum += 2 * rows[row] + 1;
+      rows[row]++;
+    }
+    if (sum > bestFineScore) {
+      bestFineScore = sum;
+      bestAngle = fine;
+    }
+  }
   recDebug.deskewAngle = Math.round(bestAngle * 1000) / 1000;
   if (Math.abs(bestAngle) < 0.1) return bin;
   const tan = Math.tan((bestAngle * Math.PI) / 180);
@@ -422,8 +447,10 @@ export function recognizeCanvas(canvas: HTMLCanvasElement, onStage?: (stage: num
     const lsS = staff.ls;
     const top = staff.lines[0];
     const bottom = staff.lines[4];
-    staff.x0 = Math.max(0, staff.x0 - lsS);
-    staff.x1 = Math.min(w - 1, staff.x1 + lsS);
+    // Rasterized PDFs often have fractional mean staff spacing. Array
+    // indices must remain integers or every ink read silently misses.
+    staff.x0 = Math.max(0, Math.floor(staff.x0 - lsS));
+    staff.x1 = Math.min(w - 1, Math.ceil(staff.x1 + lsS));
     // Remove the staff lines column by column, but keep the run in columns
     // where a glyph actually crosses the line: ink both just above and just
     // below the run means a stem, notehead or beam passes through, and cutting
@@ -572,7 +599,8 @@ function classifyStaff(
   for (const b of blobs) {
     const bh = b.y1 - b.y0 + 1;
     const bw = b.x1 - b.x0 + 1;
-    if (bh >= ls * 3.4 && bw <= ls * 0.5 && b.y0 <= top + ls * 0.3 && b.y1 >= bottom - ls * 0.3) {
+    if (bh >= ls * 3.4 && bw <= ls * 0.7 && b.ink / bh <= ls * 0.35 &&
+        b.y0 <= top + ls * 0.3 && b.y1 >= bottom - ls * 0.3) {
       staff.barlines.push((b.x0 + b.x1) / 2);
       taken.add(b.id);
     }
@@ -615,6 +643,19 @@ function classifyStaff(
     staff.clef = clefPiece.y0 <= top - ls * 0.4 ? "treble" : "bass";
   }
 
+  // A bass clef's two detached dots are not score notes or accidentals.
+  if (staff.clef === "bass" && clefBlob) {
+    for (const b of blobs) {
+      const cy = (b.y0 + b.y1) / 2;
+      if (b.x0 > clefBlob.x1 && b.x0 - clefBlob.x1 <= ls * 0.65 &&
+          b.x1 - b.x0 + 1 <= ls * 0.6 && b.y1 - b.y0 + 1 <= ls * 0.6 &&
+          Math.abs(Math.abs(cy - staff.lines[1]) - ls * 0.5) <= ls * 0.32) {
+        taken.add(b.id);
+        clefEnd = Math.max(clefEnd, b.x1 + ls * 0.25);
+      }
+    }
+  }
+
   // Key signature: a run of tall narrow glyphs right after the clef.
   const keyGlyphs: Blob[] = [];
   let cursor = clefEnd;
@@ -639,7 +680,11 @@ function classifyStaff(
     const bh = b.y1 - b.y0 + 1;
     const bw = b.x1 - b.x0 + 1;
     if (b.x0 > staff.x0 + ls * 16) break;
-    if (b.x0 >= cursor && b.x0 <= cursor + ls * 1.6 && bh >= ls * 1.5 && bh <= ls * 2.6 && bw <= ls * 1.2) {
+    const centredPair = bh >= ls * 3.35 && bh <= ls * 4.25 &&
+      bw >= ls * 1.2 && bw <= ls * 1.75 &&
+      Math.abs((b.y0 + b.y1 - top - bottom) / 2) <= ls * 0.28;
+    const legacyPair = bh >= ls * 1.5 && bh <= ls * 2.6 && bw <= ls * 1.2;
+    if (b.x0 >= cursor && b.x0 <= cursor + ls * 1.6 && (centredPair || legacyPair)) {
       taken.add(b.id);
       break;
     }
@@ -895,6 +940,40 @@ function matchHeads(b: Blob, bin: Uint8Array, w: number, ry0: number, label: Int
         hollow: p.hollow || q.hollow,
       });
       j--;
+    }
+  }
+  // A printed hollow head on a single stem can have too little ink for
+  // the filled ellipse. Recover it only when one end of a narrow stemmed
+  // component has a solid outline with a clear enclosed gap.
+  const bw = b.x1 - b.x0 + 1;
+  const bh = b.y1 - b.y0 + 1;
+  if (!kept.length && bw >= ls * 0.95 && bw <= ls * (Math.abs(recDebug.deskewAngle) >= 0.1 ? 1.7 : 1.45) &&
+      bh >= ls * 2.6 && bh <= ls * 4.6) {
+    const rows: { x: number; y: number; score: number }[] = [];
+    for (let y = b.y0; y <= b.y1; y++) {
+      if (y - b.y0 > ls * 0.9 && b.y1 - y > ls * 0.9) continue;
+      let l = b.x1, r = b.x0, hits = 0;
+      for (let x = b.x0; x <= b.x1; x++) {
+        if (label[(y - ry0) * w + x] !== b.id) continue;
+        l = Math.min(l, x); r = Math.max(r, x); hits++;
+      }
+      const span = r - l + 1;
+      if (span >= ls * 0.8 && span - hits >= ls * 0.25 && hits >= 2) {
+        rows.push({ x: (l + r) / 2, y, score: span - hits });
+      }
+    }
+    const topRows = rows.filter((r) => r.y - b.y0 <= ls * 0.9);
+    const bottomRows = rows.filter((r) => b.y1 - r.y <= ls * 0.9);
+    const group = topRows.length > bottomRows.length ? topRows : bottomRows;
+    const other = group === topRows ? bottomRows : topRows;
+    if (group.length >= Math.max(2, ls * 0.14) && other.length === 0) {
+      const sum = group.reduce((acc, r) => acc + r.score, 0);
+      kept.push({
+        x: group.reduce((acc, r) => acc + r.x * r.score, 0) / sum,
+        y: group.reduce((acc, r) => acc + r.y * r.score, 0) / sum,
+        score: sum,
+        hollow: true,
+      });
     }
   }
   for (const f of kept) recDebug.mhBlobs.push([Math.round(f.x), Math.round(f.y), 0, 0, 0, 1]);
