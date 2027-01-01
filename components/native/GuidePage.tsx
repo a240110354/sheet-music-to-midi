@@ -157,6 +157,12 @@ export default function GuidePage({ content, config, route }: NativeRouteProps) 
             <a href="/how-it-works/">how sheet music to MIDI conversion works</a> guide.
           </p>
         ) : null}
+        <nav className="page-section" aria-label="Related links">
+          <p className="ss-hint">
+            <a href="/pricing/">See what the paid plans add</a> — sheet music to MIDI converter
+            pricing, and what stays free.
+          </p>
+        </nav>
         {content.faq?.length ? (
           <section id="faq" className="page-section" aria-label={faqAriaLabel}>
             <h2>{faqHeading}</h2>
