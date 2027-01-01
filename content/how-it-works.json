@@ -133,6 +133,10 @@
   "dateModified": "2026-12-25",
   "faq": [
     {
+      "question": "How do I convert MuseScore sheet music to MIDI?",
+      "answer": "If you have the editable score in MuseScore, export it directly as MIDI. There’s no need to scan it. If you only have a PDF or a photo of the printed score, open the homepage converter and try one page. Compare the first full measure with the paper: do the notes start together where they should, and does the last note last the right number of beats? Check playback before downloading the MIDI file."
+    },
+    {
       "question": "Do I need to install anything or create an account?",
       "answer": "No. The converter runs entirely in your browser, so there is nothing to install, no account to create and no upload — your score is read on your own device. Open the homepage and start converting."
     },

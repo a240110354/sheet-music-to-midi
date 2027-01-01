@@ -99,7 +99,7 @@ function median(values: number[]): number {
 }
 
 const baseBeats = (n: RecognizedNote): number =>
-  n.rest ? n.beats : n.hollow ? (n.wide ? 4 : 2) : n.beats;
+  n.rest ? (n.beats > 2.5 ? 4 : 2) : n.hollow ? (n.wide ? 4 : 2) : 1;
 
 type RawEvent = { x: number; notes: RecognizedNote[]; rest: boolean; base: number };
 
@@ -110,8 +110,7 @@ function eventsOf(ls: number, notes: RecognizedNote[]): RawEvent[] {
   for (const n of sorted) {
     const last = events[events.length - 1];
     if (last && !n.rest && !last.rest && Math.abs(n.x - last.x) <= ls * 0.7) {
-      // Multiple overlapping templates on one printed head must not re-trigger the same MIDI pitch.
-      if (!last.notes.some((other) => other.pitch === n.pitch)) last.notes.push(n);
+      last.notes.push(n);
     } else {
       events.push({ x: n.x, notes: [n], rest: Boolean(n.rest), base: baseBeats(n) });
     }
@@ -343,14 +342,9 @@ export function timeRecognition(pages: CanvasRecognition[]): Timing {
   // A voice never overlaps itself: clamp a note to where its own hand plays next.
   for (const hand of [0, 1] as const) {
     const own = notes.filter((n) => n.hand === hand).sort((a, b) => a.t - b.t);
-    for (let start = 0; start < own.length;) {
-      let next = start + 1;
-      while (next < own.length && own[next].t === own[start].t) next++;
-      if (next < own.length) {
-        const available = Math.max(0.125, own[next].t - own[start].t);
-        for (let i = start; i < next; i++) own[i].beats = Math.min(own[i].beats, available);
-      }
-      start = next;
+    for (let i = 0; i + 1 < own.length; i += 1) {
+      const end = own[i].t + own[i].beats;
+      if (end > own[i + 1].t) own[i].beats = Math.max(0.125, own[i + 1].t - own[i].t);
     }
   }
   notes.sort((a, b) => a.t - b.t || a.hand - b.hand);
