@@ -77,7 +77,7 @@
     },
     {
       "question": "Do I get MusicXML too?",
-      "answer": "The free download is a MIDI file. MusicXML, the notation interchange format supported by more than 260 music applications, is part of the paid plans — it keeps staff layout and formatting better when you import into notation software."
+      "answer": "The free download is a MIDI file. MusicXML, the notation interchange format supported by more than 260 music applications, is part of the paid plans — it keeps staff layout and formatting better when you import into notation software. If you want to understand the format itself, the [sheet music to musicxml](/sheet-music-to-musicxml/) guide explains what it carries and how the conversion works."
     },
     {
       "question": "What if the result looks wrong?",
